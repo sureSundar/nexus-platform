@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="civic_033" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Program Project to Improve Society</title>
+    <description>Systematic program initiative designed to improve society with global impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>civic</tag>
+      <tag>program</tag>
+      <tag>improve_society</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>civic</domain_type>
+    <domain_name>Civic</domain_name>
+    <impact_scale>global</impact_scale>
+    <time_horizon>short</time_horizon>
+    <complexity_level>10</complexity_level>
+    <resource_requirements>
+      <time_investment>short</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>program specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>goal achievement</criterion>
+      <criterion>quality delivery</criterion>
+      <criterion>stakeholder satisfaction</criterion>
+      <criterion>sustainable outcomes</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>civic domain expertise with focus on program and improve society</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>solo</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Assessment</name>
+        <description>Assessment phase for program project</description>
+        <phase>assessment</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute assessment activities</name>
+            <description>Complete all deliverables for Assessment phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="assessment_deliverable" required="true">
+          <deliverable_info>
+            <name>assessment_output</name>
+            <label>Assessment Deliverable</label>
+            <description>Key output for Assessment phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a civic expert, evaluate this assessment deliverable for quality, completeness, and innovation in the context of improve society.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this assessment deliverable for a program project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Assessment phase in a program context.</validation_prompt>
+            <domain_context>civic domain expertise with focus on program and improve society</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Policy Design</name>
+        <description>Policy Design phase for program project</description>
+        <phase>policy_design</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute policy design activities</name>
+            <description>Complete all deliverables for Policy Design phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="policy_design_deliverable" required="true">
+          <deliverable_info>
+            <name>policy_design_output</name>
+            <label>Policy Design Deliverable</label>
+            <description>Key output for Policy Design phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a civic expert, evaluate this policy design deliverable for quality, completeness, and innovation in the context of improve society.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this policy design deliverable for a program project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Policy Design phase in a program context.</validation_prompt>
+            <domain_context>civic domain expertise with focus on program and improve society</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Implementation</name>
+        <description>Implementation phase for program project</description>
+        <phase>implementation</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute implementation activities</name>
+            <description>Complete all deliverables for Implementation phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="implementation_deliverable" required="true">
+          <deliverable_info>
+            <name>implementation_output</name>
+            <label>Implementation Deliverable</label>
+            <description>Key output for Implementation phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a civic expert, evaluate this implementation deliverable for quality, completeness, and innovation in the context of improve society.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this implementation deliverable for a program project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Implementation phase in a program context.</validation_prompt>
+            <domain_context>civic domain expertise with focus on program and improve society</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Evaluation</name>
+        <description>Evaluation phase for program project</description>
+        <phase>evaluation</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute evaluation activities</name>
+            <description>Complete all deliverables for Evaluation phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="evaluation_deliverable" required="true">
+          <deliverable_info>
+            <name>evaluation_output</name>
+            <label>Evaluation Deliverable</label>
+            <description>Key output for Evaluation phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a civic expert, evaluate this evaluation deliverable for quality, completeness, and innovation in the context of improve society.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this evaluation deliverable for a program project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Evaluation phase in a program context.</validation_prompt>
+            <domain_context>civic domain expertise with focus on program and improve society</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Improvement</name>
+        <description>Improvement phase for program project</description>
+        <phase>improvement</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute improvement activities</name>
+            <description>Complete all deliverables for Improvement phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="improvement_deliverable" required="true">
+          <deliverable_info>
+            <name>improvement_output</name>
+            <label>Improvement Deliverable</label>
+            <description>Key output for Improvement phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a civic expert, evaluate this improvement deliverable for quality, completeness, and innovation in the context of improve society.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this improvement deliverable for a program project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Improvement phase in a program context.</validation_prompt>
+            <domain_context>civic domain expertise with focus on program and improve society</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

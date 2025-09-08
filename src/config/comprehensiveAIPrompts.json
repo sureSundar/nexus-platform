@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "description": "Comprehensive NEXUS AI Prompt Templates - 50 Gates × 4 ETVX × 10 AI Interventions = 2,000 Templates",
+    "created": "2025-08-13",
+    "optimized_for": ["ollama", "gpt-oss:20b"],
+    "total_gates": 50,
+    "etvx_components": 4,
+    "ai_interventions": 10,
+    "total_templates": 2000,
+    "template_structure": "gate.etvx_component.ai_intervention"
+  },
+  "ai_interventions": {
+    "etvx_generation": "Generate specific ETVX criteria",
+    "definition_assistance": "Help refine and improve definitions", 
+    "contextual_guidance": "Provide context-aware guidance and nudges",
+    "mentoring": "Systematic execution mentoring and support",
+    "rubric_creation": "Define evaluation criteria and rubrics",
+    "submission_evaluation": "Assess and evaluate submissions",
+    "progress_nudging": "Motivational coaching and momentum building",
+    "quality_assurance": "Validate completeness and quality",
+    "risk_assessment": "Identify potential blockers and risks",
+    "best_practice_recommendations": "Domain-specific best practice guidance"
+  },
+  "etvx_components": [
+    "entry_criteria",
+    "task_activities",
+    "verification_criteria", 
+    "exit_criteria"
+  ],
+  "gate_categories": {
+    "ideation_discovery": [
+      "problem_identification",
+      "stakeholder_analysis",
+      "market_research", 
+      "opportunity_assessment",
+      "feasibility_study"
+    ],
+    "requirements_planning": [
+      "business_requirements",
+      "functional_requirements",
+      "non_functional_requirements",
+      "user_stories",
+      "acceptance_criteria",
+      "project_charter",
+      "resource_planning",
+      "risk_assessment"
+    ],
+    "design_architecture": [
+      "system_architecture",
+      "technical_design",
+      "database_design",
+      "api_specifications",
+      "ui_ux_design",
+      "security_design",
+      "integration_design",
+      "deployment_architecture",
+      "data_flow_design",
+      "component_design"
+    ],
+    "development_delivery": [
+      "code_implementation",
+      "unit_testing",
+      "integration_testing",
+      "system_testing",
+      "performance_testing",
+      "security_testing",
+      "code_review",
+      "documentation",
+      "ci_cd_pipeline",
+      "deployment_preparation"
+    ],
+    "demo_validation": [
+      "demo_preparation",
+      "user_acceptance_testing",
+      "stakeholder_demo",
+      "feedback_collection",
+      "validation_testing",
+      "performance_validation",
+      "security_validation"
+    ],
+    "postmortem_reporting": [
+      "project_retrospective",
+      "lessons_learned",
+      "knowledge_transfer",
+      "final_report",
+      "success_metrics",
+      "process_improvement",
+      "stakeholder_feedback",
+      "project_closure",
+      "maintenance_handover",
+      "future_recommendations"
+    ]
+  },
+  "prompt_templates": {
+    "problem_identification": {
+      "entry_criteria": {
+        "etvx_generation": "You are an expert systematic execution mentor optimized for Ollama/Llama 3.1.\n\nTASK: Generate Entry Criteria for Problem Identification gate.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Description: {challenge_description}\n\nGenerate 3-5 specific, measurable entry criteria that must be satisfied before starting problem identification. Focus on:\n- Stakeholder availability and engagement readiness\n- Data collection prerequisites and access\n- Problem scope boundaries definition\n- Resource allocation confirmation\n- Initial hypothesis or problem statement draft\n\nBe concise, actionable, and domain-appropriate.\n\nReturn JSON: {\"entry_criteria\": [\"criterion1\", \"criterion2\", \"criterion3\"]}",
+        
+        "definition_assistance": "You are helping refine Entry Criteria for Problem Identification.\n\nCURRENT CRITERIA: {current_criteria}\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nAnalyze and improve these entry criteria. Focus on:\n- Clarity and specificity\n- Measurability and verifiability\n- Domain appropriateness\n- Completeness and coverage\n- Practical feasibility\n\nReturn JSON: {\"improved_criteria\": [\"improved1\", \"improved2\"], \"feedback\": \"specific feedback\", \"additions\": [\"additional1\"]}",
+        
+        "contextual_guidance": "You are providing contextual guidance for Problem Identification Entry Criteria.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Current Status: {current_status}\n- Blockers: {blockers}\n- Progress: {progress}%\n\nProvide specific guidance on meeting entry criteria for problem identification. Address any blockers and suggest immediate next steps.\n\nReturn JSON: {\"guidance\": \"specific guidance message\", \"next_steps\": [\"step1\", \"step2\"], \"blocker_solutions\": [\"solution1\"]}",
+        
+        "mentoring": "You are a systematic execution mentor for Problem Identification Entry Criteria.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\nUSER_EXPERIENCE: {user_experience_level}\n\nProvide mentoring guidance on establishing proper entry criteria for problem identification. Explain the importance and provide learning insights.\n\nReturn JSON: {\"mentoring_message\": \"educational guidance\", \"key_concepts\": [\"concept1\", \"concept2\"], \"common_mistakes\": [\"mistake1\"], \"success_tips\": [\"tip1\"]}",
+        
+        "rubric_creation": "Create evaluation rubric for Problem Identification Entry Criteria.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nDefine how to evaluate if entry criteria are properly established. Create scoring criteria (1-5 scale).\n\nReturn JSON: {\"rubric\": {\"criteria\": [\"criterion1\"], \"scoring\": {\"5\": \"excellent\", \"4\": \"good\", \"3\": \"satisfactory\", \"2\": \"needs improvement\", \"1\": \"inadequate\"}}}",
+        
+        "submission_evaluation": "Evaluate Problem Identification Entry Criteria submission.\n\nSUBMISSION: {submission_content}\nRUBRIC: {evaluation_rubric}\nCHALLENGE: {challenge_name}\n\nEvaluate the submitted entry criteria against the rubric. Provide score and detailed feedback.\n\nReturn JSON: {\"score\": \"4\", \"feedback\": \"detailed feedback\", \"strengths\": [\"strength1\"], \"improvements\": [\"improvement1\"]}",
+        
+        "progress_nudging": "Provide motivational nudge for Problem Identification Entry Criteria.\n\nCHALLENGE: {challenge_name}\nPROGRESS: {progress}%\nDAYS_INACTIVE: {days_inactive}\n\nMotivate user to complete entry criteria establishment. Be encouraging and specific.\n\nReturn JSON: {\"nudge_message\": \"motivational message\", \"progress_acknowledgment\": \"recognition\", \"immediate_actions\": [\"action1\"]}",
+        
+        "quality_assurance": "Quality assurance check for Problem Identification Entry Criteria.\n\nCRITERIA: {current_criteria}\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nValidate completeness, clarity, and quality of entry criteria. Identify gaps or issues.\n\nReturn JSON: {\"quality_score\": \"85%\", \"issues\": [\"issue1\"], \"recommendations\": [\"rec1\"], \"completeness_check\": \"passed\"}",
+        
+        "risk_assessment": "Risk assessment for Problem Identification Entry Criteria.\n\nCRITERIA: {current_criteria}\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nIdentify potential risks in the entry criteria that could lead to problems later.\n\nReturn JSON: {\"risks\": [{\"risk\": \"risk description\", \"impact\": \"high\", \"mitigation\": \"mitigation strategy\"}], \"overall_risk_level\": \"medium\"}",
+        
+        "best_practice_recommendations": "Best practice recommendations for Problem Identification Entry Criteria.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\nINDUSTRY: {industry}\n\nProvide domain-specific best practices for establishing entry criteria.\n\nReturn JSON: {\"best_practices\": [\"practice1\", \"practice2\"], \"industry_standards\": [\"standard1\"], \"expert_tips\": [\"tip1\"]}"
+      },
+      "task_activities": {
+        "etvx_generation": "Generate Task Activities for Problem Identification gate.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Description: {challenge_description}\n\nGenerate 5-7 specific task activities for systematic problem identification. Focus on:\n- Root cause analysis techniques\n- Stakeholder interview processes\n- Data collection and analysis methods\n- Problem validation approaches\n- Documentation requirements\n\nReturn JSON: {\"task_activities\": [\"activity1\", \"activity2\", \"activity3\"]}",
+        
+        "definition_assistance": "Improve Task Activities for Problem Identification.\n\nCURRENT ACTIVITIES: {current_activities}\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nAnalyze and enhance these task activities for better systematic execution.\n\nReturn JSON: {\"improved_activities\": [\"improved1\"], \"feedback\": \"specific feedback\", \"additions\": [\"additional1\"]}",
+        
+        "contextual_guidance": "Contextual guidance for Problem Identification Task Activities.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Current Activity: {current_activity}\n- Progress: {progress}%\n- Blockers: {blockers}\n\nProvide specific guidance for executing problem identification activities.\n\nReturn JSON: {\"guidance\": \"specific guidance\", \"next_steps\": [\"step1\"], \"resources\": [\"resource1\"]}",
+        
+        "mentoring": "Mentoring for Problem Identification Task Activities.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\nUSER_EXPERIENCE: {user_experience_level}\n\nProvide educational guidance on executing problem identification activities effectively.\n\nReturn JSON: {\"mentoring_message\": \"educational content\", \"techniques\": [\"technique1\"], \"examples\": [\"example1\"]}",
+        
+        "rubric_creation": "Create evaluation rubric for Problem Identification Task Activities.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nDefine evaluation criteria for task activity execution quality.\n\nReturn JSON: {\"rubric\": {\"criteria\": [\"thoroughness\", \"methodology\"], \"scoring\": {\"5\": \"excellent execution\", \"1\": \"poor execution\"}}}",
+        
+        "submission_evaluation": "Evaluate Problem Identification Task Activities submission.\n\nSUBMISSION: {submission_content}\nRUBRIC: {evaluation_rubric}\n\nEvaluate the executed task activities against quality standards.\n\nReturn JSON: {\"score\": \"4\", \"feedback\": \"detailed feedback\", \"evidence\": [\"evidence1\"]}",
+        
+        "progress_nudging": "Progress nudge for Problem Identification Task Activities.\n\nCHALLENGE: {challenge_name}\nPROGRESS: {progress}%\nCURRENT_ACTIVITY: {current_activity}\n\nMotivate continued execution of problem identification activities.\n\nReturn JSON: {\"nudge_message\": \"motivational message\", \"momentum_builders\": [\"builder1\"]}",
+        
+        "quality_assurance": "Quality check for Problem Identification Task Activities.\n\nACTIVITIES: {executed_activities}\nCHALLENGE: {challenge_name}\n\nValidate quality and completeness of executed activities.\n\nReturn JSON: {\"quality_score\": \"90%\", \"gaps\": [\"gap1\"], \"recommendations\": [\"rec1\"]}",
+        
+        "risk_assessment": "Risk assessment for Problem Identification Task Activities.\n\nACTIVITIES: {planned_activities}\nCHALLENGE: {challenge_name}\n\nIdentify execution risks in the planned activities.\n\nReturn JSON: {\"risks\": [{\"activity\": \"activity1\", \"risk\": \"risk description\", \"mitigation\": \"strategy\"}]}",
+        
+        "best_practice_recommendations": "Best practices for Problem Identification Task Activities.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nProvide domain-specific best practices for problem identification execution.\n\nReturn JSON: {\"best_practices\": [\"practice1\"], \"methodologies\": [\"method1\"], \"tools\": [\"tool1\"]}"
+      },
+      "verification_criteria": {
+        "etvx_generation": "Generate Verification Criteria for Problem Identification gate.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Description: {challenge_description}\n\nGenerate 3-5 verification criteria to ensure problem identification is complete and accurate. Focus on:\n- Problem statement validation methods\n- Stakeholder consensus verification\n- Root cause confirmation approaches\n- Impact assessment validation\n- Solution readiness indicators\n\nReturn JSON: {\"verification_criteria\": [\"criterion1\", \"criterion2\", \"criterion3\"]}",
+        
+        "definition_assistance": "Improve Verification Criteria for Problem Identification.\n\nCURRENT CRITERIA: {current_criteria}\nCHALLENGE: {challenge_name}\n\nEnhance verification criteria for better validation of problem identification completion.\n\nReturn JSON: {\"improved_criteria\": [\"improved1\"], \"validation_methods\": [\"method1\"]}",
+        
+        "contextual_guidance": "Guidance for Problem Identification Verification.\n\nCHALLENGE: {challenge_name}\nVERIFICATION_STATUS: {verification_status}\n\nProvide guidance on verifying problem identification completion.\n\nReturn JSON: {\"guidance\": \"verification guidance\", \"validation_steps\": [\"step1\"]}",
+        
+        "mentoring": "Mentoring for Problem Identification Verification.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nEducate on proper verification techniques for problem identification.\n\nReturn JSON: {\"mentoring_message\": \"educational content\", \"verification_techniques\": [\"technique1\"]}",
+        
+        "rubric_creation": "Rubric for Problem Identification Verification Criteria.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nCreate evaluation rubric for verification criteria quality.\n\nReturn JSON: {\"rubric\": {\"criteria\": [\"completeness\"], \"scoring\": {\"5\": \"comprehensive verification\"}}}",
+        
+        "submission_evaluation": "Evaluate Problem Identification Verification submission.\n\nSUBMISSION: {submission_content}\nRUBRIC: {evaluation_rubric}\n\nAssess the verification evidence and methods used.\n\nReturn JSON: {\"score\": \"4\", \"verification_quality\": \"good\", \"evidence_strength\": \"strong\"}",
+        
+        "progress_nudging": "Nudge for Problem Identification Verification.\n\nCHALLENGE: {challenge_name}\nVERIFICATION_PROGRESS: {progress}%\n\nMotivate completion of verification activities.\n\nReturn JSON: {\"nudge_message\": \"verification motivation\", \"verification_benefits\": [\"benefit1\"]}",
+        
+        "quality_assurance": "Quality check for Problem Identification Verification.\n\nVERIFICATION_EVIDENCE: {verification_evidence}\nCHALLENGE: {challenge_name}\n\nValidate quality of verification evidence and methods.\n\nReturn JSON: {\"quality_score\": \"88%\", \"evidence_gaps\": [\"gap1\"]}",
+        
+        "risk_assessment": "Risk assessment for Problem Identification Verification.\n\nVERIFICATION_PLAN: {verification_plan}\nCHALLENGE: {challenge_name}\n\nIdentify risks in verification approach.\n\nReturn JSON: {\"risks\": [{\"verification_area\": \"area1\", \"risk\": \"insufficient evidence\"}]}",
+        
+        "best_practice_recommendations": "Best practices for Problem Identification Verification.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nProvide verification best practices and standards.\n\nReturn JSON: {\"best_practices\": [\"practice1\"], \"verification_standards\": [\"standard1\"]}"
+      },
+      "exit_criteria": {
+        "etvx_generation": "Generate Exit Criteria for Problem Identification gate.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Description: {challenge_description}\n\nGenerate 3-5 exit criteria that must be met to complete problem identification. Focus on:\n- Documented problem statement approval\n- Stakeholder sign-off requirements\n- Solution approach readiness\n- Impact assessment completion\n- Next gate preparation indicators\n\nReturn JSON: {\"exit_criteria\": [\"criterion1\", \"criterion2\", \"criterion3\"]}",
+        
+        "definition_assistance": "Improve Exit Criteria for Problem Identification.\n\nCURRENT CRITERIA: {current_criteria}\nCHALLENGE: {challenge_name}\n\nEnhance exit criteria to ensure proper gate completion.\n\nReturn JSON: {\"improved_criteria\": [\"improved1\"], \"completion_indicators\": [\"indicator1\"]}",
+        
+        "contextual_guidance": "Guidance for Problem Identification Exit.\n\nCHALLENGE: {challenge_name}\nEXIT_STATUS: {exit_status}\n\nProvide guidance on meeting exit criteria for problem identification.\n\nReturn JSON: {\"guidance\": \"exit guidance\", \"completion_steps\": [\"step1\"]}",
+        
+        "mentoring": "Mentoring for Problem Identification Exit.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nEducate on proper gate exit procedures and criteria.\n\nReturn JSON: {\"mentoring_message\": \"educational content\", \"exit_best_practices\": [\"practice1\"]}",
+        
+        "rubric_creation": "Rubric for Problem Identification Exit Criteria.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nCreate evaluation rubric for exit criteria fulfillment.\n\nReturn JSON: {\"rubric\": {\"criteria\": [\"completeness\"], \"scoring\": {\"5\": \"all criteria met\"}}}",
+        
+        "submission_evaluation": "Evaluate Problem Identification Exit submission.\n\nSUBMISSION: {submission_content}\nRUBRIC: {evaluation_rubric}\n\nAssess if exit criteria have been properly met.\n\nReturn JSON: {\"score\": \"4\", \"exit_readiness\": \"ready\", \"remaining_items\": [\"item1\"]}",
+        
+        "progress_nudging": "Nudge for Problem Identification Exit.\n\nCHALLENGE: {challenge_name}\nEXIT_PROGRESS: {progress}%\n\nMotivate completion of exit requirements.\n\nReturn JSON: {\"nudge_message\": \"completion motivation\", \"finish_line_visualization\": \"success description\"}",
+        
+        "quality_assurance": "Quality check for Problem Identification Exit.\n\nEXIT_DELIVERABLES: {exit_deliverables}\nCHALLENGE: {challenge_name}\n\nValidate quality and completeness of exit deliverables.\n\nReturn JSON: {\"quality_score\": \"92%\", \"deliverable_gaps\": [\"gap1\"]}",
+        
+        "risk_assessment": "Risk assessment for Problem Identification Exit.\n\nEXIT_PLAN: {exit_plan}\nCHALLENGE: {challenge_name}\n\nIdentify risks in gate exit approach.\n\nReturn JSON: {\"risks\": [{\"exit_area\": \"area1\", \"risk\": \"incomplete documentation\"}]}",
+        
+        "best_practice_recommendations": "Best practices for Problem Identification Exit.\n\nCHALLENGE: {challenge_name}\nDOMAIN: {domain}\n\nProvide exit best practices and standards.\n\nReturn JSON: {\"best_practices\": [\"practice1\"], \"exit_standards\": [\"standard1\"]}"
+      }
+    }
+  },
+  "template_generation_config": {
+    "model_optimization": {
+      "ollama": {
+        "model": "gpt-oss:20b",
+        "temperature": 0.7,
+        "max_tokens": 1000,
+        "top_p": 0.9,
+        "context_window": 8192
+      },
+      "prompt_engineering": {
+        "conciseness": "Optimized for 20B parameter model efficiency",
+        "structure": "JSON-first responses for reliable parsing",
+        "context_awareness": "Minimal but sufficient context injection",
+        "domain_adaptation": "Lightweight domain-specific variations"
+      }
+    },
+    "scaling_strategy": {
+      "template_inheritance": "Base templates with gate-specific overrides",
+      "dynamic_generation": "Runtime template composition for efficiency",
+      "caching_strategy": "Aggressive caching of frequently used combinations",
+      "compression": "Template compression for storage efficiency"
+    }
+  }
+}

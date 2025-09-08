@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="software_013" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Next-Gen Ai System Platform</title>
+    <description>Systematic AI system initiative designed to automate process with local impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>software</tag>
+      <tag>AI system</tag>
+      <tag>automate_process</tag>
+      <tag>tech</tag>
+      <tag>digital</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>software</domain_type>
+    <domain_name>Software</domain_name>
+    <impact_scale>local</impact_scale>
+    <time_horizon>ongoing</time_horizon>
+    <complexity_level>1</complexity_level>
+    <resource_requirements>
+      <time_investment>ongoing</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>AI system specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>user adoption</criterion>
+      <criterion>performance metrics</criterion>
+      <criterion>bug-free operation</criterion>
+      <criterion>user satisfaction</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>software domain expertise with focus on AI system and automate process</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>hybrid</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Planning</name>
+        <description>Planning phase for AI system project</description>
+        <phase>planning</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute planning activities</name>
+            <description>Complete all deliverables for Planning phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="planning_deliverable" required="true">
+          <deliverable_info>
+            <name>planning_output</name>
+            <label>Planning Deliverable</label>
+            <description>Key output for Planning phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a software expert, evaluate this planning deliverable for quality, completeness, and innovation in the context of automate process.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this planning deliverable for a AI system project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Planning phase in a AI system context.</validation_prompt>
+            <domain_context>software domain expertise with focus on AI system and automate process</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Development</name>
+        <description>Development phase for AI system project</description>
+        <phase>development</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute development activities</name>
+            <description>Complete all deliverables for Development phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="development_deliverable" required="true">
+          <deliverable_info>
+            <name>development_output</name>
+            <label>Development Deliverable</label>
+            <description>Key output for Development phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a software expert, evaluate this development deliverable for quality, completeness, and innovation in the context of automate process.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this development deliverable for a AI system project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Development phase in a AI system context.</validation_prompt>
+            <domain_context>software domain expertise with focus on AI system and automate process</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Testing</name>
+        <description>Testing phase for AI system project</description>
+        <phase>testing</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute testing activities</name>
+            <description>Complete all deliverables for Testing phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="testing_deliverable" required="true">
+          <deliverable_info>
+            <name>testing_output</name>
+            <label>Testing Deliverable</label>
+            <description>Key output for Testing phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a software expert, evaluate this testing deliverable for quality, completeness, and innovation in the context of automate process.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this testing deliverable for a AI system project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Testing phase in a AI system context.</validation_prompt>
+            <domain_context>software domain expertise with focus on AI system and automate process</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Deployment</name>
+        <description>Deployment phase for AI system project</description>
+        <phase>deployment</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute deployment activities</name>
+            <description>Complete all deliverables for Deployment phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="deployment_deliverable" required="true">
+          <deliverable_info>
+            <name>deployment_output</name>
+            <label>Deployment Deliverable</label>
+            <description>Key output for Deployment phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a software expert, evaluate this deployment deliverable for quality, completeness, and innovation in the context of automate process.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this deployment deliverable for a AI system project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Deployment phase in a AI system context.</validation_prompt>
+            <domain_context>software domain expertise with focus on AI system and automate process</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Maintenance</name>
+        <description>Maintenance phase for AI system project</description>
+        <phase>maintenance</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute maintenance activities</name>
+            <description>Complete all deliverables for Maintenance phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="maintenance_deliverable" required="true">
+          <deliverable_info>
+            <name>maintenance_output</name>
+            <label>Maintenance Deliverable</label>
+            <description>Key output for Maintenance phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a software expert, evaluate this maintenance deliverable for quality, completeness, and innovation in the context of automate process.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this maintenance deliverable for a AI system project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Maintenance phase in a AI system context.</validation_prompt>
+            <domain_context>software domain expertise with focus on AI system and automate process</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

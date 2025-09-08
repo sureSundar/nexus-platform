@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "platform": "NEXUS",
+    "full_name": "Neural Engineering eXecution Unified System",
+    "version": "1.0",
+    "description": "NEXUS ETVX Gate System Schema",
+    "total_gates": 6,
+    "total_deliverables": 50
+  },
+  "gate_phases": [
+    {
+      "id": "ideation_discovery",
+      "name": "Ideation & Discovery",
+      "sequence": 1,
+      "deliverable_count": 5,
+      "description": "Problem definition, stakeholder mapping, market research, competitive analysis, and ideation",
+      "etvx": {
+        "entry_criteria": [
+          "Business opportunity identified",
+          "Initial stakeholder alignment",
+          "Resource allocation approved"
+        ],
+        "exit_criteria": [
+          "Problem clearly defined and validated",
+          "Market opportunity quantified",
+          "Competitive landscape mapped",
+          "Initial solution concepts validated"
+        ]
+      }
+    },
+    {
+      "id": "requirements_planning",
+      "name": "Requirements & Planning",
+      "sequence": 2,
+      "deliverable_count": 8,
+      "description": "Requirements documentation, risk assessment, business impact analysis, and project planning",
+      "etvx": {
+        "entry_criteria": [
+          "Problem statement approved",
+          "Stakeholder map validated",
+          "Initial market research complete"
+        ],
+        "exit_criteria": [
+          "Requirements fully documented and approved",
+          "Project plan with realistic timeline",
+          "Risk mitigation strategies defined",
+          "Budget and resources allocated"
+        ]
+      }
+    },
+    {
+      "id": "design_architecture",
+      "name": "Design & Architecture",
+      "sequence": 3,
+      "deliverable_count": 10,
+      "description": "System architecture, detailed design, UI/UX mockups, and technical specifications",
+      "etvx": {
+        "entry_criteria": [
+          "Requirements approved",
+          "Technical feasibility confirmed",
+          "Architecture review board approval"
+        ],
+        "exit_criteria": [
+          "Architecture design approved",
+          "Technical specifications complete",
+          "Security and performance requirements addressed",
+          "UI/UX designs validated"
+        ]
+      }
+    },
+    {
+      "id": "development_delivery",
+      "name": "Development & Delivery",
+      "sequence": 4,
+      "deliverable_count": 10,
+      "description": "Code development, testing, CI/CD implementation, and quality assurance",
+      "etvx": {
+        "entry_criteria": [
+          "Design specifications approved",
+          "Development environment ready",
+          "Team onboarded and trained"
+        ],
+        "exit_criteria": [
+          "Code complete and tested",
+          "Quality gates passed",
+          "Production deployment ready",
+          "Performance benchmarks met"
+        ]
+      }
+    },
+    {
+      "id": "demo_validation",
+      "name": "Demo & Validation",
+      "sequence": 5,
+      "deliverable_count": 7,
+      "description": "Live demonstrations, user validation, documentation, and stakeholder feedback",
+      "etvx": {
+        "entry_criteria": [
+          "System deployed and functional",
+          "Test coverage requirements met",
+          "Documentation complete"
+        ],
+        "exit_criteria": [
+          "Stakeholder acceptance obtained",
+          "User validation complete",
+          "Go-live criteria satisfied",
+          "Support handover complete"
+        ]
+      }
+    },
+    {
+      "id": "postmortem_reporting",
+      "name": "Postmortem & Reporting",
+      "sequence": 6,
+      "deliverable_count": 10,
+      "description": "Retrospective analysis, lessons learned, metrics reporting, and continuous improvement",
+      "etvx": {
+        "entry_criteria": [
+          "Project delivery complete",
+          "Initial metrics collected",
+          "Stakeholder feedback gathered"
+        ],
+        "exit_criteria": [
+          "Comprehensive project review complete",
+          "Lessons learned documented",
+          "ROI analysis validated",
+          "Improvement recommendations approved"
+        ]
+      }
+    }
+  ]
+}

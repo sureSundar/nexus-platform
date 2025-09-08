@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NEXUS Platform{% endblock %}
+
+{% block content %}
+
+<!-- Hero Dashboard Section -->
+<div class="hero-section fade-in" style="text-align: center; padding: 4rem 2rem; margin-bottom: 3rem;">
+    <div class="dashboard-icon" style="font-size: 4rem; margin-bottom: 1.5rem; display: block; text-shadow: 0 0 20px rgba(99, 102, 241, 0.6); animation: pulse 2s infinite;">
+        🎯
+    </div>
+    <h1 class="project-title" style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1rem; background: linear-gradient(45deg, var(--nexus-primary), white, var(--nexus-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);">
+        Mission Control
+    </h1>
+    <p class="project-description" style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; opacity: 0.9; line-height: 1.6;">
+        Track your systematic journey and monitor progress across all project domains
+    </p>
+    <a href="{{ url_for('create_project') }}" class="btn btn-primary" style="margin-top: 1rem;">
+        🚀 Launch New Project
+    </a>
+</div>
+
+<!-- Vibrant Stats Dashboard -->
+<div class="stats-container fade-in" style="max-width: 1200px; margin: 0 auto 4rem auto;">
+    <div class="grid grid-4" style="gap: 2rem;">
+        <div class="glass-card metric-card" style="text-align: center; padding: 2rem; cursor: pointer; position: relative; overflow: hidden;">
+            <div class="metric-icon" style="font-size: 3rem; margin-bottom: 1rem; display: block; color: var(--nexus-primary); filter: drop-shadow(0 0 10px currentColor);">🚀</div>
+            <div class="metric-value" style="font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--nexus-primary-light); text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);">{{ projects|length }}</div>
+            <div class="metric-label" style="font-weight: 600; color: white; margin-bottom: 0.25rem;">Active Projects</div>
+            <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem;">Across all domains</div>
+        </div>
+        
+        <div class="glass-card metric-card" style="text-align: center; padding: 2rem; cursor: pointer; position: relative; overflow: hidden;">
+            <div class="metric-icon" style="font-size: 3rem; margin-bottom: 1rem; display: block; color: var(--nexus-success); filter: drop-shadow(0 0 10px currentColor);">✅</div>
+            <div class="metric-value" style="font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--nexus-success); text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);">
+                {{ projects | selectattr("status", "equalto", "completed") | list | length }}
+            </div>
+            <div class="metric-label" style="font-weight: 600; color: white; margin-bottom: 0.25rem;">Completed</div>
+            <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem;">Successfully delivered</div>
+        </div>
+        
+        <div class="glass-card metric-card" style="text-align: center; padding: 2rem; cursor: pointer; position: relative; overflow: hidden;">
+            <div class="metric-icon" style="font-size: 3rem; margin-bottom: 1rem; display: block; color: var(--nexus-accent); filter: drop-shadow(0 0 10px currentColor);">📊</div>
+            <div class="metric-value" style="font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--nexus-accent); text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);">
+                {% set total_gates = projects | sum(attribute="total_gates") %}
+                {% set completed_gates = projects | sum(attribute="gates_completed") %}
+                {{ "%.0f" | format((completed_gates / total_gates * 100) if total_gates > 0 else 0) }}%
+            </div>
+            <div class="metric-label" style="font-weight: 600; color: white; margin-bottom: 0.25rem;">Overall Progress</div>
+            <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem;">Across all gates</div>
+        </div>
+        
+        <div class="glass-card metric-card" style="text-align: center; padding: 2rem; cursor: pointer; position: relative; overflow: hidden;">
+            <div class="metric-icon" style="font-size: 3rem; margin-bottom: 1rem; display: block; color: var(--nexus-secondary); filter: drop-shadow(0 0 10px currentColor);">🎯</div>
+            <div class="metric-value" style="font-size: 3rem; font-weight: 900; margin-bottom: 0.5rem; color: var(--nexus-secondary); text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);">
+                {{ stats.total_use_cases if stats else 4 }}
+            </div>
+            <div class="metric-label" style="font-weight: 600; color: white; margin-bottom: 0.25rem;">Use Cases Available</div>
+            <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem;">Real-world solutions</div>
+        </div>
+    </div>
+</div>
+
+<!-- Active Projects Section -->
+<div class="projects-section fade-in" style="max-width: 1200px; margin: 0 auto 4rem auto;">
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+        <div class="section-header" style="padding: 2.5rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: #f8fafc; letter-spacing: -0.02em;">
+                🚀 Your Projects
+            </h2>
+            <p style="color: #94a3b8; margin: 0;">Track progress across all your active initiatives</p>
+        </div>
+        
+        <div style="padding: 2rem;">
+            {% if projects %}
+                <div class="grid grid-2" style="gap: 2rem;">
+                    {% for project in projects %}
+                    <div class="project-card glass-card" style="padding: 2rem; cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255, 255, 255, 0.1);"
+                         onclick="location.href='{{ url_for('project_detail', project_id=project.id) }}'">
+                        
+                        <!-- Hover glow effect -->
+                        <div class="project-glow" style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--nexus-primary), var(--nexus-secondary)); opacity: 0; transition: opacity 0.3s ease;"></div>
+                        
+                        <!-- Project Header -->
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                            <div style="flex: 1;">
+                                <h3 style="margin: 0; color: #f8fafc; font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.75rem; letter-spacing: -0.01em;">{{ project.title }}</h3>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div style="font-size: 1.2rem; filter: drop-shadow(0 0 8px currentColor);">
+                                        {% if project.domain == 'health' %}
+                                            💪
+                                        {% elif project.domain == 'software' %}
+                                            💻
+                                        {% elif project.domain == 'education' %}
+                                            📚
+                                        {% elif project.domain == 'business' %}
+                                            🚀
+                                        {% else %}
+                                            🎯
+                                        {% endif %}
+                                    </div>
+                                    <span class="tag" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.8rem; font-weight: 500; text-transform: capitalize;">{{ project.domain }}</span>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: right;">
+                                {% if project.status == 'active' %}
+                                    <span class="badge badge-success" style="backdrop-filter: blur(8px);">Active</span>
+                                {% elif project.status == 'planning' %}
+                                    <span class="badge badge-info" style="backdrop-filter: blur(8px);">Planning</span>
+                                {% elif project.status == 'completed' %}
+                                    <span class="badge badge-primary" style="backdrop-filter: blur(8px);">Completed</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Section -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <span style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); font-weight: 500;">Progress</span>
+                                <span style="font-size: 0.9rem; font-weight: 700; color: var(--nexus-primary-light);">{{ project.progress }}%</span>
+                            </div>
+                            <div class="progress" style="height: 0.75rem; background: rgba(255, 255, 255, 0.1); border-radius: 1rem; overflow: hidden; backdrop-filter: blur(4px);">
+                                <div class="progress-bar" style="height: 100%; background: linear-gradient(90deg, var(--nexus-primary), var(--nexus-secondary)); border-radius: 1rem; width: {{ project.progress }}%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); position: relative;">
+                                    <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: progressShine 2s infinite;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem;">
+                                🎯 <span>Gates: {{ project.gates_completed }}/{{ project.total_gates }}</span>
+                            </span>
+                            <div class="view-button" style="display: flex; align-items: center; gap: 0.5rem; color: var(--nexus-primary-light); font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;">
+                                <span>View Details</span>
+                                <span style="transform: translateX(0); transition: transform 0.3s ease;">→</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 4rem;">
+                    <div style="font-size: 5rem; margin-bottom: 2rem; opacity: 0.6; filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));">🚀</div>
+                    <h3 style="color: white; margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700;">Ready to Launch?</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+                        Start your systematic journey by creating your first project with real-world impact
+                    </p>
+                    <a href="{{ url_for('create_project') }}" class="btn btn-primary">🎯 Create First Project</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions Section -->
+<div class="actions-section fade-in" style="max-width: 1200px; margin: 0 auto 4rem auto;">
+    <div class="grid grid-3" style="gap: 2rem;">
+        <div class="action-card glass-card" style="text-align: center; padding: 2.5rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;" onclick="location.href='{{ url_for('templates') }}'">
+            <div style="font-size: 4rem; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));">📚</div>
+            <h3 style="color: #f8fafc; margin-bottom: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em;">Browse Use Cases</h3>
+            <p style="color: #94a3b8; margin-bottom: 2rem; line-height: 1.5;">Explore real-world use cases that solve authentic problems across multiple domains</p>
+            <div class="btn btn-secondary" style="pointer-events: none;">Explore Gallery</div>
+        </div>
+        
+        <div class="action-card glass-card" style="text-align: center; padding: 2.5rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;" onclick="location.href='{{ url_for('ai_mentor') }}'">
+            <div style="font-size: 4rem; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.4));">🤖</div>
+            <h3 style="color: #f8fafc; margin-bottom: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em;">AI Mentor</h3>
+            <p style="color: #94a3b8; margin-bottom: 2rem; line-height: 1.5;">Get intelligent guidance and personalized feedback on your project journey</p>
+            <div class="btn btn-secondary" style="pointer-events: none;">Get Guidance</div>
+        </div>
+        
+        <div class="action-card glass-card" style="text-align: center; padding: 2.5rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;" onclick="location.href='{{ url_for('leaderboard') }}'">
+            <div style="font-size: 4rem; margin-bottom: 1.5rem; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));">🏆</div>
+            <h3 style="color: #f8fafc; margin-bottom: 1rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em;">Leaderboard</h3>
+            <p style="color: #94a3b8; margin-bottom: 2rem; line-height: 1.5;">Track your progress and see how you rank among the NEXUS community</p>
+            <div class="btn btn-secondary" style="pointer-events: none;">View Rankings</div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity Section -->
+{% if projects %}
+<div class="activity-section fade-in" style="max-width: 1200px; margin: 0 auto;">
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+        <div class="section-header" style="padding: 2.5rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: #f8fafc; letter-spacing: -0.02em;">
+                ⚡ Recent Activity
+            </h2>
+            <p style="color: #94a3b8; margin: 0;">Latest updates from your project journey</p>
+        </div>
+        
+        <div style="padding: 2rem;">
+            <div style="display: grid; gap: 1.5rem;">
+                {% for project in projects[:3] %}
+                <div class="activity-item" style="display: flex; align-items: center; padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; backdrop-filter: blur(8px); transition: all 0.3s ease; cursor: pointer;" onclick="location.href='{{ url_for('project_detail', project_id=project.id) }}'">
+                    <!-- Project Avatar -->
+                    <div style="width: 4rem; height: 4rem; background: linear-gradient(135deg, var(--nexus-primary), var(--nexus-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.2rem; margin-right: 1.5rem; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);">
+                        {{ project.title[0] }}
+                    </div>
+                    
+                    <!-- Activity Info -->
+                    <div style="flex: 1;">
+                        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem; letter-spacing: -0.01em;">{{ project.title }}</div>
+                        <div style="color: #94a3b8; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: var(--nexus-primary-light);">
+                                {% if project.status == 'active' %}
+                                    🎯 Currently in Gate {{ project.gates_completed + 1 }}
+                                {% elif project.status == 'planning' %}
+                                    📋 Project planning phase
+                                {% else %}
+                                    ✅ Project completed successfully
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Badge -->
+                    <div style="text-align: right;">
+                        <div style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.5rem 1rem; border-radius: 1rem; backdrop-filter: blur(4px); font-size: 0.875rem; font-weight: 600; color: white;">
+                            {{ project.progress }}%
+                        </div>
+                        <div style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; margin-top: 0.25rem;">
+                            2 hours ago
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced hover effects for metric cards
+    const metricCards = document.querySelectorAll('.metric-card');
+    metricCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.05)';
+            this.style.boxShadow = '0 25px 50px 0 rgba(31, 38, 135, 0.6)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+        });
+    });
+    
+    // Enhanced hover effects for project cards
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach(card => {
+        const projectGlow = card.querySelector('.project-glow');
+        const viewButton = card.querySelector('.view-button span:last-child');
+        
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+            this.style.boxShadow = '0 20px 40px 0 rgba(99, 102, 241, 0.4)';
+            if (projectGlow) projectGlow.style.opacity = '1';
+            if (viewButton) viewButton.style.transform = 'translateX(5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+            if (projectGlow) projectGlow.style.opacity = '0';
+            if (viewButton) viewButton.style.transform = 'translateX(0)';
+        });
+    });
+    
+    // Enhanced hover effects for action cards
+    const actionCards = document.querySelectorAll('.action-card');
+    actionCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+            this.style.boxShadow = '0 20px 40px 0 rgba(99, 102, 241, 0.3)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+        });
+    });
+    
+    // Enhanced hover effects for activity items
+    const activityItems = document.querySelectorAll('.activity-item');
+    activityItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.background = 'rgba(255, 255, 255, 0.1)';
+            this.style.transform = 'translateX(8px)';
+            this.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.background = 'rgba(255, 255, 255, 0.05)';
+            this.style.transform = 'translateX(0)';
+            this.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        });
+    });
+    
+    // Animate progress bars on load
+    const progressBars = document.querySelectorAll('.progress-bar');
+    setTimeout(() => {
+        progressBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = width;
+            }, 200);
+        });
+    }, 500);
+    
+    // Staggered fade-in animation for sections
+    const sections = document.querySelectorAll('.fade-in');
+    sections.forEach((section, index) => {
+        section.style.animationDelay = `${index * 0.2}s`;
+    });
+    
+    // Add click animations
+    function addClickAnimation(element) {
+        element.addEventListener('click', function() {
+            this.style.transform += ' scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = this.style.transform.replace(' scale(0.98)', '');
+            }, 150);
+        });
+    }
+    
+    // Apply click animations to interactive elements
+    [...metricCards, ...projectCards, ...actionCards, ...activityItems].forEach(addClickAnimation);
+});
+</script>
+{% endblock %}
+
+{% endblock %}

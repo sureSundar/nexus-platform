@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nexus:NexusProject 
+    xmlns:nexus="http://nexus.platform/universal"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://nexus.platform/universal ../schemas/nexus_universal.xsd"
+    id="test-project-001" 
+    version="2.0">
+    
+    <nexus:metadata>
+        <nexus:title>Test NEXUS Project</nexus:title>
+        <nexus:description>A test project to validate the NEXUS Universal Schema</nexus:description>
+        <nexus:created_by>NEXUS Team</nexus:created_by>
+        <nexus:created_date>2025-08-13T11:59:00+05:30</nexus:created_date>
+        <nexus:last_updated>2025-08-13T11:59:00+05:30</nexus:last_updated>
+        <nexus:status>planning</nexus:status>
+        <nexus:tags>
+            <nexus:tag>test</nexus:tag>
+            <nexus:tag>validation</nexus:tag>
+            <nexus:tag>schema</nexus:tag>
+        </nexus:tags>
+    </nexus:metadata>
+    
+    <nexus:domain>
+        <nexus:domain_type>software_development</nexus:domain_type>
+        <nexus:domain_name>Platform Development</nexus:domain_name>
+        <nexus:domain_description>Testing the NEXUS universal schema capabilities</nexus:domain_description>
+        <nexus:impact_scale>global</nexus:impact_scale>
+        <nexus:time_horizon>long</nexus:time_horizon>
+        <nexus:complexity_level>8</nexus:complexity_level>
+        <nexus:urgency_level>high</nexus:urgency_level>
+        <nexus:innovation_level>breakthrough</nexus:innovation_level>
+        
+        <nexus:resource_requirements>
+            <nexus:time_investment>
+                <nexus:estimated_duration>P6M</nexus:estimated_duration>
+                <nexus:time_commitment>Full-time development effort</nexus:time_commitment>
+                <nexus:deadline>2026-02-13T00:00:00+05:30</nexus:deadline>
+            </nexus:time_investment>
+            
+            <nexus:human_resources>
+                <nexus:team_size>5</nexus:team_size>
+                <nexus:required_roles>
+                    <nexus:role>Software Architect</nexus:role>
+                    <nexus:role>Full-stack Developer</nexus:role>
+                    <nexus:role>AI/ML Engineer</nexus:role>
+                    <nexus:role>UX Designer</nexus:role>
+                    <nexus:role>DevOps Engineer</nexus:role>
+                </nexus:required_roles>
+                <nexus:skill_requirements>
+                    <nexus:skill>
+                        <nexus:name>Python</nexus:name>
+                        <nexus:proficiency_level>advanced</nexus:proficiency_level>
+                        <nexus:required>true</nexus:required>
+                    </nexus:skill>
+                    <nexus:skill>
+                        <nexus:name>React</nexus:name>
+                        <nexus:proficiency_level>intermediate</nexus:proficiency_level>
+                        <nexus:required>true</nexus:required>
+                    </nexus:skill>
+                </nexus:skill_requirements>
+                <nexus:experience_level>senior</nexus:experience_level>
+            </nexus:human_resources>
+        </nexus:resource_requirements>
+        
+        <nexus:success_criteria>
+            <nexus:criterion>Platform supports universal challenge creation</nexus:criterion>
+            <nexus:criterion>AI assessment engine functional</nexus:criterion>
+            <nexus:criterion>User adoption exceeds 1000 active users</nexus:criterion>
+        </nexus:success_criteria>
+        
+        <nexus:risk_assessment>
+            <nexus:risk_factor>
+                <nexus:description>Technology complexity may cause delays</nexus:description>
+                <nexus:probability>medium</nexus:probability>
+                <nexus:impact>moderate</nexus:impact>
+                <nexus:mitigation>Incremental development with regular reviews</nexus:mitigation>
+            </nexus:risk_factor>
+        </nexus:risk_assessment>
+        
+        <nexus:stakeholder_analysis>
+            <nexus:stakeholder>
+                <nexus:name>Development Team</nexus:name>
+                <nexus:role>Implementation</nexus:role>
+                <nexus:influence_level>high</nexus:influence_level>
+                <nexus:interest_level>critical</nexus:interest_level>
+                <nexus:engagement_strategy>Daily standups and sprint reviews</nexus:engagement_strategy>
+            </nexus:stakeholder>
+        </nexus:stakeholder_analysis>
+        
+        <nexus:ai_configuration>
+            <nexus:provider>OpenAI</nexus:provider>
+            <nexus:model>gpt-4</nexus:model>
+            <nexus:domain_expertise>Software Development</nexus:domain_expertise>
+            <nexus:assessment_style>Comprehensive with actionable feedback</nexus:assessment_style>
+        </nexus:ai_configuration>
+    </nexus:domain>
+    
+    <nexus:collaboration>
+        <nexus:mode>collaborative</nexus:mode>
+        <nexus:visibility level="public">public</nexus:visibility>
+        <nexus:team_settings>
+            <nexus:max_team_size>10</nexus:max_team_size>
+            <nexus:collaboration_tools>Slack, GitHub, Figma</nexus:collaboration_tools>
+        </nexus:team_settings>
+    </nexus:collaboration>
+    
+    <nexus:gates>
+        <nexus:gate id="gate-001" sequence="1">
+            <nexus:gate_info>
+                <nexus:name>Requirements Definition</nexus:name>
+                <nexus:description>Define and validate all project requirements</nexus:description>
+                <nexus:phase>Planning</nexus:phase>
+                <nexus:estimated_duration>P14D</nexus:estimated_duration>
+                <nexus:difficulty_level>intermediate</nexus:difficulty_level>
+            </nexus:gate_info>
+            
+            <nexus:etvx_criteria>
+                <nexus:entry_criteria>
+                    <nexus:criterion>Project vision approved</nexus:criterion>
+                    <nexus:criterion>Stakeholders identified</nexus:criterion>
+                </nexus:entry_criteria>
+                
+                <nexus:tasks>
+                    <nexus:task>
+                        <nexus:name>Requirements Gathering</nexus:name>
+                        <nexus:description>Collect and document all functional and non-functional requirements</nexus:description>
+                        <nexus:estimated_effort>P7D</nexus:estimated_effort>
+                    </nexus:task>
+                </nexus:tasks>
+                
+                <nexus:verification_criteria>
+                    <nexus:criterion>All requirements documented</nexus:criterion>
+                    <nexus:criterion>Stakeholder review completed</nexus:criterion>
+                </nexus:verification_criteria>
+                
+                <nexus:exit_criteria>
+                    <nexus:criterion>Requirements approved by stakeholders</nexus:criterion>
+                    <nexus:criterion>Traceability matrix created</nexus:criterion>
+                </nexus:exit_criteria>
+            </nexus:etvx_criteria>
+            
+            <nexus:deliverables>
+                <nexus:deliverable id="del-001" required="true">
+                    <nexus:deliverable_info>
+                        <nexus:name>Product Requirements Document</nexus:name>
+                        <nexus:label>PRD</nexus:label>
+                        <nexus:description>Comprehensive product requirements specification</nexus:description>
+                        <nexus:deliverable_type>text_document</nexus:deliverable_type>
+                        <nexus:estimated_effort>P5D</nexus:estimated_effort>
+                    </nexus:deliverable_info>
+                    
+                    <nexus:content_specification>
+                        <nexus:input_type>rich_text</nexus:input_type>
+                        <nexus:format_requirements>Markdown format with structured sections</nexus:format_requirements>
+                        <nexus:length_constraints>
+                            <nexus:min_length>5000</nexus:min_length>
+                            <nexus:target_length>10000</nexus:target_length>
+                        </nexus:length_constraints>
+                    </nexus:content_specification>
+                    
+                    <nexus:assessment_rubric>
+                        <nexus:criterion>
+                            <nexus:name>Completeness</nexus:name>
+                            <nexus:description>All required sections present and detailed</nexus:description>
+                            <nexus:weight>0.4</nexus:weight>
+                            <nexus:performance_levels>
+                                <nexus:level>
+                                    <nexus:score_range>90-100</nexus:score_range>
+                                    <nexus:description>All sections complete with comprehensive detail</nexus:description>
+                                </nexus:level>
+                                <nexus:level>
+                                    <nexus:score_range>70-89</nexus:score_range>
+                                    <nexus:description>Most sections complete with good detail</nexus:description>
+                                </nexus:level>
+                            </nexus:performance_levels>
+                        </nexus:criterion>
+                        <nexus:scoring_scale>
+                            <nexus:min_score>0</nexus:min_score>
+                            <nexus:max_score>100</nexus:max_score>
+                            <nexus:scale_type>percentage</nexus:scale_type>
+                        </nexus:scoring_scale>
+                        <nexus:quality_threshold>80</nexus:quality_threshold>
+                    </nexus:assessment_rubric>
+                    
+                    <nexus:ai_prompts>
+                        <nexus:assessment_prompt>Evaluate this PRD for completeness, clarity, and technical feasibility</nexus:assessment_prompt>
+                        <nexus:mentoring_prompt>Provide specific suggestions to improve this PRD</nexus:mentoring_prompt>
+                        <nexus:validation_prompt>Verify all requirements are testable and traceable</nexus:validation_prompt>
+                        <nexus:domain_context>Software development project for a universal platform</nexus:domain_context>
+                    </nexus:ai_prompts>
+                </nexus:deliverable>
+            </nexus:deliverables>
+            
+            <nexus:validation_rules>
+                <nexus:rule>All deliverables must pass quality threshold</nexus:rule>
+                <nexus:rule>Stakeholder approval required for gate completion</nexus:rule>
+            </nexus:validation_rules>
+            
+            <nexus:ai_assessment>
+                <nexus:enabled>true</nexus:enabled>
+                <nexus:threshold>80</nexus:threshold>
+            </nexus:ai_assessment>
+        </nexus:gate>
+    </nexus:gates>
+    
+</nexus:NexusProject>

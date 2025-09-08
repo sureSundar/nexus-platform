@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Neural Engineering eXecution Unified System</title>
+    
+    <!-- NEXUS Design System -->
+    <style>
+        :root {
+            --nexus-primary: #2563eb;
+            --nexus-primary-light: #3b82f6;
+            --nexus-primary-dark: #1d4ed8;
+            --nexus-secondary: #64748b;
+            --nexus-success: #059669;
+            --nexus-warning: #d97706;
+            --nexus-danger: #dc2626;
+            --nexus-info: #0891b2;
+            
+            --nexus-bg: #f8fafc;
+            --nexus-bg-alt: #f1f5f9;
+            --nexus-surface: #ffffff;
+            
+            --nexus-text: #0f172a;
+            --nexus-text-secondary: #475569;
+            --nexus-text-muted: #64748b;
+            
+            --nexus-border: #e2e8f0;
+            --nexus-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --nexus-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --nexus-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            --nexus-radius: 0.75rem;
+            --nexus-spacing: 1rem;
+            --nexus-spacing-lg: 2rem;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--nexus-bg);
+            color: var(--nexus-text);
+            line-height: 1.6;
+        }
+        
+        .nexus-header {
+            background: linear-gradient(135deg, var(--nexus-primary), var(--nexus-primary-dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--nexus-shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nexus-nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--nexus-spacing);
+        }
+        
+        .nexus-logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+        }
+        
+        .nexus-nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--nexus-spacing-lg);
+        }
+        
+        .nexus-nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .nexus-nav-links a:hover,
+        .nexus-nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nexus-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--nexus-spacing-lg);
+        }
+        
+        .nexus-card {
+            background: var(--nexus-surface);
+            border-radius: var(--nexus-radius);
+            box-shadow: var(--nexus-shadow);
+            border: 1px solid var(--nexus-border);
+            overflow: hidden;
+            margin-bottom: var(--nexus-spacing);
+        }
+        
+        .nexus-card-header {
+            padding: var(--nexus-spacing-lg);
+            border-bottom: 1px solid var(--nexus-border);
+            background: var(--nexus-bg-alt);
+        }
+        
+        .nexus-card-body {
+            padding: var(--nexus-spacing-lg);
+        }
+        
+        .nexus-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .nexus-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--nexus-radius);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+        }
+        
+        .nexus-btn-primary {
+            background: var(--nexus-primary);
+            color: white;
+        }
+        
+        .nexus-btn-primary:hover {
+            background: var(--nexus-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--nexus-shadow-lg);
+        }
+        
+        .nexus-btn-outline {
+            background: transparent;
+            color: var(--nexus-primary);
+            border: 2px solid var(--nexus-primary);
+        }
+        
+        .nexus-btn-outline:hover {
+            background: var(--nexus-primary);
+            color: white;
+        }
+        
+        .nexus-grid {
+            display: grid;
+            gap: var(--nexus-spacing-lg);
+        }
+        
+        .nexus-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .nexus-grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .nexus-grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        
+        .text-center { text-align: center; }
+        .text-muted { color: var(--nexus-text-muted); }
+        .mb-4 { margin-bottom: var(--nexus-spacing-lg); }
+        .mt-4 { margin-top: var(--nexus-spacing-lg); }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .nexus-container { padding: var(--nexus-spacing); }
+            .nexus-nav { flex-direction: column; gap: var(--nexus-spacing); }
+            .nexus-nav-links { gap: var(--nexus-spacing); }
+            .nexus-grid-2, .nexus-grid-3, .nexus-grid-4 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="nexus-header">
+        <nav class="nexus-nav">
+            <div class="nexus-logo">NEXUS</div>
+            <ul class="nexus-nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#create" class="nav-link">Create</a></li>
+                <li><a href="#templates" class="nav-link">Templates</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="nexus-section">
+            <div class="nexus-container">
+                <!-- Hero -->
+                <div class="text-center mb-4" style="padding: 4rem 0;">
+                    <div style="background: linear-gradient(135deg, var(--nexus-primary), var(--nexus-primary-dark)); color: white; padding: 4rem; border-radius: var(--nexus-radius); margin-bottom: 3rem;">
+                        <h1 style="font-size: 3.5rem; font-weight: 900; letter-spacing: 0.1em; margin-bottom: 1rem;">NEXUS</h1>
+                        <p style="font-size: 1.5rem; margin-bottom: 0.5rem; opacity: 0.95;">Neural Engineering eXecution Unified System</p>
+                        <p style="font-size: 1.125rem; opacity: 0.8; max-width: 600px; margin: 0 auto 2rem;">
+                            Systematic ideation-to-implementation platform for ANY domain. 
+                            Transform ideas into reality with AI-powered guidance.
+                        </p>
+                        <button onclick="showSection('create')" class="nexus-btn nexus-btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem; background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.3);">
+                            🚀 Start Your Project
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <h2 class="text-center mb-4" style="font-size: 2.5rem; font-weight: 700; color: var(--nexus-primary);">Why NEXUS?</h2>
+                
+                <div class="nexus-grid nexus-grid-3">
+                    <div class="nexus-card">
+                        <div class="nexus-card-body text-center">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🌍</div>
+                            <h3 class="nexus-card-title">Truly Universal</h3>
+                            <p class="text-muted">Works for ANY domain - software, health, business, arts, community projects, and more.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nexus-card">
+                        <div class="nexus-card-body text-center">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+                            <h3 class="nexus-card-title">AI-Powered</h3>
+                            <p class="text-muted">Built-in AI mentor provides intelligent assessment and personalized guidance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nexus-card">
+                        <div class="nexus-card-body text-center">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                            <h3 class="nexus-card-title">ETVX Methodology</h3>
+                            <p class="text-muted">Proven Entry-Task-Verification-eXit framework ensures systematic progress.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Stats -->
+                <div class="mt-4">
+                    <div class="nexus-grid nexus-grid-4 text-center">
+                        <div>
+                            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-primary);">500+</div>
+                            <div class="text-muted">Project Templates</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-success);">15+</div>
+                            <div class="text-muted">Universal Domains</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-warning);">AI</div>
+                            <div class="text-muted">Powered Assessment</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-info);">100%</div>
+                            <div class="text-muted">Systematic</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="nexus-section" style="display: none;">
+            <div class="nexus-container">
+                <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--nexus-primary); margin-bottom: 2rem;">Your NEXUS Dashboard</h1>
+                
+                <div class="nexus-card">
+                    <div class="nexus-card-body text-center">
+                        <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;">🚀</div>
+                        <h3>Welcome to NEXUS!</h3>
+                        <p class="text-muted mb-4">This is a demonstration of the NEXUS web interface. In the full version, you would see your active projects, progress tracking, and AI recommendations here.</p>
+                        <button onclick="showSection('create')" class="nexus-btn nexus-btn-primary">Create Your First Project</button>
+                    </div>
+                </div>
+
+                <!-- Sample Project Cards -->
+                <div class="nexus-grid nexus-grid-2 mt-4">
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">🏃 30-Day Marathon Training</h3>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                                <span style="background: rgba(5, 150, 105, 0.1); color: var(--nexus-success); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600;">HEALTH</span>
+                                <span style="background: rgba(217, 119, 6, 0.1); color: var(--nexus-warning); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600;">ACTIVE</span>
+                            </div>
+                        </div>
+                        <div class="nexus-card-body">
+                            <p class="text-muted">Systematic training program to complete first marathon using NEXUS methodology.</p>
+                            <div style="margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.875rem; font-weight: 600;">Progress</span>
+                                    <span style="font-size: 0.875rem; color: var(--nexus-primary);">65%</span>
+                                </div>
+                                <div style="width: 100%; height: 8px; background: var(--nexus-bg); border-radius: 4px; overflow: hidden;">
+                                    <div style="height: 100%; background: linear-gradient(90deg, var(--nexus-primary), var(--nexus-primary-light)); width: 65%; transition: width 0.5s ease;"></div>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.875rem; color: var(--nexus-primary);">🚪 Current Gate: Implementation & Training</div>
+                        </div>
+                    </div>
+
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">💻 AI Chatbot Development</h3>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                                <span style="background: rgba(37, 99, 235, 0.1); color: var(--nexus-primary); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600;">SOFTWARE</span>
+                                <span style="background: rgba(100, 116, 139, 0.1); color: var(--nexus-secondary); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600;">PLANNING</span>
+                            </div>
+                        </div>
+                        <div class="nexus-card-body">
+                            <p class="text-muted">Building an intelligent chatbot for customer service automation.</p>
+                            <div style="margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.875rem; font-weight: 600;">Progress</span>
+                                    <span style="font-size: 0.875rem; color: var(--nexus-primary);">25%</span>
+                                </div>
+                                <div style="width: 100%; height: 8px; background: var(--nexus-bg); border-radius: 4px; overflow: hidden;">
+                                    <div style="height: 100%; background: linear-gradient(90deg, var(--nexus-primary), var(--nexus-primary-light)); width: 25%; transition: width 0.5s ease;"></div>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.875rem; color: var(--nexus-primary);">🚪 Current Gate: Requirements & Planning</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Section -->
+        <section id="create" class="nexus-section" style="display: none;">
+            <div class="nexus-container">
+                <div class="text-center mb-4">
+                    <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--nexus-primary); margin-bottom: 0.5rem;">Create Your NEXUS Project</h1>
+                    <p style="font-size: 1.125rem;" class="text-muted">Transform your idea into reality with systematic ETVX methodology</p>
+                </div>
+
+                <div class="nexus-card" style="max-width: 800px; margin: 0 auto;">
+                    <div class="nexus-card-header">
+                        <h2 class="nexus-card-title">Project Details</h2>
+                    </div>
+                    <div class="nexus-card-body">
+                        <form id="projectForm">
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Project Title *</label>
+                                <input type="text" style="width: 100%; padding: 0.75rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius);" placeholder="Enter your project title" required>
+                            </div>
+
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Description *</label>
+                                <textarea style="width: 100%; padding: 0.75rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); min-height: 120px;" placeholder="Describe what you want to achieve" required></textarea>
+                            </div>
+
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 1rem;">Choose Your Domain *</label>
+                                <div class="nexus-grid nexus-grid-3">
+                                    <div class="domain-option" style="padding: 1rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); text-align: center; cursor: pointer; transition: all 0.2s;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💻</div>
+                                        <div style="font-weight: 600;">Software Development</div>
+                                    </div>
+                                    <div class="domain-option" style="padding: 1rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); text-align: center; cursor: pointer; transition: all 0.2s;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏃</div>
+                                        <div style="font-weight: 600;">Health & Wellness</div>
+                                    </div>
+                                    <div class="domain-option" style="padding: 1rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); text-align: center; cursor: pointer; transition: all 0.2s;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💼</div>
+                                        <div style="font-weight: 600;">Business</div>
+                                    </div>
+                                    <div class="domain-option" style="padding: 1rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); text-align: center; cursor: pointer; transition: all 0.2s;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎨</div>
+                                        <div style="font-weight: 600;">Arts & Creativity</div>
+                                    </div>
+                                    <div class="domain-option" style="padding: 1rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); text-align: center; cursor: pointer; transition: all 0.2s;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🤝</div>
+                                        <div style="font-weight: 600;">Community</div>
+                                    </div>
+                                    <div class="domain-option" style="padding: 1rem; border: 2px solid var(--nexus-border); border-radius: var(--nexus-radius); text-align: center; cursor: pointer; transition: all 0.2s;">
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌱</div>
+                                        <div style="font-weight: 600;">Personal Development</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem; text-center;">
+                                <button type="submit" class="nexus-btn nexus-btn-primary">🚀 Create Project</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section id="templates" class="nexus-section" style="display: none;">
+            <div class="nexus-container">
+                <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--nexus-primary); margin-bottom: 2rem;">Project Templates</h1>
+                
+                <div class="nexus-card mb-4">
+                    <div class="nexus-card-body text-center">
+                        <h3 style="margin-bottom: 1rem;">500+ Pre-Built Templates</h3>
+                        <p class="text-muted">Browse our extensive library of proven project templates across 15+ domains</p>
+                    </div>
+                </div>
+
+                <div class="nexus-grid nexus-grid-3">
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">📱 Mobile App Development</h3>
+                            <span style="background: rgba(37, 99, 235, 0.1); color: var(--nexus-primary); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;">SOFTWARE</span>
+                        </div>
+                        <div class="nexus-card-body">
+                            <p class="text-muted">Complete template for building mobile applications with modern frameworks</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="nexus-btn nexus-btn-outline">Use Template</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">💪 Fitness Transformation</h3>
+                            <span style="background: rgba(5, 150, 105, 0.1); color: var(--nexus-success); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;">HEALTH</span>
+                        </div>
+                        <div class="nexus-card-body">
+                            <p class="text-muted">30-90 day fitness programs with systematic tracking and AI coaching</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="nexus-btn nexus-btn-outline">Use Template</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">🏠 Home Renovation</h3>
+                            <span style="background: rgba(217, 119, 6, 0.1); color: var(--nexus-warning); padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem;">HOME & FAMILY</span>
+                        </div>
+                        <div class="nexus-card-body">
+                            <p class="text-muted">Step-by-step home improvement projects with budget and timeline tracking</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="nexus-btn nexus-btn-outline">Use Template</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="nexus-section" style="display: none;">
+            <div class="nexus-container">
+                <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--nexus-primary); margin-bottom: 2rem;">NEXUS Community</h1>
+                
+                <div class="nexus-grid nexus-grid-2">
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">🏆 Leaderboards</h3>
+                        </div>
+                        <div class="nexus-card-body">
+                            <div style="margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--nexus-border);">
+                                    <div>🥇 Alex Chen</div>
+                                    <div style="font-weight: 700;">2,450 pts</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--nexus-border);">
+                                    <div>🥈 Sarah Johnson</div>
+                                    <div style="font-weight: 700;">1,890 pts</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                                    <div>🥉 Mike Rodriguez</div>
+                                    <div style="font-weight: 700;">1,340 pts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nexus-card">
+                        <div class="nexus-card-header">
+                            <h3 class="nexus-card-title">🤝 Active Collaborations</h3>
+                        </div>
+                        <div class="nexus-card-body">
+                            <div style="margin-bottom: 1rem; padding: 1rem; background: var(--nexus-bg-alt); border-radius: var(--nexus-radius);">
+                                <h4 style="margin-bottom: 0.5rem;">Community Garden Initiative</h4>
+                                <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 0.5rem;">45 participants • Local impact</p>
+                                <div style="width: 100%; height: 6px; background: var(--nexus-bg); border-radius: 3px; overflow: hidden;">
+                                    <div style="height: 100%; background: var(--nexus-success); width: 78%;"></div>
+                                </div>
+                            </div>
+                            <div style="padding: 1rem; background: var(--nexus-bg-alt); border-radius: var(--nexus-radius);">
+                                <h4 style="margin-bottom: 0.5rem;">Open Source AI Project</h4>
+                                <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 0.5rem;">23 participants • Global impact</p>
+                                <div style="width: 100%; height: 6px; background: var(--nexus-bg); border-radius: 3px; overflow: hidden;">
+                                    <div style="height: 100%; background: var(--nexus-primary); width: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: 4rem; padding: 2rem; text-align: center; color: var(--nexus-text-muted); background: var(--nexus-surface); border-top: 1px solid var(--nexus-border);">
+        <p><strong>NEXUS Platform</strong> - Neural Engineering eXecution Unified System</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem;">Where Ideas Become Reality Through Systematic Excellence</p>
+        <p style="margin-top: 1rem; font-size: 0.875rem;">
+            ✨ Demo Version - Full platform includes AI mentoring, project management, and community features
+        </p>
+    </footer>
+
+    <script>
+        // Simple navigation system
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.nexus-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`[href="#${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+        
+        // Navigation event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('href').substring(1);
+                    showSection(sectionId);
+                });
+            });
+            
+            // Domain selection
+            const domainOptions = document.querySelectorAll('.domain-option');
+            domainOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    domainOptions.forEach(opt => {
+                        opt.style.borderColor = 'var(--nexus-border)';
+                        opt.style.background = 'var(--nexus-surface)';
+                    });
+                    
+                    // Add active class to selected option
+                    this.style.borderColor = 'var(--nexus-primary)';
+                    this.style.background = 'rgba(37, 99, 235, 0.1)';
+                });
+                
+                // Hover effects
+                option.addEventListener('mouseenter', function() {
+                    if (this.style.borderColor !== 'rgb(37, 99, 235)') {
+                        this.style.borderColor = 'var(--nexus-primary)';
+                        this.style.background = 'var(--nexus-bg-alt)';
+                        this.style.transform = 'translateY(-2px)';
+                    }
+                });
+                
+                option.addEventListener('mouseleave', function() {
+                    if (this.style.borderColor !== 'rgb(37, 99, 235)') {
+                        this.style.borderColor = 'var(--nexus-border)';
+                        this.style.background = 'var(--nexus-surface)';
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            // Form submission
+            const projectForm = document.getElementById('projectForm');
+            if (projectForm) {
+                projectForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('🎉 Project created successfully!\n\nIn the full NEXUS platform, this would:\n• Create your project with AI-generated gates\n• Set up progress tracking\n• Connect you with domain experts\n• Begin AI mentoring\n\nThis is a demo showcasing the NEXUS interface.');
+                });
+            }
+            
+            // Add fade-in animation to cards
+            const cards = document.querySelectorAll('.nexus-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in');
+            });
+        });
+    </script>
+</body>
+</html>

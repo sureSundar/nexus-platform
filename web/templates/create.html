@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% block title %}Create Project - NEXUS Platform{% endblock %}
+
+{% block content %}
+<div class="nexus-container">
+    
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--nexus-primary); margin-bottom: 0.5rem;">
+            Create Your NEXUS Project
+        </h1>
+        <p class="text-secondary" style="font-size: 1.125rem;">
+            Transform your idea into reality with systematic ETVX methodology and AI guidance
+        </p>
+    </div>
+
+    <!-- Project Creation Form -->
+    <div class="nexus-card" style="max-width: 800px; margin: 0 auto;">
+        <div class="nexus-card-header">
+            <h2 class="nexus-card-title">Project Details</h2>
+        </div>
+        <div class="nexus-card-body">
+            <form id="createProjectForm">
+                
+                <!-- Project Title -->
+                <div class="nexus-form-group">
+                    <label for="title" class="nexus-label">Project Title *</label>
+                    <input type="text" id="title" name="title" class="nexus-input" 
+                           placeholder="Enter your project title" required>
+                    <div style="font-size: 0.875rem; color: var(--nexus-text-muted); margin-top: 0.25rem;">
+                        Be specific and inspiring. Example: "30-Day Marathon Training Program"
+                    </div>
+                </div>
+
+                <!-- Project Description -->
+                <div class="nexus-form-group">
+                    <label for="description" class="nexus-label">Project Description *</label>
+                    <textarea id="description" name="description" class="nexus-textarea" 
+                              placeholder="Describe what you want to achieve and why it matters" required></textarea>
+                    <div style="font-size: 0.875rem; color: var(--nexus-text-muted); margin-top: 0.25rem;">
+                        Explain your goals, motivation, and expected outcomes
+                    </div>
+                </div>
+
+                <!-- Domain Selection -->
+                <div class="nexus-form-group">
+                    <label class="nexus-label">Choose Your Domain *</label>
+                    <div style="font-size: 0.875rem; color: var(--nexus-text-muted); margin-bottom: 1rem;">
+                        Select the primary domain that best fits your project
+                    </div>
+                    
+                    <div class="nexus-grid nexus-grid-3" style="gap: 1rem;">
+                        {% for domain in domains %}
+                        <div class="domain-option" data-domain="{{ domain.id }}">
+                            <input type="radio" id="domain_{{ domain.id }}" name="domain" value="{{ domain.id }}" style="display: none;">
+                            <label for="domain_{{ domain.id }}" class="domain-card">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">{{ domain.icon }}</div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">{{ domain.name }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Collaboration Mode -->
+                <div class="nexus-form-group">
+                    <label class="nexus-label">Collaboration Mode *</label>
+                    <div style="font-size: 0.875rem; color: var(--nexus-text-muted); margin-bottom: 1rem;">
+                        How do you want to work on this project?
+                    </div>
+                    
+                    <div class="nexus-grid nexus-grid-2" style="gap: 1rem;">
+                        {% for mode in collaboration_modes %}
+                        <div class="collab-option" data-mode="{{ mode.id }}">
+                            <input type="radio" id="collab_{{ mode.id }}" name="collaboration_mode" value="{{ mode.id }}" style="display: none;">
+                            <label for="collab_{{ mode.id }}" class="collab-card">
+                                <div style="font-weight: 600; margin-bottom: 0.5rem;">{{ mode.name }}</div>
+                                <div style="font-size: 0.875rem; color: var(--nexus-text-secondary);">{{ mode.description }}</div>
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Project Settings -->
+                <div class="nexus-grid nexus-grid-2" style="gap: 1rem;">
+                    <!-- Impact Scale -->
+                    <div class="nexus-form-group">
+                        <label for="impact_scale" class="nexus-label">Impact Scale</label>
+                        <select id="impact_scale" name="impact_scale" class="nexus-select">
+                            <option value="personal">Personal</option>
+                            <option value="family">Family</option>
+                            <option value="local">Local Community</option>
+                            <option value="regional">Regional</option>
+                            <option value="national">National</option>
+                            <option value="global">Global</option>
+                        </select>
+                    </div>
+
+                    <!-- Complexity Level -->
+                    <div class="nexus-form-group">
+                        <label for="complexity_level" class="nexus-label">Complexity Level</label>
+                        <select id="complexity_level" name="complexity_level" class="nexus-select">
+                            <option value="1">1 - Beginner</option>
+                            <option value="2">2 - Easy</option>
+                            <option value="3">3 - Simple</option>
+                            <option value="4">4 - Moderate</option>
+                            <option value="5" selected>5 - Intermediate</option>
+                            <option value="6">6 - Challenging</option>
+                            <option value="7">7 - Advanced</option>
+                            <option value="8">8 - Complex</option>
+                            <option value="9">9 - Expert</option>
+                            <option value="10">10 - Master Level</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                    <button type="button" onclick="history.back()" class="nexus-btn nexus-btn-secondary">
+                        Cancel
+                    </button>
+                    <button type="submit" class="nexus-btn nexus-btn-primary">
+                        🚀 Create Project
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Preview -->
+    <div id="projectPreview" class="nexus-card mt-4" style="max-width: 800px; margin: 2rem auto 0; display: none;">
+        <div class="nexus-card-header">
+            <h3 class="nexus-card-title">🤖 AI Project Preview</h3>
+        </div>
+        <div class="nexus-card-body">
+            <div id="previewContent">
+                <!-- AI-generated preview will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Domain Information -->
+    <div class="nexus-card mt-4" style="max-width: 800px; margin: 2rem auto 0;">
+        <div class="nexus-card-header">
+            <h3 class="nexus-card-title">💡 What Happens Next?</h3>
+        </div>
+        <div class="nexus-card-body">
+            <div class="nexus-grid nexus-grid-3">
+                <div class="text-center">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--nexus-primary);">🚪</div>
+                    <h4 style="color: var(--nexus-primary); margin-bottom: 0.5rem;">ETVX Gates</h4>
+                    <p class="text-secondary" style="font-size: 0.875rem;">
+                        Your project will be structured with systematic gates, each with clear entry, task, 
+                        verification, and exit criteria.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--nexus-success);">🤖</div>
+                    <h4 style="color: var(--nexus-success); margin-bottom: 0.5rem;">AI Guidance</h4>
+                    <p class="text-secondary" style="font-size: 0.875rem;">
+                        Get intelligent feedback on your deliverables, personalized recommendations, 
+                        and domain-specific expertise.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--nexus-warning);">📊</div>
+                    <h4 style="color: var(--nexus-warning); margin-bottom: 0.5rem;">Progress Tracking</h4>
+                    <p class="text-secondary" style="font-size: 0.875rem;">
+                        Monitor your progress with beautiful dashboards, quality metrics, 
+                        and milestone celebrations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.domain-card, .collab-card {
+    display: block;
+    padding: 1rem;
+    border: 2px solid var(--nexus-border);
+    border-radius: var(--nexus-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--nexus-surface);
+    text-decoration: none;
+    color: inherit;
+}
+
+.domain-card:hover, .collab-card:hover {
+    border-color: var(--nexus-primary);
+    background: var(--nexus-bg-alt);
+    transform: translateY(-2px);
+    box-shadow: var(--nexus-shadow-lg);
+}
+
+.domain-option input:checked + .domain-card,
+.collab-option input:checked + .collab-card {
+    border-color: var(--nexus-primary);
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--nexus-primary);
+}
+
+.domain-card {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.collab-card {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--nexus-border);
+    border-radius: 50%;
+    border-top-color: var(--nexus-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('createProjectForm');
+    
+    // Form submission
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (!NEXUS.validateForm(form)) {
+            NEXUS.showAlert('Please fill in all required fields', 'warning');
+            return;
+        }
+        
+        // Get form data
+        const formData = new FormData(form);
+        const projectData = {
+            title: formData.get('title'),
+            description: formData.get('description'),
+            domain: formData.get('domain'),
+            collaboration_mode: formData.get('collaboration_mode'),
+            impact_scale: formData.get('impact_scale'),
+            complexity_level: formData.get('complexity_level')
+        };
+        
+        // Validate required fields
+        if (!projectData.domain) {
+            NEXUS.showAlert('Please select a domain', 'warning');
+            return;
+        }
+        
+        if (!projectData.collaboration_mode) {
+            NEXUS.showAlert('Please select a collaboration mode', 'warning');
+            return;
+        }
+        
+        // Show loading
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="loading"></span> Creating Project...';
+        submitBtn.disabled = true;
+        
+        try {
+            const response = await NEXUS.api.post('/api/create_project', projectData);
+            
+            if (response.success) {
+                NEXUS.showAlert('Project created successfully!', 'success');
+                
+                // Redirect to project page
+                setTimeout(() => {
+                    window.location.href = `/project/${response.project_id}`;
+                }, 1500);
+            } else {
+                NEXUS.showAlert('Failed to create project: ' + (response.error || 'Unknown error'), 'danger');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            NEXUS.showAlert('Error creating project: ' + error.message, 'danger');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    // Domain selection preview
+    const domainOptions = document.querySelectorAll('.domain-option');
+    domainOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            const domain = this.dataset.domain;
+            updateProjectPreview();
+        });
+    });
+    
+    // Collaboration mode selection
+    const collabOptions = document.querySelectorAll('.collab-option');
+    collabOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            updateProjectPreview();
+        });
+    });
+    
+    // Update preview when form changes
+    form.addEventListener('input', debounce(updateProjectPreview, 500));
+    
+    function updateProjectPreview() {
+        const formData = new FormData(form);
+        const title = formData.get('title');
+        const domain = formData.get('domain');
+        const collabMode = formData.get('collaboration_mode');
+        
+        if (title && domain && collabMode) {
+            const preview = document.getElementById('projectPreview');
+            const previewContent = document.getElementById('previewContent');
+            
+            // Show AI preview
+            previewContent.innerHTML = `
+                <div class="nexus-grid nexus-grid-2">
+                    <div>
+                        <h4 style="color: var(--nexus-primary); margin-bottom: 0.5rem;">🎯 Project Structure</h4>
+                        <p class="text-secondary" style="font-size: 0.9rem;">
+                            Your <strong>${domain.replace('_', ' ')}</strong> project will follow proven 
+                            gate methodology with AI-powered assessment at each milestone.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--nexus-success); margin-bottom: 0.5rem;">🤝 Collaboration</h4>
+                        <p class="text-secondary" style="font-size: 0.9rem;">
+                            Working in <strong>${collabMode}</strong> mode provides ${getCollabDescription(collabMode)} 
+                            to help you achieve your goals.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="nexus-alert nexus-alert-info">
+                        <strong>AI Recommendation:</strong> Based on your selections, we recommend starting 
+                        with a thorough planning phase and setting up clear success metrics.
+                    </div>
+                </div>
+            `;
+            
+            preview.style.display = 'block';
+        }
+    }
+    
+    function getCollabDescription(mode) {
+        const descriptions = {
+            'solo': 'focused individual attention',
+            'collaborative': 'team support and shared knowledge',
+            'competitive': 'motivation through friendly competition',
+            'hybrid': 'the best of both collaboration and competition'
+        };
+        return descriptions[mode] || 'structured approach';
+    }
+    
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+});
+</script>
+{% endblock %}

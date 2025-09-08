@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="https://nexus-platform.dev/schema/v1"
+           xmlns:nexus="https://nexus-platform.dev/schema/v1"
+           elementFormDefault="qualified">
+
+  <!-- NEXUS Platform Root Element -->
+  <xs:element name="nexusProject">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metadata" type="nexus:ProjectMetadata"/>
+        <xs:element name="gateStructure" type="nexus:GateStructure"/>
+        <xs:element name="deliverables" type="nexus:DeliverablesCollection"/>
+        <xs:element name="traceability" type="nexus:TraceabilityMatrix"/>
+        <xs:element name="quality" type="nexus:QualityMetrics"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+      <xs:attribute name="projectId" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Project Metadata -->
+  <xs:complexType name="ProjectMetadata">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="challengeId" type="xs:string"/>
+      <xs:element name="owner" type="xs:string"/>
+      <xs:element name="created" type="xs:dateTime"/>
+      <xs:element name="lastModified" type="xs:dateTime"/>
+      <xs:element name="domain" type="nexus:DomainType"/>
+      <xs:element name="phase" type="nexus:ProjectPhase"/>
+      <xs:element name="status" type="nexus:ProjectStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Gate Structure (Up to 50 Gates) -->
+  <xs:complexType name="GateStructure">
+    <xs:sequence>
+      <xs:element name="gate" type="nexus:ETVXGate" maxOccurs="50"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ETVX Gate Definition -->
+  <xs:complexType name="ETVXGate">
+    <xs:sequence>
+      <xs:element name="metadata" type="nexus:GateMetadata"/>
+      <xs:element name="entryCriteria" type="nexus:CriteriaCollection"/>
+      <xs:element name="tasks" type="nexus:TaskCollection"/>
+      <xs:element name="verification" type="nexus:VerificationCollection"/>
+      <xs:element name="exitCriteria" type="nexus:CriteriaCollection"/>
+      <xs:element name="deliverables" type="nexus:DeliverableReferenceCollection"/>
+      <xs:element name="quality" type="nexus:GateQuality"/>
+      <xs:element name="dependencies" type="nexus:DependencyCollection" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="sequence" type="xs:int" use="required"/>
+    <xs:attribute name="type" type="nexus:GateType" use="required"/>
+  </xs:complexType>
+
+  <!-- Gate Metadata -->
+  <xs:complexType name="GateMetadata">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="category" type="nexus:GateCategory"/>
+      <xs:element name="estimatedDuration" type="xs:duration"/>
+      <xs:element name="complexity" type="nexus:ComplexityLevel"/>
+      <xs:element name="priority" type="nexus:PriorityLevel"/>
+      <xs:element name="status" type="nexus:GateStatus"/>
+      <xs:element name="startDate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="endDate" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="assignedTo" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Criteria Collection -->
+  <xs:complexType name="CriteriaCollection">
+    <xs:sequence>
+      <xs:element name="criterion" type="nexus:Criterion" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Individual Criterion -->
+  <xs:complexType name="Criterion">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="measurable" type="xs:boolean"/>
+      <xs:element name="acceptance" type="xs:string"/>
+      <xs:element name="verification" type="xs:string"/>
+      <xs:element name="status" type="nexus:CriterionStatus"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="mandatory" type="xs:boolean" default="true"/>
+  </xs:complexType>
+
+  <!-- Task Collection -->
+  <xs:complexType name="TaskCollection">
+    <xs:sequence>
+      <xs:element name="task" type="nexus:Task" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Individual Task -->
+  <xs:complexType name="Task">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="estimatedEffort" type="xs:duration"/>
+      <xs:element name="actualEffort" type="xs:duration" minOccurs="0"/>
+      <xs:element name="assignedTo" type="xs:string" minOccurs="0"/>
+      <xs:element name="status" type="nexus:TaskStatus"/>
+      <xs:element name="outputs" type="nexus:TaskOutputCollection"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="critical" type="xs:boolean" default="false"/>
+  </xs:complexType>
+
+  <!-- Task Output Collection -->
+  <xs:complexType name="TaskOutputCollection">
+    <xs:sequence>
+      <xs:element name="output" type="nexus:TaskOutput" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Task Output -->
+  <xs:complexType name="TaskOutput">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="type" type="nexus:OutputType"/>
+      <xs:element name="filePath" type="xs:string" minOccurs="0"/>
+      <xs:element name="content" type="xs:string" minOccurs="0"/>
+      <xs:element name="status" type="nexus:OutputStatus"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <!-- Verification Collection -->
+  <xs:complexType name="VerificationCollection">
+    <xs:sequence>
+      <xs:element name="verification" type="nexus:Verification" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Individual Verification -->
+  <xs:complexType name="Verification">
+    <xs:sequence>
+      <xs:element name="method" type="nexus:VerificationMethod"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="criteria" type="xs:string"/>
+      <xs:element name="evidence" type="xs:string" minOccurs="0"/>
+      <xs:element name="result" type="nexus:VerificationResult" minOccurs="0"/>
+      <xs:element name="aiAssessment" type="nexus:AIAssessment" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="mandatory" type="xs:boolean" default="true"/>
+  </xs:complexType>
+
+  <!-- AI Assessment -->
+  <xs:complexType name="AIAssessment">
+    <xs:sequence>
+      <xs:element name="provider" type="nexus:AIProvider"/>
+      <xs:element name="score" type="nexus:QualityScore"/>
+      <xs:element name="feedback" type="xs:string"/>
+      <xs:element name="suggestions" type="xs:string"/>
+      <xs:element name="timestamp" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverables Collection -->
+  <xs:complexType name="DeliverablesCollection">
+    <xs:sequence>
+      <xs:element name="deliverable" type="nexus:Deliverable" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverable Reference Collection -->
+  <xs:complexType name="DeliverableReferenceCollection">
+    <xs:sequence>
+      <xs:element name="reference" type="nexus:DeliverableReference" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverable Reference -->
+  <xs:complexType name="DeliverableReference">
+    <xs:sequence>
+      <xs:element name="deliverableId" type="xs:string"/>
+      <xs:element name="role" type="nexus:DeliverableRole"/>
+      <xs:element name="mandatory" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Individual Deliverable -->
+  <xs:complexType name="Deliverable">
+    <xs:sequence>
+      <xs:element name="metadata" type="nexus:DeliverableMetadata"/>
+      <xs:element name="content" type="nexus:DeliverableContent"/>
+      <xs:element name="quality" type="nexus:DeliverableQuality"/>
+      <xs:element name="traceability" type="nexus:DeliverableTraceability"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="type" type="nexus:DeliverableType" use="required"/>
+  </xs:complexType>
+
+  <!-- Deliverable Metadata -->
+  <xs:complexType name="DeliverableMetadata">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="version" type="xs:string"/>
+      <xs:element name="author" type="xs:string"/>
+      <xs:element name="created" type="xs:dateTime"/>
+      <xs:element name="lastModified" type="xs:dateTime"/>
+      <xs:element name="status" type="nexus:DeliverableStatus"/>
+      <xs:element name="filePath" type="xs:string"/>
+      <xs:element name="fileType" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverable Content -->
+  <xs:complexType name="DeliverableContent">
+    <xs:sequence>
+      <xs:element name="abstract" type="xs:string"/>
+      <xs:element name="keywords" type="xs:string"/>
+      <xs:element name="sections" type="nexus:SectionCollection"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Section Collection -->
+  <xs:complexType name="SectionCollection">
+    <xs:sequence>
+      <xs:element name="section" type="nexus:Section" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Section -->
+  <xs:complexType name="Section">
+    <xs:sequence>
+      <xs:element name="title" type="xs:string"/>
+      <xs:element name="content" type="xs:string"/>
+      <xs:element name="completeness" type="nexus:CompletenessLevel"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="level" type="xs:int" use="required"/>
+  </xs:complexType>
+
+  <!-- Quality Metrics -->
+  <xs:complexType name="QualityMetrics">
+    <xs:sequence>
+      <xs:element name="overall" type="nexus:QualityScore"/>
+      <xs:element name="completeness" type="nexus:QualityScore"/>
+      <xs:element name="consistency" type="nexus:QualityScore"/>
+      <xs:element name="traceability" type="nexus:QualityScore"/>
+      <xs:element name="aiConfidence" type="nexus:QualityScore"/>
+      <xs:element name="lastAssessment" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Gate Quality -->
+  <xs:complexType name="GateQuality">
+    <xs:sequence>
+      <xs:element name="completeness" type="nexus:QualityScore"/>
+      <xs:element name="quality" type="nexus:QualityScore"/>
+      <xs:element name="aiAssessment" type="nexus:AIAssessment" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverable Quality -->
+  <xs:complexType name="DeliverableQuality">
+    <xs:sequence>
+      <xs:element name="completeness" type="nexus:QualityScore"/>
+      <xs:element name="accuracy" type="nexus:QualityScore"/>
+      <xs:element name="clarity" type="nexus:QualityScore"/>
+      <xs:element name="consistency" type="nexus:QualityScore"/>
+      <xs:element name="aiEnhanced" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverable Traceability -->
+  <xs:complexType name="DeliverableTraceability">
+    <xs:sequence>
+      <xs:element name="requirements" type="nexus:TraceabilityLinkCollection"/>
+      <xs:element name="sources" type="nexus:TraceabilityLinkCollection"/>
+      <xs:element name="dependencies" type="nexus:TraceabilityLinkCollection"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Traceability Matrix -->
+  <xs:complexType name="TraceabilityMatrix">
+    <xs:sequence>
+      <xs:element name="links" type="nexus:TraceabilityLinkCollection"/>
+      <xs:element name="coverage" type="nexus:CoverageMetrics"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Traceability Link Collection -->
+  <xs:complexType name="TraceabilityLinkCollection">
+    <xs:sequence>
+      <xs:element name="link" type="nexus:TraceabilityLink" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Traceability Link -->
+  <xs:complexType name="TraceabilityLink">
+    <xs:sequence>
+      <xs:element name="source" type="xs:string"/>
+      <xs:element name="target" type="xs:string"/>
+      <xs:element name="relationship" type="nexus:RelationshipType"/>
+      <xs:element name="verified" type="xs:boolean"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <!-- Coverage Metrics -->
+  <xs:complexType name="CoverageMetrics">
+    <xs:sequence>
+      <xs:element name="forward" type="nexus:CoveragePercentage"/>
+      <xs:element name="backward" type="nexus:CoveragePercentage"/>
+      <xs:element name="orphaned" type="xs:int"/>
+      <xs:element name="lastUpdated" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Dependency Collection -->
+  <xs:complexType name="DependencyCollection">
+    <xs:sequence>
+      <xs:element name="dependency" type="nexus:Dependency" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Dependency -->
+  <xs:complexType name="Dependency">
+    <xs:sequence>
+      <xs:element name="gateId" type="xs:string"/>
+      <xs:element name="type" type="nexus:DependencyType"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="satisfied" type="xs:boolean"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <!-- Simple Types and Enumerations -->
+  
+  <!-- Domain Types -->
+  <xs:simpleType name="DomainType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Software"/>
+      <xs:enumeration value="Healthcare"/>
+      <xs:enumeration value="Finance"/>
+      <xs:enumeration value="Education"/>
+      <xs:enumeration value="Manufacturing"/>
+      <xs:enumeration value="Retail"/>
+      <xs:enumeration value="Government"/>
+      <xs:enumeration value="Research"/>
+      <xs:enumeration value="Consulting"/>
+      <xs:enumeration value="Other"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Gate Types -->
+  <xs:simpleType name="GateType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PRD"/>      <!-- Product Requirements Document -->
+      <xs:enumeration value="FRD"/>      <!-- Functional Requirements Document -->
+      <xs:enumeration value="NFRD"/>     <!-- Non-Functional Requirements Document -->
+      <xs:enumeration value="PBL"/>      <!-- Product Backlog -->
+      <xs:enumeration value="US"/>       <!-- User Stories -->
+      <xs:enumeration value="SBL"/>      <!-- Sprint Backlog -->
+      <xs:enumeration value="AD"/>       <!-- Architecture Document -->
+      <xs:enumeration value="HD"/>       <!-- High-Level Design -->
+      <xs:enumeration value="DD"/>       <!-- Detailed Design -->
+      <xs:enumeration value="DB"/>       <!-- Database Design -->
+      <xs:enumeration value="API"/>      <!-- API Specification -->
+      <xs:enumeration value="UI"/>       <!-- UI/UX Design -->
+      <xs:enumeration value="SEC"/>      <!-- Security Design -->
+      <xs:enumeration value="TEST"/>     <!-- Test Strategy -->
+      <xs:enumeration value="DEV"/>      <!-- Development Environment -->
+      <xs:enumeration value="IMPL"/>     <!-- Implementation -->
+      <xs:enumeration value="INT"/>      <!-- Integration -->
+      <xs:enumeration value="UAT"/>      <!-- User Acceptance Testing -->
+      <xs:enumeration value="DEPLOY"/>   <!-- Deployment -->
+      <xs:enumeration value="DOC"/>      <!-- Documentation -->
+      <xs:enumeration value="TRC"/>      <!-- Traceability -->
+      <xs:enumeration value="QA"/>       <!-- Quality Assurance -->
+      <xs:enumeration value="PERF"/>     <!-- Performance Testing -->
+      <xs:enumeration value="LOAD"/>     <!-- Load Testing -->
+      <xs:enumeration value="STRESS"/>   <!-- Stress Testing -->
+      <xs:enumeration value="VULN"/>     <!-- Vulnerability Assessment -->
+      <xs:enumeration value="COMP"/>     <!-- Compliance Review -->
+      <xs:enumeration value="TRAIN"/>    <!-- Training Materials -->
+      <xs:enumeration value="MAINT"/>    <!-- Maintenance Planning -->
+      <xs:enumeration value="RETIRE"/>   <!-- Retirement Planning -->
+      <xs:enumeration value="CUSTOM"/>   <!-- Custom Gate -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Deliverable Types -->
+  <xs:simpleType name="DeliverableType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Document"/>
+      <xs:enumeration value="Code"/>
+      <xs:enumeration value="Test"/>
+      <xs:enumeration value="Model"/>
+      <xs:enumeration value="Specification"/>
+      <xs:enumeration value="Report"/>
+      <xs:enumeration value="Prototype"/>
+      <xs:enumeration value="Artifact"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Status Enumerations -->
+  <xs:simpleType name="ProjectStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Planning"/>
+      <xs:enumeration value="Active"/>
+      <xs:enumeration value="OnHold"/>
+      <xs:enumeration value="Completed"/>
+      <xs:enumeration value="Cancelled"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GateStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotStarted"/>
+      <xs:enumeration value="InProgress"/>
+      <xs:enumeration value="Completed"/>
+      <xs:enumeration value="Blocked"/>
+      <xs:enumeration value="Skipped"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TaskStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotStarted"/>
+      <xs:enumeration value="InProgress"/>
+      <xs:enumeration value="Completed"/>
+      <xs:enumeration value="Blocked"/>
+      <xs:enumeration value="Cancelled"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DeliverableStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Draft"/>
+      <xs:enumeration value="InReview"/>
+      <xs:enumeration value="Approved"/>
+      <xs:enumeration value="Published"/>
+      <xs:enumeration value="Archived"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CriterionStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotMet"/>
+      <xs:enumeration value="PartiallyMet"/>
+      <xs:enumeration value="Met"/>
+      <xs:enumeration value="NotApplicable"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OutputStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Planned"/>
+      <xs:enumeration value="InProgress"/>
+      <xs:enumeration value="Completed"/>
+      <xs:enumeration value="Approved"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Other Enumerations -->
+  <xs:simpleType name="ProjectPhase">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Initiation"/>
+      <xs:enumeration value="Planning"/>
+      <xs:enumeration value="Execution"/>
+      <xs:enumeration value="Monitoring"/>
+      <xs:enumeration value="Closure"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GateCategory">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Requirements"/>
+      <xs:enumeration value="Design"/>
+      <xs:enumeration value="Implementation"/>
+      <xs:enumeration value="Testing"/>
+      <xs:enumeration value="Deployment"/>
+      <xs:enumeration value="Quality"/>
+      <xs:enumeration value="Management"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ComplexityLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Low"/>
+      <xs:enumeration value="Medium"/>
+      <xs:enumeration value="High"/>
+      <xs:enumeration value="Critical"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PriorityLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Low"/>
+      <xs:enumeration value="Medium"/>
+      <xs:enumeration value="High"/>
+      <xs:enumeration value="Critical"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CompletenessLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NotStarted"/>
+      <xs:enumeration value="Initial"/>
+      <xs:enumeration value="Partial"/>
+      <xs:enumeration value="Substantial"/>
+      <xs:enumeration value="Complete"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OutputType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Document"/>
+      <xs:enumeration value="Code"/>
+      <xs:enumeration value="Model"/>
+      <xs:enumeration value="Diagram"/>
+      <xs:enumeration value="Specification"/>
+      <xs:enumeration value="TestCase"/>
+      <xs:enumeration value="Report"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VerificationMethod">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Review"/>
+      <xs:enumeration value="Inspection"/>
+      <xs:enumeration value="Testing"/>
+      <xs:enumeration value="Analysis"/>
+      <xs:enumeration value="Demonstration"/>
+      <xs:enumeration value="AIAssessment"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VerificationResult">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pass"/>
+      <xs:enumeration value="Fail"/>
+      <xs:enumeration value="Conditional"/>
+      <xs:enumeration value="NotTested"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AIProvider">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OpenAI"/>
+      <xs:enumeration value="Claude"/>
+      <xs:enumeration value="Ollama"/>
+      <xs:enumeration value="Custom"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DeliverableRole">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Input"/>
+      <xs:enumeration value="Output"/>
+      <xs:enumeration value="Reference"/>
+      <xs:enumeration value="Template"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RelationshipType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DerivedFrom"/>
+      <xs:enumeration value="ImplementedBy"/>
+      <xs:enumeration value="TestedBy"/>
+      <xs:enumeration value="RefinesTo"/>
+      <xs:enumeration value="DependsOn"/>
+      <xs:enumeration value="Validates"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DependencyType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FinishToStart"/>
+      <xs:enumeration value="FinishToFinish"/>
+      <xs:enumeration value="StartToStart"/>
+      <xs:enumeration value="StartToFinish"/>
+      <xs:enumeration value="Deliverable"/>
+      <xs:enumeration value="Resource"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Numeric Types -->
+  <xs:simpleType name="QualityScore">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CoveragePercentage">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

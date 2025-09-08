@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="travel_023" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Vacation Project to Explore World</title>
+    <description>Systematic vacation initiative designed to explore world with local impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>travel</tag>
+      <tag>vacation</tag>
+      <tag>explore_world</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>travel</domain_type>
+    <domain_name>Travel</domain_name>
+    <impact_scale>local</impact_scale>
+    <time_horizon>medium</time_horizon>
+    <complexity_level>5</complexity_level>
+    <resource_requirements>
+      <time_investment>medium</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>vacation specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>goal achievement</criterion>
+      <criterion>quality delivery</criterion>
+      <criterion>stakeholder satisfaction</criterion>
+      <criterion>sustainable outcomes</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>travel domain expertise with focus on vacation and explore world</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>hybrid</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Planning</name>
+        <description>Planning phase for vacation project</description>
+        <phase>planning</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute planning activities</name>
+            <description>Complete all deliverables for Planning phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="planning_deliverable" required="true">
+          <deliverable_info>
+            <name>planning_output</name>
+            <label>Planning Deliverable</label>
+            <description>Key output for Planning phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a travel expert, evaluate this planning deliverable for quality, completeness, and innovation in the context of explore world.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this planning deliverable for a vacation project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Planning phase in a vacation context.</validation_prompt>
+            <domain_context>travel domain expertise with focus on vacation and explore world</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Preparation</name>
+        <description>Preparation phase for vacation project</description>
+        <phase>preparation</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute preparation activities</name>
+            <description>Complete all deliverables for Preparation phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="preparation_deliverable" required="true">
+          <deliverable_info>
+            <name>preparation_output</name>
+            <label>Preparation Deliverable</label>
+            <description>Key output for Preparation phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a travel expert, evaluate this preparation deliverable for quality, completeness, and innovation in the context of explore world.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this preparation deliverable for a vacation project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Preparation phase in a vacation context.</validation_prompt>
+            <domain_context>travel domain expertise with focus on vacation and explore world</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Journey</name>
+        <description>Journey phase for vacation project</description>
+        <phase>journey</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute journey activities</name>
+            <description>Complete all deliverables for Journey phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="journey_deliverable" required="true">
+          <deliverable_info>
+            <name>journey_output</name>
+            <label>Journey Deliverable</label>
+            <description>Key output for Journey phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a travel expert, evaluate this journey deliverable for quality, completeness, and innovation in the context of explore world.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this journey deliverable for a vacation project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Journey phase in a vacation context.</validation_prompt>
+            <domain_context>travel domain expertise with focus on vacation and explore world</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Experience</name>
+        <description>Experience phase for vacation project</description>
+        <phase>experience</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute experience activities</name>
+            <description>Complete all deliverables for Experience phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="experience_deliverable" required="true">
+          <deliverable_info>
+            <name>experience_output</name>
+            <label>Experience Deliverable</label>
+            <description>Key output for Experience phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a travel expert, evaluate this experience deliverable for quality, completeness, and innovation in the context of explore world.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this experience deliverable for a vacation project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Experience phase in a vacation context.</validation_prompt>
+            <domain_context>travel domain expertise with focus on vacation and explore world</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Reflection</name>
+        <description>Reflection phase for vacation project</description>
+        <phase>reflection</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute reflection activities</name>
+            <description>Complete all deliverables for Reflection phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="reflection_deliverable" required="true">
+          <deliverable_info>
+            <name>reflection_output</name>
+            <label>Reflection Deliverable</label>
+            <description>Key output for Reflection phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a travel expert, evaluate this reflection deliverable for quality, completeness, and innovation in the context of explore world.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this reflection deliverable for a vacation project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Reflection phase in a vacation context.</validation_prompt>
+            <domain_context>travel domain expertise with focus on vacation and explore world</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

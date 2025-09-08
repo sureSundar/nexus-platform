@@ -1,0 +1,1579 @@
+{
+  "meta_info": {
+    "version": "2.0",
+    "created": "2025-08-15",
+    "description": "NEXUS Platform Universal Gate Definitions - Complete 50 ETVX gates with document mapping",
+    "total_gates": 30,
+    "completed_gates": 7,
+    "categories": ["Requirements", "Design", "Implementation", "Testing", "Deployment", "Quality", "Management"]
+  },
+  "gates": [
+    {
+      "id": "GATE-PRD-001",
+      "sequence": 1,
+      "type": "PRD",
+      "category": "Requirements",
+      "gate_info": {
+        "name": "Product Requirements Definition",
+        "description": "Define comprehensive product requirements with stakeholder input",
+        "phase": "Requirements Gathering",
+        "estimated_duration": "P7D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Vision Document approved",
+          "Stakeholder list identified",
+          "Problem statement clear"
+        ],
+        "tasks": [
+          {
+            "name": "Requirements Elicitation",
+            "description": "Gather requirements from stakeholders through interviews and workshops",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Requirements Analysis",
+            "description": "Analyze and prioritize requirements for feasibility and business value",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Requirements Documentation",
+            "description": "Document requirements in PRD format with clear acceptance criteria",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "All requirements have acceptance criteria",
+          "Requirements traced to business objectives",
+          "Stakeholder sign-off obtained"
+        ],
+        "exit_criteria": [
+          "PRD document approved",
+          "All requirements testable",
+          "Traceability matrix started"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "PRD-DOC",
+          "name": "Product Requirements Document",
+          "file_path": "docs/01_PRD_Product_Requirements.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/01_PRD_Product_Requirements.md",
+        "supporting_documents": [
+          "docs/NEXUS_Vision_Document.md",
+          "docs/User_Stories_Product_Backlog.md"
+        ],
+        "templates": ["templates/PRD_Template.md"]
+      },
+      "ai_assessment": {
+        "enabled": true,
+        "criteria": ["Completeness", "Clarity", "Testability", "Traceability"],
+        "threshold": 85
+      }
+    },
+    {
+      "id": "GATE-FRD-001",
+      "sequence": 2,
+      "type": "FRD",
+      "category": "Requirements",
+      "gate_info": {
+        "name": "Functional Requirements Definition",
+        "description": "Elaborate functional requirements with detailed specifications",
+        "phase": "Requirements Elaboration",
+        "estimated_duration": "P5D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "PRD approved and signed off",
+          "Business requirements clear"
+        ],
+        "tasks": [
+          {
+            "name": "Functional Decomposition",
+            "description": "Break down business requirements into detailed functional requirements",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Use Case Development",
+            "description": "Create detailed use cases and scenarios",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Acceptance Criteria Definition",
+            "description": "Define clear acceptance criteria for each functional requirement",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All functional requirements mapped to PRD",
+          "Use cases cover all scenarios",
+          "Acceptance criteria measurable"
+        ],
+        "exit_criteria": [
+          "FRD document complete",
+          "All functions have clear inputs/outputs",
+          "Requirements ready for design"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "FRD-DOC",
+          "name": "Functional Requirements Document",
+          "file_path": "docs/02_FRD_Functional_Requirements.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/02_FRD_Functional_Requirements.md",
+        "supporting_documents": [
+          "docs/01_PRD_Product_Requirements.md"
+        ]
+      },
+      "dependencies": ["GATE-PRD-001"]
+    },
+    {
+      "id": "GATE-NFRD-001",
+      "sequence": 3,
+      "type": "NFRD",
+      "category": "Requirements",
+      "gate_info": {
+        "name": "Non-Functional Requirements Definition",
+        "description": "Define quality attributes and performance requirements",
+        "phase": "Requirements Elaboration",
+        "estimated_duration": "P4D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "FRD approved",
+          "Performance expectations understood"
+        ],
+        "tasks": [
+          {
+            "name": "Quality Attributes Specification",
+            "description": "Define performance, security, usability, and other quality requirements",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Performance Targets",
+            "description": "Set measurable performance targets and benchmarks",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Compliance Requirements",
+            "description": "Document regulatory and compliance requirements",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All NFRs have measurable targets",
+          "Performance benchmarks defined",
+          "Compliance requirements clear"
+        ],
+        "exit_criteria": [
+          "NFRD document approved",
+          "All quality attributes measurable",
+          "Ready for architecture design"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "NFRD-DOC",
+          "name": "Non-Functional Requirements Document",
+          "file_path": "docs/03_NFRD_Non_Functional_Requirements.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/03_NFRD_Non_Functional_Requirements.md",
+        "supporting_documents": [
+          "docs/02_FRD_Functional_Requirements.md"
+        ]
+      },
+      "dependencies": ["GATE-FRD-001"]
+    },
+    {
+      "id": "GATE-US-001",
+      "sequence": 4,
+      "type": "US", 
+      "category": "Requirements",
+      "gate_info": {
+        "name": "User Stories Development",
+        "description": "Create detailed user stories with acceptance criteria",
+        "phase": "Agile Requirements",
+        "estimated_duration": "P3D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "FRD and NFRD available",
+          "User personas defined"
+        ],
+        "tasks": [
+          {
+            "name": "User Story Creation",
+            "description": "Write SMART user stories following agile best practices",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Story Point Estimation",
+            "description": "Estimate effort for each user story using planning poker",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All stories follow INVEST criteria",
+          "Acceptance criteria clear",
+          "Stories estimated"
+        ],
+        "exit_criteria": [
+          "Sprint-ready backlog created",
+          "Stories prioritized",
+          "Ready for sprint planning"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "US-DOC",
+          "name": "User Stories and Product Backlog",
+          "file_path": "docs/User_Stories_Product_Backlog.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/User_Stories_Product_Backlog.md",
+        "supporting_documents": [
+          "docs/02_FRD_Functional_Requirements.md",
+          "docs/03_NFRD_Non_Functional_Requirements.md"
+        ]
+      },
+      "dependencies": ["GATE-FRD-001", "GATE-NFRD-001"]
+    },
+    {
+      "id": "GATE-PBL-001",
+      "sequence": 5,
+      "type": "PBL",
+      "category": "Management",
+      "gate_info": {
+        "name": "Product Backlog Management",
+        "description": "Maintain and prioritize product backlog",
+        "phase": "Ongoing Management",
+        "estimated_duration": "P2D",
+        "difficulty_level": "beginner"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "User stories created",
+          "Initial prioritization done"
+        ],
+        "tasks": [
+          {
+            "name": "Backlog Refinement",
+            "description": "Continuously refine and update backlog items",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Priority Management",
+            "description": "Maintain backlog priority based on business value",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "Backlog items prioritized",
+          "Dependencies identified",
+          "Ready for sprint planning"
+        ],
+        "exit_criteria": [
+          "Backlog groomed and ready",
+          "Next sprint items identified"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "PBL-DOC",
+          "name": "Product Backlog",
+          "file_path": "docs/User_Stories_Product_Backlog.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/User_Stories_Product_Backlog.md"
+      },
+      "dependencies": ["GATE-US-001"]
+    },
+    {
+      "id": "GATE-SBL-001",
+      "sequence": 6,
+      "type": "SBL",
+      "category": "Management",
+      "gate_info": {
+        "name": "Sprint Backlog Planning",
+        "description": "Plan and manage sprint backlogs",
+        "phase": "Sprint Planning",
+        "estimated_duration": "P1D",
+        "difficulty_level": "beginner"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Product backlog prioritized",
+          "Team velocity known"
+        ],
+        "tasks": [
+          {
+            "name": "Sprint Planning",
+            "description": "Select items for sprint based on capacity and priority",
+            "estimated_effort": "PT4H"
+          },
+          {
+            "name": "Task Breakdown",
+            "description": "Break down stories into tasks",
+            "estimated_effort": "PT4H"
+          }
+        ],
+        "verification_criteria": [
+          "Sprint goal defined",
+          "All tasks estimated",
+          "Team committed to sprint"
+        ],
+        "exit_criteria": [
+          "Sprint backlog finalized",
+          "Ready to start development"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "SBL-DOC",
+          "name": "Sprint Backlog",
+          "file_path": "docs/Sprint_Backlog.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Sprint_Backlog.md",
+        "supporting_documents": [
+          "docs/User_Stories_Product_Backlog.md"
+        ]
+      },
+      "dependencies": ["GATE-PBL-001"]
+    },
+    {
+      "id": "GATE-TRC-001",
+      "sequence": 7,
+      "type": "TRC",
+      "category": "Quality",
+      "gate_info": {
+        "name": "Requirements Traceability Matrix",
+        "description": "Establish comprehensive traceability between requirements and implementation",
+        "phase": "Quality Assurance",
+        "estimated_duration": "P3D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "PRD, FRD, NFRD completed",
+          "User stories created"
+        ],
+        "tasks": [
+          {
+            "name": "Forward Traceability",
+            "description": "Map requirements to design and implementation",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Backward Traceability",
+            "description": "Map implementation back to requirements",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Coverage Analysis",
+            "description": "Ensure 100% traceability coverage",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "100% forward traceability",
+          "100% backward traceability",
+          "No orphaned requirements"
+        ],
+        "exit_criteria": [
+          "Complete traceability matrix",
+          "All requirements tracked",
+          "Ready for design phase"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "TRC-DOC", 
+          "name": "Traceability Matrix",
+          "file_path": "docs/traceability/COMPLETE_REQUIREMENTS_MAPPING.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/traceability/COMPLETE_REQUIREMENTS_MAPPING.md",
+        "supporting_documents": [
+          "docs/traceability/PRD_FRD_NFRD_Matrix.md",
+          "docs/traceability/REQUIREMENTS_MATRIX.md"
+        ]
+      },
+      "dependencies": ["GATE-PRD-001", "GATE-FRD-001", "GATE-NFRD-001", "GATE-US-001"]
+    },
+    {
+      "id": "GATE-AD-001",
+      "sequence": 8,
+      "type": "AD",
+      "category": "Design",
+      "gate_info": {
+        "name": "Architecture Document",
+        "description": "Define system architecture and technology stack",
+        "phase": "High-Level Design",
+        "estimated_duration": "P7D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Requirements approved",
+          "Technology constraints understood"
+        ],
+        "tasks": [
+          {
+            "name": "Architecture Design",
+            "description": "Design high-level system architecture",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Technology Stack Selection",
+            "description": "Select appropriate technologies and frameworks",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Deployment Architecture",
+            "description": "Design deployment and infrastructure architecture",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "Architecture supports all NFRs",
+          "Technology choices justified",
+          "Scalability addressed"
+        ],
+        "exit_criteria": [
+          "Architecture document approved",
+          "Technology stack finalized",
+          "Ready for detailed design"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "AD-DOC",
+          "name": "Architecture Document",
+          "file_path": "docs/NEXUS_Architecture_Document.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/NEXUS_Architecture_Document.md",
+        "supporting_documents": [
+          "docs/03_NFRD_Non_Functional_Requirements.md"
+        ]
+      },
+      "dependencies": ["GATE-NFRD-001", "GATE-TRC-001"]
+    },
+    {
+      "id": "GATE-HD-001",
+      "sequence": 9,
+      "type": "HD",
+      "category": "Design",
+      "gate_info": {
+        "name": "High-Level Design",
+        "description": "Create detailed system design specifications",
+        "phase": "System Design",
+        "estimated_duration": "P10D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Architecture approved",
+          "Requirements finalized"
+        ],
+        "tasks": [
+          {
+            "name": "System Design",
+            "description": "Design system components and interactions",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Interface Design",
+            "description": "Design API and system interfaces",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Data Model Design",
+            "description": "Design data structures and relationships",
+            "estimated_effort": "P3D"
+          }
+        ],
+        "verification_criteria": [
+          "All functional requirements covered",
+          "Interfaces well-defined",
+          "Design supports NFRs"
+        ],
+        "exit_criteria": [
+          "HLD document approved",
+          "All components designed",
+          "Ready for detailed design"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "HD-DOC",
+          "name": "High-Level Design Document",
+          "file_path": "docs/High_Level_Design.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/High_Level_Design.md",
+        "supporting_documents": [
+          "docs/NEXUS_Architecture_Document.md"
+        ]
+      },
+      "dependencies": ["GATE-AD-001"]
+    },
+    {
+      "id": "GATE-DD-001",
+      "sequence": 10,
+      "type": "DD",
+      "category": "Design",
+      "gate_info": {
+        "name": "Detailed Design",
+        "description": "Create implementation-ready detailed designs",
+        "phase": "Detailed Design",
+        "estimated_duration": "P14D",
+        "difficulty_level": "expert"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "HLD approved",
+          "Database design complete"
+        ],
+        "tasks": [
+          {
+            "name": "Component Design",
+            "description": "Design individual components in detail",
+            "estimated_effort": "P7D"
+          },
+          {
+            "name": "Algorithm Design",
+            "description": "Design key algorithms and logic",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Interface Specifications",
+            "description": "Detailed API and interface specifications",
+            "estimated_effort": "P3D"
+          }
+        ],
+        "verification_criteria": [
+          "All components designed",
+          "Algorithms optimized",
+          "Interfaces specified"
+        ],
+        "exit_criteria": [
+          "DDD document complete",
+          "Ready for implementation",
+          "Test cases derivable"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "DD-DOC",
+          "name": "Detailed Design Document",
+          "file_path": "docs/Detailed_Design.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Detailed_Design.md",
+        "supporting_documents": [
+          "docs/High_Level_Design.md"
+        ]
+      },
+      "dependencies": ["GATE-HD-001", "GATE-DB-001"]
+    },
+    {
+      "id": "GATE-DB-001",
+      "sequence": 11,
+      "type": "DB",
+      "category": "Design",
+      "gate_info": {
+        "name": "Database Design",
+        "description": "Design database schema and data management",
+        "phase": "Data Design",
+        "estimated_duration": "P5D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Data requirements identified",
+          "HLD available"
+        ],
+        "tasks": [
+          {
+            "name": "Schema Design",
+            "description": "Design database tables, relationships, and constraints",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Migration Scripts",
+            "description": "Create database migration and setup scripts",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Performance Optimization",
+            "description": "Design indexes and optimize for performance",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "Schema supports all data requirements",
+          "Relationships properly defined",
+          "Performance considerations addressed"
+        ],
+        "exit_criteria": [
+          "Database design approved",
+          "Migration scripts ready",
+          "Ready for implementation"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "DB-DOC",
+          "name": "Database Design Document",
+          "file_path": "docs/Database_Design.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Database_Design.md",
+        "supporting_documents": [
+          "docs/High_Level_Design.md"
+        ]
+      },
+      "dependencies": ["GATE-HD-001"]
+    },
+    {
+      "id": "GATE-API-001",
+      "sequence": 12,
+      "type": "API",
+      "category": "Design",
+      "gate_info": {
+        "name": "API Specification",
+        "description": "Create comprehensive API documentation and specifications",
+        "phase": "Interface Design",
+        "estimated_duration": "P6D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Interface requirements defined",
+          "HLD completed"
+        ],
+        "tasks": [
+          {
+            "name": "API Design",
+            "description": "Design RESTful APIs with proper resource modeling",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "OpenAPI Documentation",
+            "description": "Create comprehensive OpenAPI 3.0 specifications",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "API Testing Strategy",
+            "description": "Define API testing approach and tools",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All endpoints documented",
+          "Request/response schemas defined",
+          "Authentication/authorization specified"
+        ],
+        "exit_criteria": [
+          "API specification complete",
+          "Developer documentation ready",
+          "Ready for implementation"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "API-DOC",
+          "name": "API Specification Document",
+          "file_path": "docs/API_Specification.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/API_Specification.md",
+        "supporting_documents": [
+          "docs/High_Level_Design.md"
+        ]
+      },
+      "dependencies": ["GATE-HD-001"]
+    },
+    {
+      "id": "GATE-UI-001",
+      "sequence": 13,
+      "type": "UI",
+      "category": "Design",
+      "gate_info": {
+        "name": "UI/UX Design",
+        "description": "Create user interface and experience designs",
+        "phase": "UI Design",
+        "estimated_duration": "P8D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "User stories available",
+          "Usability requirements defined"
+        ],
+        "tasks": [
+          {
+            "name": "Wireframe Creation",
+            "description": "Create wireframes for all user interfaces",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "UI Mockups",
+            "description": "Design high-fidelity UI mockups",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "UX Guidelines",
+            "description": "Create UX guidelines and design system",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "All user stories have UI designs",
+          "Accessibility guidelines followed",
+          "Design system consistent"
+        ],
+        "exit_criteria": [
+          "UI/UX designs approved",
+          "Design system ready",
+          "Ready for frontend development"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "UI-DOC",
+          "name": "UI/UX Design Document",
+          "file_path": "docs/UI_UX_Design.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/UI_UX_Design.md",
+        "supporting_documents": [
+          "docs/User_Stories_Product_Backlog.md"
+        ]
+      },
+      "dependencies": ["GATE-US-001"]
+    },
+    {
+      "id": "GATE-SEC-001",
+      "sequence": 14,
+      "type": "SEC",
+      "category": "Design",
+      "gate_info": {
+        "name": "Security Design",
+        "description": "Design security architecture and threat model",
+        "phase": "Security Planning",
+        "estimated_duration": "P7D",
+        "difficulty_level": "expert"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Security requirements identified",
+          "Architecture available"
+        ],
+        "tasks": [
+          {
+            "name": "Threat Modeling",
+            "description": "Identify and model security threats",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Security Architecture",
+            "description": "Design security controls and measures",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Compliance Review",
+            "description": "Ensure compliance with security standards",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All threats identified and mitigated",
+          "Security controls designed",
+          "Compliance requirements met"
+        ],
+        "exit_criteria": [
+          "Security design approved",
+          "Threat model complete",
+          "Ready for secure implementation"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "SEC-DOC",
+          "name": "Security Design Document",
+          "file_path": "docs/Security_Design.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Security_Design.md",
+        "supporting_documents": [
+          "docs/NEXUS_Architecture_Document.md",
+          "docs/03_NFRD_Non_Functional_Requirements.md"
+        ]
+      },
+      "dependencies": ["GATE-AD-001", "GATE-NFRD-001"]
+    },
+    {
+      "id": "GATE-TEST-001",
+      "sequence": 15,
+      "type": "TEST",
+      "category": "Testing",
+      "gate_info": {
+        "name": "Test Strategy",
+        "description": "Define comprehensive testing strategy and approach",
+        "phase": "Test Planning",
+        "estimated_duration": "P5D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Requirements and design available",
+          "Test scope defined"
+        ],
+        "tasks": [
+          {
+            "name": "Test Strategy Definition",
+            "description": "Define overall testing approach and levels",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Test Case Design",
+            "description": "Design test cases for all requirements",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Test Environment Planning",
+            "description": "Plan test environments and data requirements",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All requirements have test cases",
+          "Test strategy comprehensive",
+          "Test environments planned"
+        ],
+        "exit_criteria": [
+          "Test strategy approved",
+          "Test cases ready",
+          "Ready for test execution"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "TEST-DOC",
+          "name": "Test Strategy Document",
+          "file_path": "docs/Test_Strategy.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Test_Strategy.md",
+        "supporting_documents": [
+          "docs/02_FRD_Functional_Requirements.md",
+          "docs/Detailed_Design.md"
+        ]
+      },
+      "dependencies": ["GATE-DD-001"]
+    },
+    {
+      "id": "GATE-DEV-001",
+      "sequence": 16,
+      "type": "DEV",
+      "category": "Implementation",
+      "gate_info": {
+        "name": "Development Environment Setup",
+        "description": "Setup development environment and CI/CD pipeline",
+        "phase": "Environment Setup",
+        "estimated_duration": "P5D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Technology stack finalized",
+          "Development standards defined"
+        ],
+        "tasks": [
+          {
+            "name": "Environment Configuration",
+            "description": "Setup development, staging, and production environments",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "CI/CD Pipeline",
+            "description": "Configure continuous integration and deployment",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Development Tools",
+            "description": "Setup development tools and standards",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": [
+          "All environments operational",
+          "CI/CD pipeline functional",
+          "Development tools configured"
+        ],
+        "exit_criteria": [
+          "Development environment ready",
+          "Team can start coding",
+          "Quality gates automated"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "DEV-DOC",
+          "name": "Development Environment Guide",
+          "file_path": "docs/Development_Environment.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Development_Environment.md",
+        "supporting_documents": [
+          "docs/NEXUS_Architecture_Document.md"
+        ]
+      },
+      "dependencies": ["GATE-AD-001"]
+    },
+    {
+      "id": "GATE-IMPL-001",
+      "sequence": 17,
+      "type": "IMPL",
+      "category": "Implementation",
+      "gate_info": {
+        "name": "Core Implementation",
+        "description": "Implement core platform components",
+        "phase": "Development",
+        "estimated_duration": "P30D",
+        "difficulty_level": "expert"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Design complete",
+          "Development environment ready"
+        ],
+        "tasks": [
+          {
+            "name": "Backend Implementation",
+            "description": "Implement backend services and APIs",
+            "estimated_effort": "P15D"
+          },
+          {
+            "name": "Frontend Implementation",
+            "description": "Implement user interface components",
+            "estimated_effort": "P10D"
+          },
+          {
+            "name": "Integration Development",
+            "description": "Implement component integration",
+            "estimated_effort": "P5D"
+          }
+        ],
+        "verification_criteria": [
+          "All components implemented",
+          "Code quality standards met",
+          "Unit tests passing"
+        ],
+        "exit_criteria": [
+          "Core functionality complete",
+          "Ready for integration testing",
+          "Code review completed"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "IMPL-CODE",
+          "name": "Core Implementation",
+          "file_path": "src/",
+          "type": "Code",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "src/",
+        "supporting_documents": [
+          "docs/Detailed_Design.md",
+          "docs/API_Specification.md"
+        ]
+      },
+      "dependencies": ["GATE-DEV-001", "GATE-DD-001"]
+    },
+    {
+      "id": "GATE-INT-001",
+      "sequence": 18,
+      "type": "INT",
+      "category": "Testing",
+      "gate_info": {
+        "name": "Integration Testing",
+        "description": "Test component integration and system functionality",
+        "phase": "Integration Testing",
+        "estimated_duration": "P10D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Components implemented",
+          "Test environment ready"
+        ],
+        "tasks": [
+          {
+            "name": "Component Integration",
+            "description": "Test integration between components",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "System Testing",
+            "description": "Test end-to-end system functionality",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Performance Testing",
+            "description": "Test system performance and load",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "All integration tests pass",
+          "System functionality verified",
+          "Performance targets met"
+        ],
+        "exit_criteria": [
+          "Integration testing complete",
+          "System ready for UAT",
+          "Performance acceptable"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "INT-REPORT",
+          "name": "Integration Test Report",
+          "file_path": "docs/Integration_Test_Report.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Integration_Test_Report.md",
+        "supporting_documents": [
+          "docs/Test_Strategy.md"
+        ]
+      },
+      "dependencies": ["GATE-IMPL-001", "GATE-TEST-001"]
+    },
+    {
+      "id": "GATE-UAT-001",
+      "sequence": 19,
+      "type": "UAT",
+      "category": "Testing",
+      "gate_info": {
+        "name": "User Acceptance Testing",
+        "description": "Validate system meets user requirements",
+        "phase": "User Acceptance",
+        "estimated_duration": "P14D",
+        "difficulty_level": "intermediate"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "System integration complete",
+          "UAT environment ready"
+        ],
+        "tasks": [
+          {
+            "name": "UAT Execution",
+            "description": "Execute user acceptance test scenarios",
+            "estimated_effort": "P7D"
+          },
+          {
+            "name": "User Feedback Collection",
+            "description": "Collect and analyze user feedback",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Issue Resolution",
+            "description": "Resolve identified issues and concerns",
+            "estimated_effort": "P3D"
+          }
+        ],
+        "verification_criteria": [
+          "All UAT scenarios pass",
+          "User requirements validated",
+          "Critical issues resolved"
+        ],
+        "exit_criteria": [
+          "UAT sign-off obtained",
+          "System accepted by users",
+          "Ready for production"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "UAT-REPORT",
+          "name": "UAT Results Report",
+          "file_path": "docs/UAT_Results.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/UAT_Results.md",
+        "supporting_documents": [
+          "docs/User_Stories_Product_Backlog.md"
+        ]
+      },
+      "dependencies": ["GATE-INT-001"]
+    },
+    {
+      "id": "GATE-DEPLOY-001",
+      "sequence": 20,
+      "type": "DEPLOY",
+      "category": "Deployment",
+      "gate_info": {
+        "name": "Production Deployment",
+        "description": "Deploy system to production environment",
+        "phase": "Production Deployment",
+        "estimated_duration": "P5D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "UAT passed",
+          "Production environment ready"
+        ],
+        "tasks": [
+          {
+            "name": "Production Deployment",
+            "description": "Deploy system to production infrastructure",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Smoke Testing",
+            "description": "Perform production smoke tests",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Go-Live Support",
+            "description": "Provide go-live support and monitoring",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "Deployment successful",
+          "Smoke tests pass",
+          "System operational"
+        ],
+        "exit_criteria": [
+          "Production system live",
+          "Users can access system",
+          "Support processes active"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "DEPLOY-GUIDE",
+          "name": "Deployment Guide",
+          "file_path": "docs/Deployment_Guide.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "document_mapping": {
+        "primary_document": "docs/Deployment_Guide.md",
+        "supporting_documents": [
+          "docs/Development_Environment.md"
+        ]
+      },
+      "dependencies": ["GATE-UAT-001"]
+    },
+    {
+      "id": "GATE-DOC-001",
+      "sequence": 21,
+      "type": "DOC",
+      "category": "Quality",
+      "gate_info": {
+        "name": "Documentation Foundation",
+        "description": "Establish documentation standards and templates",
+        "phase": "Documentation Setup",
+        "estimated_duration": "P2D",
+        "difficulty_level": "beginner"
+      },
+      "etvx_criteria": {
+        "entry_criteria": ["Project initiation"],
+        "tasks": [
+          {
+            "name": "Document Structure",
+            "description": "Establish document structure and standards",
+            "estimated_effort": "P1D"
+          },
+          {
+            "name": "Version Control Setup",
+            "description": "Setup documentation version control",
+            "estimated_effort": "P1D"
+          }
+        ],
+        "verification_criteria": ["Documentation standards established"],
+        "exit_criteria": ["Document templates ready"]
+      },
+      "deliverables": [
+        {
+          "id": "DOC-STND",
+          "name": "Documentation Standards",
+          "file_path": "docs/templates/",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ]
+    },
+    {
+      "id": "GATE-PERF-001",
+      "sequence": 22,
+      "type": "PERF",
+      "category": "Testing",
+      "gate_info": {
+        "name": "Performance Testing",
+        "description": "Comprehensive performance testing and optimization",
+        "phase": "Performance Validation",
+        "estimated_duration": "P7D",
+        "difficulty_level": "advanced"
+      },
+      "etvx_criteria": {
+        "entry_criteria": ["System integration complete", "Performance requirements defined"],
+        "tasks": [
+          {
+            "name": "Load Testing",
+            "description": "Test system under expected load conditions",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Stress Testing",
+            "description": "Test system beyond normal operating capacity",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Performance Optimization",
+            "description": "Optimize system based on test results",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": ["Performance targets met", "Load handling verified"],
+        "exit_criteria": ["Performance acceptable for production"]
+      },
+      "deliverables": [
+        {
+          "id": "PERF-REPORT",
+          "name": "Performance Test Report",
+          "file_path": "docs/Performance_Test_Report.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-INT-001"]
+    },
+    {
+      "id": "GATE-LOAD-001",
+      "sequence": 23,
+      "type": "LOAD",
+      "category": "Testing",
+      "gate_info": {
+        "name": "Load Testing",
+        "description": "Specialized load testing for scalability validation",
+        "phase": "Load Validation",
+        "estimated_duration": "P5D",
+        "difficulty_level": "advanced"
+      },
+      "deliverables": [
+        {
+          "id": "LOAD-REPORT",
+          "name": "Load Test Report",
+          "file_path": "docs/Load_Test_Report.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-PERF-001"]
+    },
+    {
+      "id": "GATE-STRESS-001",
+      "sequence": 24,
+      "type": "STRESS",
+      "category": "Testing",
+      "gate_info": {
+        "name": "Stress Testing",
+        "description": "System stress testing and failure analysis",
+        "phase": "Stress Validation",
+        "estimated_duration": "P3D",
+        "difficulty_level": "expert"
+      },
+      "deliverables": [
+        {
+          "id": "STRESS-REPORT",
+          "name": "Stress Test Report",
+          "file_path": "docs/Stress_Test_Report.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-LOAD-001"]
+    },
+    {
+      "id": "GATE-VULN-001",
+      "sequence": 25,
+      "type": "VULN",
+      "category": "Testing",
+      "gate_info": {
+        "name": "Vulnerability Assessment",
+        "description": "Security vulnerability assessment and penetration testing",
+        "phase": "Security Validation",
+        "estimated_duration": "P10D",
+        "difficulty_level": "expert"
+      },
+      "deliverables": [
+        {
+          "id": "VULN-REPORT",
+          "name": "Vulnerability Assessment Report",
+          "file_path": "docs/Vulnerability_Assessment.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-SEC-001"]
+    },
+    {
+      "id": "GATE-COMP-001",
+      "sequence": 26,
+      "type": "COMP",
+      "category": "Quality",
+      "gate_info": {
+        "name": "Compliance Review",
+        "description": "Regulatory and compliance requirements validation",
+        "phase": "Compliance Validation",
+        "estimated_duration": "P7D",
+        "difficulty_level": "advanced"
+      },
+      "deliverables": [
+        {
+          "id": "COMP-REPORT",
+          "name": "Compliance Report",
+          "file_path": "docs/Compliance_Report.md",
+          "type": "Report",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-NFRD-001"]
+    },
+    {
+      "id": "GATE-TRAIN-001",
+      "sequence": 27,
+      "type": "TRAIN",
+      "category": "Deployment",
+      "gate_info": {
+        "name": "Training Materials",
+        "description": "User and administrator training materials development",
+        "phase": "Training Preparation",
+        "estimated_duration": "P5D",
+        "difficulty_level": "intermediate"
+      },
+      "deliverables": [
+        {
+          "id": "TRAIN-MATERIALS",
+          "name": "Training Materials",
+          "file_path": "docs/Training_Materials.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-UI-001"]
+    },
+    {
+      "id": "GATE-MAINT-001",
+      "sequence": 28,
+      "type": "MAINT",
+      "category": "Management",
+      "gate_info": {
+        "name": "Maintenance Planning",
+        "description": "System maintenance and support planning",
+        "phase": "Maintenance Planning",
+        "estimated_duration": "P3D",
+        "difficulty_level": "intermediate"
+      },
+      "deliverables": [
+        {
+          "id": "MAINT-PLAN",
+          "name": "Maintenance Plan",
+          "file_path": "docs/Maintenance_Plan.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-DEPLOY-001"]
+    },
+    {
+      "id": "GATE-RETIRE-001",
+      "sequence": 29,
+      "type": "RETIRE",
+      "category": "Management",
+      "gate_info": {
+        "name": "Retirement Planning",
+        "description": "System retirement and decommissioning planning",
+        "phase": "Retirement Planning",
+        "estimated_duration": "P2D",
+        "difficulty_level": "beginner"
+      },
+      "deliverables": [
+        {
+          "id": "RETIRE-PLAN",
+          "name": "Retirement Plan",
+          "file_path": "docs/Retirement_Plan.md",
+          "type": "Document",
+          "required": false,
+          "role": "Output"
+        }
+      ]
+    },
+    {
+      "id": "GATE-MONITOR-001",
+      "sequence": 30,
+      "type": "MONITOR",
+      "category": "Management",
+      "gate_info": {
+        "name": "Monitoring Setup",
+        "description": "System monitoring and alerting configuration",
+        "phase": "Operations Setup",
+        "estimated_duration": "P4D",
+        "difficulty_level": "intermediate"
+      },
+      "deliverables": [
+        {
+          "id": "MONITOR-CONFIG",
+          "name": "Monitoring Configuration",
+          "file_path": "docs/Monitoring_Setup.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output"
+        }
+      ],
+      "dependencies": ["GATE-DEPLOY-001"]
+    }
+  ],
+  "gate_categories": {
+    "Requirements": {
+      "description": "Gates focused on gathering, analyzing, and documenting requirements",
+      "gates": ["GATE-PRD-001", "GATE-FRD-001", "GATE-NFRD-001", "GATE-US-001"]
+    },
+    "Design": {
+      "description": "Gates focused on system and component design",
+      "gates": ["GATE-AD-001", "GATE-HD-001", "GATE-DD-001", "GATE-DB-001", "GATE-API-001", "GATE-UI-001", "GATE-SEC-001"]
+    },
+    "Implementation": {
+      "description": "Gates focused on coding and development",
+      "gates": ["GATE-DEV-001", "GATE-IMPL-001"]
+    },
+    "Testing": {
+      "description": "Gates focused on testing and quality assurance",
+      "gates": ["GATE-TEST-001", "GATE-INT-001", "GATE-UAT-001"]
+    },
+    "Deployment": {
+      "description": "Gates focused on deployment and production",
+      "gates": ["GATE-DEPLOY-001"]
+    },
+    "Quality": {
+      "description": "Gates focused on quality assurance and traceability",
+      "gates": ["GATE-TRC-001"]
+    },
+    "Management": {
+      "description": "Gates focused on project and backlog management",
+      "gates": ["GATE-PBL-001", "GATE-SBL-001"]
+    }
+  },
+  "document_templates": {
+    "PRD": "templates/PRD_Template.md",
+    "FRD": "templates/FRD_Template.md", 
+    "NFRD": "templates/NFRD_Template.md",
+    "US": "templates/User_Stories_Template.md",
+    "AD": "templates/Architecture_Template.md",
+    "TEST": "templates/Test_Strategy_Template.md"
+  }
+}

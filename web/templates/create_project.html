@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Create Project - NEXUS Platform{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section fade-in" style="text-align: center; padding: 4rem 2rem; margin-bottom: 3rem;">
+    <div class="create-icon" style="font-size: 4rem; margin-bottom: 1.5rem; display: block; text-shadow: 0 0 20px rgba(99, 102, 241, 0.6); animation: pulse 2s infinite;">
+        ✨
+    </div>
+    <h1 class="project-title" style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1rem; background: linear-gradient(45deg, var(--nexus-primary), white, var(--nexus-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);">
+        Create Your Project
+    </h1>
+    <p class="project-description" style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; opacity: 0.9; line-height: 1.6;">
+        Transform your ideas into systematic, measurable outcomes with the NEXUS methodology
+    </p>
+</div>
+
+<!-- Project Creation Form -->
+<div class="create-form-container fade-in" style="max-width: 800px; margin: 0 auto;">
+    <form id="createProjectForm" class="glass-card" style="padding: 3rem;">
+        <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 2rem; text-align: center; color: #f8fafc;">
+            🚀 Project Details
+        </h2>
+        
+        <div class="form-group">
+            <label class="form-label" for="projectTitle">Project Title</label>
+            <input type="text" id="projectTitle" name="title" class="form-input" 
+                   placeholder="Enter your project title..." required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="projectDescription">Project Description</label>
+            <textarea id="projectDescription" name="description" class="form-textarea" 
+                      placeholder="Describe what you want to achieve..." rows="4" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Domain</label>
+            <div class="domain-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                {% for domain in domains %}
+                <div class="domain-option" data-domain="{{ domain.id }}" style="padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; text-align: center; cursor: pointer; transition: all 0.3s ease; backdrop-filter: blur(8px);">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">{{ domain.icon }}</div>
+                    <div style="font-size: 0.9rem; font-weight: 600; color: #f8fafc;">{{ domain.name }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            <input type="hidden" id="selectedDomain" name="domain" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="collaborationMode">Collaboration Mode</label>
+            <select id="collaborationMode" name="collaboration_mode" class="form-select">
+                <option value="solo">Solo Project</option>
+                <option value="team">Team Collaboration</option>
+                <option value="community">Community Project</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="projectTags">Tags (Optional)</label>
+            <input type="text" id="projectTags" name="tags" class="form-input" 
+                   placeholder="Add tags separated by commas...">
+            <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem;">
+                Tags help organize and discover your project
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
+                🎯 Create Project
+            </button>
+        </div>
+    </form>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Domain selection logic
+    const domainOptions = document.querySelectorAll('.domain-option');
+    const selectedDomainInput = document.getElementById('selectedDomain');
+    
+    domainOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove previous selection
+            domainOptions.forEach(opt => {
+                opt.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                opt.style.background = 'rgba(255, 255, 255, 0.05)';
+                opt.style.transform = 'scale(1)';
+            });
+            
+            // Mark current selection
+            this.style.borderColor = 'var(--nexus-primary)';
+            this.style.background = 'rgba(99, 102, 241, 0.2)';
+            this.style.transform = 'scale(1.05)';
+            
+            selectedDomainInput.value = this.getAttribute('data-domain');
+        });
+    });
+    
+    // Form submission
+    const form = document.getElementById('createProjectForm');
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Validate domain selection
+        if (!selectedDomainInput.value) {
+            showNotification('Please select a domain for your project', 'warning');
+            return;
+        }
+        
+        // Collect form data
+        const formData = new FormData(form);
+        const projectData = {
+            title: formData.get('title'),
+            description: formData.get('description'),
+            domain: formData.get('domain'),
+            collaboration_mode: formData.get('collaboration_mode'),
+            tags: formData.get('tags') ? formData.get('tags').split(',').map(tag => tag.trim()) : []
+        };
+        
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '⏳ Creating Project...';
+        submitBtn.disabled = true;
+        
+        try {
+            const response = await fetch('/api/create-project', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(projectData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                showNotification('Project created successfully! 🎉', 'success');
+                setTimeout(() => {
+                    window.location.href = result.redirect;
+                }, 1500);
+            } else {
+                showNotification(`Error: ${result.error}`, 'error');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            showNotification('Network error. Please try again.', 'error');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    // Enhanced hover effects for domain options
+    domainOptions.forEach(option => {
+        option.addEventListener('mouseenter', function() {
+            if (this.style.borderColor !== 'var(--nexus-primary)') {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+                this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                this.style.boxShadow = '0 10px 25px rgba(99, 102, 241, 0.2)';
+            }
+        });
+        
+        option.addEventListener('mouseleave', function() {
+            if (this.style.borderColor !== 'var(--nexus-primary)') {
+                this.style.transform = 'scale(1)';
+                this.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                this.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+            }
+        });
+    });
+    
+    // Fade-in animation
+    const elements = document.querySelectorAll('.fade-in');
+    elements.forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.2}s`;
+    });
+});
+</script>
+{% endblock %}
+
+{% endblock %}

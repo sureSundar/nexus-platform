@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="health_fitness_template" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>30-Day Fitness Transformation</title>
+    <description>Comprehensive health and fitness improvement program using systematic ETVX methodology</description>
+    <created_by>nexus_system</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>health</tag>
+      <tag>fitness</tag>
+      <tag>wellness</tag>
+      <tag>transformation</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>health</domain_type>
+    <domain_name>Health &amp; Fitness</domain_name>
+    <impact_scale>personal</impact_scale>
+    <time_horizon>short</time_horizon>
+    <complexity_level>4</complexity_level>
+    <resource_requirements>
+      <time_investment>medium</time_investment>
+      <financial_budget>200.00</financial_budget>
+      <human_resources>1</human_resources>
+      <tools_needed>fitness equipment, tracking apps</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>Achieve target weight/body composition</criterion>
+      <criterion>Complete 80% of planned workouts</criterion>
+      <criterion>Establish sustainable healthy habits</criterion>
+      <criterion>Improve key health metrics</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>health_fitness_coaching</domain_expertise>
+      <assessment_style>supportive_motivational</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>collaborative</mode>
+    <visibility level="friends">community</visibility>
+    <sharing_rules>
+      <rule>Share progress metrics with accountability partners</rule>
+      <rule>Participate in community challenges</rule>
+      <rule>Provide mutual support and encouragement</rule>
+    </sharing_rules>
+    <team_settings>
+      <max_team_size>5</max_team_size>
+      <collaboration_tools>shared progress tracking, group challenges</collaboration_tools>
+    </team_settings>
+  </collaboration>
+
+  <gates>
+    
+    <!-- Gate 1: Health Assessment & Goal Setting -->
+    <gate id="health_assessment" sequence="1">
+      <gate_info>
+        <name>Health Assessment &amp; Goal Setting</name>
+        <description>Comprehensive baseline assessment and specific goal definition</description>
+        <phase>assessment</phase>
+        <estimated_duration>P3D</estimated_duration>
+        <difficulty_level>beginner</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Commitment to 30-day program</criterion>
+          <criterion>Access to basic fitness resources</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Complete comprehensive health assessment</name>
+            <description>Document current health status, measurements, and fitness level</description>
+            <estimated_effort>PT2H</estimated_effort>
+          </task>
+          <task>
+            <name>Set SMART fitness goals</name>
+            <description>Define specific, measurable, achievable goals</description>
+            <estimated_effort>PT1H</estimated_effort>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>Baseline measurements documented</criterion>
+          <criterion>Goals are specific and measurable</criterion>
+          <criterion>Medical considerations identified</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Complete health profile established</criterion>
+          <criterion>Clear 30-day targets defined</criterion>
+          <criterion>Action plan approved</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="current_health_assessment" required="true">
+          <deliverable_info>
+            <name>current_health_assessment</name>
+            <label>Current Health Assessment</label>
+            <description>Comprehensive documentation of current health status, fitness level, and measurements</description>
+            <deliverable_type>structured_form</deliverable_type>
+            <estimated_effort>PT1H30M</estimated_effort>
+          </deliverable_info>
+          
+          <content_specification>
+            <input_type>form</input_type>
+            <format_requirements>Include quantitative measurements where possible</format_requirements>
+            <template_reference>health_assessment_form</template_reference>
+          </content_specification>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Completeness</name>
+              <description>All required health metrics documented</description>
+              <weight>0.4</weight>
+              <performance_levels>
+                <level>
+                  <score_range>90-100</score_range>
+                  <description>All measurements and health history complete</description>
+                </level>
+                <level>
+                  <score_range>70-89</score_range>
+                  <description>Most measurements complete, minor gaps</description>
+                </level>
+                <level>
+                  <score_range>50-69</score_range>
+                  <description>Basic measurements documented</description>
+                </level>
+              </performance_levels>
+            </criterion>
+            <criterion>
+              <name>Accuracy</name>
+              <description>Measurements are precise and realistic</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Honesty</name>
+              <description>Honest assessment of current habits and challenges</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a certified fitness coach, evaluate this health assessment for completeness, accuracy, and realistic goal-setting potential. Provide specific feedback on areas that need more detail or clarification.</assessment_prompt>
+            <mentoring_prompt>Help this person understand their health assessment results and guide them toward realistic, achievable fitness goals based on their current status.</mentoring_prompt>
+            <validation_prompt>Validate that this health assessment provides sufficient baseline information to track meaningful progress over 30 days.</validation_prompt>
+            <domain_context>health and fitness coaching with focus on sustainable habit formation</domain_context>
+          </ai_prompts>
+        </deliverable>
+        
+        <deliverable id="fitness_goals" required="true">
+          <deliverable_info>
+            <name>fitness_goals</name>
+            <label>30-Day Fitness Goals</label>
+            <description>Specific, measurable, achievable fitness goals for the 30-day period</description>
+            <deliverable_type>structured_form</deliverable_type>
+            <estimated_effort>PT45M</estimated_effort>
+          </deliverable_info>
+          
+          <content_specification>
+            <input_type>form</input_type>
+            <format_requirements>Use SMART goal framework (Specific, Measurable, Achievable, Relevant, Time-bound)</format_requirements>
+          </content_specification>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Specificity</name>
+              <description>Goals are clearly defined and specific</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Measurability</name>
+              <description>Goals include quantifiable metrics</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Achievability</name>
+              <description>Goals are realistic given baseline assessment</description>
+              <weight>0.4</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>80</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>Evaluate these fitness goals against SMART criteria and the person's baseline assessment. Are they realistic and achievable in 30 days?</assessment_prompt>
+            <mentoring_prompt>Help refine these fitness goals to be more specific, measurable, and achievable while maintaining motivation.</mentoring_prompt>
+            <validation_prompt>Validate that these goals align with the health assessment and are appropriate for a 30-day timeframe.</validation_prompt>
+            <domain_context>fitness goal setting and sustainable habit formation</domain_context>
+          </ai_prompts>
+        </deliverable>
+
+        <deliverable id="workout_plan" required="true">
+          <deliverable_info>
+            <name>workout_plan</name>
+            <label>30-Day Workout Plan</label>
+            <description>Detailed exercise schedule and progression plan</description>
+            <deliverable_type>timeline</deliverable_type>
+            <estimated_effort>PT2H</estimated_effort>
+          </deliverable_info>
+          
+          <content_specification>
+            <input_type>rich_text</input_type>
+            <format_requirements>Include daily/weekly schedule with exercise types, duration, and intensity progression</format_requirements>
+          </content_specification>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Progression</name>
+              <description>Logical progression in intensity and complexity</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Balance</name>
+              <description>Balanced approach covering all fitness aspects</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Feasibility</name>
+              <description>Realistic time commitments and equipment needs</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>Review this workout plan for proper progression, balance, and alignment with the person's goals and fitness level.</assessment_prompt>
+            <mentoring_prompt>Suggest improvements to make this workout plan more effective and sustainable.</mentoring_prompt>
+            <validation_prompt>Validate that this workout plan is safe and appropriate for the person's current fitness level.</validation_prompt>
+            <domain_context>exercise prescription and fitness program design</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+
+      <validation_rules>
+        <rule>Health assessment must include baseline measurements</rule>
+        <rule>Goals must be quantifiable and time-bound</rule>
+        <rule>Workout plan must align with current fitness level</rule>
+      </validation_rules>
+      
+      <ai_assessment>
+        <enabled>true</enabled>
+        <threshold>75</threshold>
+      </ai_assessment>
+    </gate>
+
+    <!-- Gate 2: Week 1 Implementation -->
+    <gate id="week_1_implementation" sequence="2">
+      <gate_info>
+        <name>Week 1 Implementation</name>
+        <description>Execute first week of fitness plan and establish tracking habits</description>
+        <phase>execution</phase>
+        <estimated_duration>P7D</estimated_duration>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Health assessment completed and approved</criterion>
+          <criterion>Goals defined and validated</criterion>
+          <criterion>Workout plan established</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute planned workouts</name>
+            <description>Complete all scheduled workouts for week 1</description>
+          </task>
+          <task>
+            <name>Track daily metrics</name>
+            <description>Log workouts, nutrition, and progress indicators</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>At least 80% of planned workouts completed</criterion>
+          <criterion>Daily tracking data available</criterion>
+          <criterion>No significant health issues encountered</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Week 1 execution documented</criterion>
+          <criterion>Tracking habits established</criterion>
+          <criterion>Ready for week 2 progression</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="week_1_workout_log" required="true">
+          <deliverable_info>
+            <name>week_1_workout_log</name>
+            <label>Week 1 Workout Log</label>
+            <description>Complete log of all workouts performed in week 1</description>
+            <deliverable_type>measurement</deliverable_type>
+          </deliverable_info>
+          
+          <ai_prompts>
+            <assessment_prompt>Review this week 1 workout log for consistency, progression, and adherence to the plan.</assessment_prompt>
+            <mentoring_prompt>Provide encouraging feedback and suggestions for week 2 based on week 1 performance.</mentoring_prompt>
+            <validation_prompt>Validate that the workout execution aligns with the planned schedule and intensity.</validation_prompt>
+            <domain_context>fitness tracking and progress monitoring</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <!-- Gate 3: Mid-Point Assessment (Week 2) -->
+    <gate id="midpoint_assessment" sequence="3">
+      <gate_info>
+        <name>Mid-Point Assessment</name>
+        <description>Evaluate progress, adjust plan, and maintain motivation</description>
+        <phase>review_adjust</phase>
+        <estimated_duration>P7D</estimated_duration>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+
+      <deliverables>
+        <deliverable id="progress_measurements" required="true">
+          <deliverable_info>
+            <name>progress_measurements</name>
+            <label>2-Week Progress Measurements</label>
+            <description>Updated measurements and progress assessment</description>
+            <deliverable_type>measurement</deliverable_type>
+          </deliverable_info>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <!-- Gate 4: Week 3-4 Intensification -->
+    <gate id="final_push" sequence="4">
+      <gate_info>
+        <name>Final Push</name>
+        <description>Intensify efforts and complete the 30-day challenge</description>
+        <phase>intensification</phase>
+        <estimated_duration>P14D</estimated_duration>
+        <difficulty_level>advanced</difficulty_level>
+      </gate_info>
+
+      <deliverables>
+        <deliverable id="final_workout_logs" required="true">
+          <deliverable_info>
+            <name>final_workout_logs</name>
+            <label>Weeks 3-4 Workout Logs</label>
+            <description>Complete workout documentation for final two weeks</description>
+            <deliverable_type>measurement</deliverable_type>
+          </deliverable_info>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <!-- Gate 5: Results & Future Planning -->
+    <gate id="results_planning" sequence="5">
+      <gate_info>
+        <name>Results &amp; Future Planning</name>
+        <description>Document results, celebrate achievements, plan next phase</description>
+        <phase>completion</phase>
+        <estimated_duration>P3D</estimated_duration>
+        <difficulty_level>beginner</difficulty_level>
+      </gate_info>
+
+      <deliverables>
+        <deliverable id="final_results" required="true">
+          <deliverable_info>
+            <name>final_results</name>
+            <label>30-Day Results Summary</label>
+            <description>Comprehensive results documentation and achievement summary</description>
+            <deliverable_type>assessment</deliverable_type>
+          </deliverable_info>
+        </deliverable>
+        
+        <deliverable id="future_plan" required="true">
+          <deliverable_info>
+            <name>future_plan</name>
+            <label>Future Fitness Plan</label>
+            <description>Plan for continued fitness journey beyond 30 days</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Effective 30-Day Workout Templates</title>
+      <content>Collection of proven workout routines for different fitness levels</content>
+      <rating>4.8</rating>
+    </shared_deliverable>
+    <shared_deliverable>
+      <title>Healthy Meal Prep Ideas</title>
+      <content>Quick and nutritious meal preparation strategies</content>
+      <rating>4.6</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

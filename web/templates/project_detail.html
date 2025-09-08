@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} - NEXUS Platform{% endblock %}
+
+{% block content %}
+
+<!-- Project Header -->
+<div class="project-header fade-in" style="max-width: 1200px; margin: 0 auto 3rem auto;">
+    <div class="glass-card" style="padding: 3rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="font-size: 3rem; filter: drop-shadow(0 0 15px currentColor);">
+                        {% if project.domain == 'health' %}💪
+                        {% elif project.domain == 'software' %}💻
+                        {% elif project.domain == 'business' %}🚀
+                        {% elif project.domain == 'education' %}📚
+                        {% else %}🎯{% endif %}
+                    </div>
+                    <div>
+                        <h1 style="font-size: 2.5rem; font-weight: 800; margin: 0; color: #f8fafc; letter-spacing: -0.02em;">
+                            {{ project.title }}
+                        </h1>
+                        <div class="tag" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; display: inline-block; margin-top: 0.5rem; text-transform: capitalize;">
+                            {{ project.domain }} Domain
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 1.1rem; color: rgba(248, 250, 252, 0.8); line-height: 1.6; max-width: 600px;">
+                    {{ project.description }}
+                </p>
+            </div>
+            
+            <div style="text-align: right;">
+                {% if project.status == 'active' %}
+                    <span class="badge badge-success" style="font-size: 1rem; padding: 0.6rem 1.2rem;">🟢 Active</span>
+                {% elif project.status == 'planning' %}
+                    <span class="badge badge-info" style="font-size: 1rem; padding: 0.6rem 1.2rem;">📋 Planning</span>
+                {% elif project.status == 'completed' %}
+                    <span class="badge badge-primary" style="font-size: 1rem; padding: 0.6rem 1.2rem;">✅ Completed</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Progress Overview -->
+        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 2rem; backdrop-filter: blur(8px);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="font-size: 1.2rem; font-weight: 600; margin: 0; color: #f1f5f9;">Overall Progress</h3>
+                <span style="font-size: 1.5rem; font-weight: 800; color: var(--nexus-primary-light);">{{ project.progress }}%</span>
+            </div>
+            <div class="progress" style="height: 1rem; background: rgba(255, 255, 255, 0.1); border-radius: 1rem; overflow: hidden;">
+                <div class="progress-bar" style="height: 100%; background: linear-gradient(90deg, var(--nexus-primary), var(--nexus-secondary)); border-radius: 1rem; width: {{ project.progress }}%; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); position: relative;">
+                    <div style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: progressShine 2s infinite;"></div>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; color: rgba(248, 250, 252, 0.7); font-size: 0.9rem;">
+                Gate {{ project.current_gate }} of {{ project.gates|length }} • {{ project.collaboration_mode|title }} Mode
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gates Timeline -->
+<div class="gates-section fade-in" style="max-width: 1200px; margin: 0 auto 3rem auto;">
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+        <div class="section-header" style="padding: 2.5rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: #f8fafc;">
+                🎯 Project Gates
+            </h2>
+            <p style="color: rgba(248, 250, 252, 0.7); margin: 0;">Track your progress through each milestone</p>
+        </div>
+        
+        <div style="padding: 2rem;">
+            <div class="gates-timeline" style="position: relative;">
+                <!-- Timeline Line -->
+                <div style="position: absolute; left: 2rem; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--nexus-primary), var(--nexus-secondary)); border-radius: 2px; z-index: 1;"></div>
+                
+                {% for gate in project.gates %}
+                <div class="gate-item" style="position: relative; margin-bottom: 2rem; padding-left: 5rem;">
+                    <!-- Gate Number Circle -->
+                    <div style="position: absolute; left: 0.5rem; top: 1rem; width: 3rem; height: 3rem; 
+                                {% if gate.status == 'completed' %}background: linear-gradient(135deg, var(--nexus-success), var(--nexus-emerald));
+                                {% elif gate.status == 'active' %}background: linear-gradient(135deg, var(--nexus-primary), var(--nexus-secondary));
+                                {% else %}background: rgba(255, 255, 255, 0.2);{% endif %}
+                                border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.1rem; z-index: 2; border: 3px solid rgba(15, 23, 42, 1);">
+                        {% if gate.status == 'completed' %}✓{% else %}{{ gate.id }}{% endif %}
+                    </div>
+                    
+                    <!-- Gate Content -->
+                    <div class="gate-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid 
+                                                   {% if gate.status == 'completed' %}rgba(16, 185, 129, 0.3);
+                                                   {% elif gate.status == 'active' %}rgba(99, 102, 241, 0.3);
+                                                   {% else %}rgba(255, 255, 255, 0.1);{% endif %}
+                                                   border-radius: 1rem; padding: 2rem; backdrop-filter: blur(8px); transition: all 0.3s ease;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <div>
+                                <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: #f8fafc;">
+                                    {{ gate.name }}
+                                </h3>
+                                {% if gate.status == 'completed' %}
+                                    <span class="badge badge-success" style="font-size: 0.8rem;">✅ Completed</span>
+                                {% elif gate.status == 'active' %}
+                                    <span class="badge badge-primary" style="font-size: 0.8rem;">🎯 Active</span>
+                                {% else %}
+                                    <span class="badge" style="background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.7); font-size: 0.8rem;">⏳ Pending</span>
+                                {% endif %}
+                            </div>
+                            
+                            <div style="text-align: right;">
+                                <div style="font-size: 0.9rem; color: rgba(248, 250, 252, 0.7);">
+                                    {{ gate.completed_deliverables }}/{{ gate.deliverables }} Deliverables
+                                </div>
+                                <div style="width: 60px; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; margin-top: 0.5rem; overflow: hidden;">
+                                    <div style="height: 100%; width: {{ (gate.completed_deliverables / gate.deliverables * 100) if gate.deliverables > 0 else 0 }}%; background: 
+                                                {% if gate.status == 'completed' %}var(--nexus-success);
+                                                {% elif gate.status == 'active' %}var(--nexus-primary);
+                                                {% else %}rgba(255, 255, 255, 0.3);{% endif %}
+                                                border-radius: 2px; transition: width 0.5s ease;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if gate.status == 'active' %}
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <button class="btn btn-primary" onclick="openGateModal({{ gate.id }})" style="margin-right: 1rem;">
+                                📝 Submit Deliverable
+                            </button>
+                            <button class="btn btn-secondary">
+                                📋 View Requirements
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Team Members -->
+{% if project.team_members %}
+<div class="team-section fade-in" style="max-width: 1200px; margin: 0 auto;">
+    <div class="glass-card">
+        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; color: #f8fafc;">
+            👥 Team Members
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            {% for member in project.team_members %}
+            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 1.5rem; text-align: center; backdrop-filter: blur(8px);">
+                <div style="width: 3rem; height: 3rem; background: linear-gradient(135deg, var(--nexus-primary), var(--nexus-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.2rem; margin: 0 auto 1rem auto;">
+                    {{ member.name[0] }}
+                </div>
+                <div style="font-weight: 600; color: #f8fafc; margin-bottom: 0.25rem;">{{ member.name }}</div>
+                <div style="color: rgba(248, 250, 252, 0.7); font-size: 0.9rem;">{{ member.role }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% block extra_js %}
+<script>
+function openGateModal(gateId) {
+    const modal = createModal(
+        `Submit Deliverable - Gate ${gateId}`,
+        `
+        <form id="deliverableForm">
+            <div class="form-group">
+                <label class="form-label">Deliverable Content</label>
+                <textarea id="deliverableContent" class="form-textarea" rows="6" placeholder="Describe your deliverable and outcomes..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Attachments (Optional)</label>
+                <input type="file" id="deliverableFiles" class="form-input" multiple accept=".pdf,.doc,.docx,.txt,.md">
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary">🚀 Submit for Review</button>
+            </div>
+        </form>
+        `
+    );
+    
+    // Handle form submission
+    const form = modal.querySelector('#deliverableForm');
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const content = document.getElementById('deliverableContent').value;
+        const files = document.getElementById('deliverableFiles').files;
+        
+        // Show loading
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '⏳ Processing...';
+        submitBtn.disabled = true;
+        
+        try {
+            const response = await fetch(`/api/project/{{ project.id }}/gate/${gateId}/submit`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    content: content,
+                    files: Array.from(files).map(f => f.name)
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                showNotification('Deliverable submitted successfully! 🎉', 'success');
+                
+                // Show AI feedback
+                setTimeout(() => {
+                    const assessment = result.assessment;
+                    createModal(
+                        '🤖 AI Assessment Results',
+                        `
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">${assessment.approved ? '✅' : '⚠️'}</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: ${assessment.approved ? 'var(--nexus-success)' : 'var(--nexus-warning)'};">
+                                Score: ${assessment.score}/100
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: #f8fafc; margin-bottom: 1rem;">Feedback:</h4>
+                            <p style="color: rgba(248, 250, 252, 0.8); line-height: 1.6;">${assessment.feedback}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: #f8fafc; margin-bottom: 1rem;">Suggestions:</h4>
+                            <ul style="color: rgba(248, 250, 252, 0.8); padding-left: 1.5rem;">
+                                ${assessment.suggestions.map(suggestion => `<li style="margin-bottom: 0.5rem;">${suggestion}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <button class="btn btn-primary" onclick="location.reload()">Continue</button>
+                        </div>
+                        `
+                    );
+                }, 1000);
+                
+                // Close submission modal
+                document.body.removeChild(modal);
+            } else {
+                showNotification('Error submitting deliverable', 'error');
+                submitBtn.innerHTML = '🚀 Submit for Review';
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            showNotification('Network error. Please try again.', 'error');
+            submitBtn.innerHTML = '🚀 Submit for Review';
+            submitBtn.disabled = false;
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Enhanced hover effects for gate cards
+    const gateCards = document.querySelectorAll('.gate-card');
+    gateCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(8px)';
+            this.style.boxShadow = '0 15px 35px rgba(99, 102, 241, 0.2)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+            this.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+        });
+    });
+    
+    // Animate progress bar on load
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) {
+        const width = progressBar.style.width;
+        progressBar.style.width = '0%';
+        setTimeout(() => {
+            progressBar.style.width = width;
+        }, 500);
+    }
+    
+    // Fade-in animations
+    const elements = document.querySelectorAll('.fade-in');
+    elements.forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.2}s`;
+    });
+});
+</script>
+{% endblock %}
+
+{% endblock %}

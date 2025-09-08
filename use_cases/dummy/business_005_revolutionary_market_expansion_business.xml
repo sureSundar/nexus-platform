@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="business_005" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Revolutionary Market Expansion Business</title>
+    <description>Systematic market expansion initiative designed to create jobs with family impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>business</tag>
+      <tag>market expansion</tag>
+      <tag>create_jobs</tag>
+      <tag>strategy</tag>
+      <tag>entrepreneurship</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>business</domain_type>
+    <domain_name>Business</domain_name>
+    <impact_scale>family</impact_scale>
+    <time_horizon>short</time_horizon>
+    <complexity_level>10</complexity_level>
+    <resource_requirements>
+      <time_investment>short</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>market expansion specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>revenue growth</criterion>
+      <criterion>market share</criterion>
+      <criterion>customer satisfaction</criterion>
+      <criterion>profitability</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>business domain expertise with focus on market expansion and create jobs</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>hybrid</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Research</name>
+        <description>Research phase for market expansion project</description>
+        <phase>research</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute research activities</name>
+            <description>Complete all deliverables for Research phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="research_deliverable" required="true">
+          <deliverable_info>
+            <name>research_output</name>
+            <label>Research Deliverable</label>
+            <description>Key output for Research phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a business expert, evaluate this research deliverable for quality, completeness, and innovation in the context of create jobs.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this research deliverable for a market expansion project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Research phase in a market expansion context.</validation_prompt>
+            <domain_context>business domain expertise with focus on market expansion and create jobs</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Planning</name>
+        <description>Planning phase for market expansion project</description>
+        <phase>planning</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute planning activities</name>
+            <description>Complete all deliverables for Planning phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="planning_deliverable" required="true">
+          <deliverable_info>
+            <name>planning_output</name>
+            <label>Planning Deliverable</label>
+            <description>Key output for Planning phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a business expert, evaluate this planning deliverable for quality, completeness, and innovation in the context of create jobs.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this planning deliverable for a market expansion project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Planning phase in a market expansion context.</validation_prompt>
+            <domain_context>business domain expertise with focus on market expansion and create jobs</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Launch</name>
+        <description>Launch phase for market expansion project</description>
+        <phase>launch</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute launch activities</name>
+            <description>Complete all deliverables for Launch phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="launch_deliverable" required="true">
+          <deliverable_info>
+            <name>launch_output</name>
+            <label>Launch Deliverable</label>
+            <description>Key output for Launch phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a business expert, evaluate this launch deliverable for quality, completeness, and innovation in the context of create jobs.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this launch deliverable for a market expansion project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Launch phase in a market expansion context.</validation_prompt>
+            <domain_context>business domain expertise with focus on market expansion and create jobs</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Growth</name>
+        <description>Growth phase for market expansion project</description>
+        <phase>growth</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute growth activities</name>
+            <description>Complete all deliverables for Growth phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="growth_deliverable" required="true">
+          <deliverable_info>
+            <name>growth_output</name>
+            <label>Growth Deliverable</label>
+            <description>Key output for Growth phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a business expert, evaluate this growth deliverable for quality, completeness, and innovation in the context of create jobs.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this growth deliverable for a market expansion project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Growth phase in a market expansion context.</validation_prompt>
+            <domain_context>business domain expertise with focus on market expansion and create jobs</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Scale</name>
+        <description>Scale phase for market expansion project</description>
+        <phase>scale</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute scale activities</name>
+            <description>Complete all deliverables for Scale phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="scale_deliverable" required="true">
+          <deliverable_info>
+            <name>scale_output</name>
+            <label>Scale Deliverable</label>
+            <description>Key output for Scale phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a business expert, evaluate this scale deliverable for quality, completeness, and innovation in the context of create jobs.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this scale deliverable for a market expansion project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Scale phase in a market expansion context.</validation_prompt>
+            <domain_context>business domain expertise with focus on market expansion and create jobs</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

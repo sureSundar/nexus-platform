@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="sports_recreation_014" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Competition Project to Improve Performance</title>
+    <description>Systematic competition initiative designed to improve performance with global impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>sports_recreation</tag>
+      <tag>competition</tag>
+      <tag>improve_performance</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>sports_recreation</domain_type>
+    <domain_name>Sports Recreation</domain_name>
+    <impact_scale>global</impact_scale>
+    <time_horizon>medium</time_horizon>
+    <complexity_level>10</complexity_level>
+    <resource_requirements>
+      <time_investment>medium</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>competition specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>goal achievement</criterion>
+      <criterion>quality delivery</criterion>
+      <criterion>stakeholder satisfaction</criterion>
+      <criterion>sustainable outcomes</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>sports_recreation domain expertise with focus on competition and improve performance</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>hybrid</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Training Plan</name>
+        <description>Training Plan phase for competition project</description>
+        <phase>training_plan</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute training plan activities</name>
+            <description>Complete all deliverables for Training Plan phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="training_plan_deliverable" required="true">
+          <deliverable_info>
+            <name>training_plan_output</name>
+            <label>Training Plan Deliverable</label>
+            <description>Key output for Training Plan phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a sports_recreation expert, evaluate this training plan deliverable for quality, completeness, and innovation in the context of improve performance.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this training plan deliverable for a competition project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Training Plan phase in a competition context.</validation_prompt>
+            <domain_context>sports_recreation domain expertise with focus on competition and improve performance</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Skill Development</name>
+        <description>Skill Development phase for competition project</description>
+        <phase>skill_development</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute skill development activities</name>
+            <description>Complete all deliverables for Skill Development phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="skill_development_deliverable" required="true">
+          <deliverable_info>
+            <name>skill_development_output</name>
+            <label>Skill Development Deliverable</label>
+            <description>Key output for Skill Development phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a sports_recreation expert, evaluate this skill development deliverable for quality, completeness, and innovation in the context of improve performance.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this skill development deliverable for a competition project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Skill Development phase in a competition context.</validation_prompt>
+            <domain_context>sports_recreation domain expertise with focus on competition and improve performance</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Competition</name>
+        <description>Competition phase for competition project</description>
+        <phase>competition</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute competition activities</name>
+            <description>Complete all deliverables for Competition phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="competition_deliverable" required="true">
+          <deliverable_info>
+            <name>competition_output</name>
+            <label>Competition Deliverable</label>
+            <description>Key output for Competition phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a sports_recreation expert, evaluate this competition deliverable for quality, completeness, and innovation in the context of improve performance.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this competition deliverable for a competition project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Competition phase in a competition context.</validation_prompt>
+            <domain_context>sports_recreation domain expertise with focus on competition and improve performance</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Performance</name>
+        <description>Performance phase for competition project</description>
+        <phase>performance</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute performance activities</name>
+            <description>Complete all deliverables for Performance phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="performance_deliverable" required="true">
+          <deliverable_info>
+            <name>performance_output</name>
+            <label>Performance Deliverable</label>
+            <description>Key output for Performance phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a sports_recreation expert, evaluate this performance deliverable for quality, completeness, and innovation in the context of improve performance.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this performance deliverable for a competition project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Performance phase in a competition context.</validation_prompt>
+            <domain_context>sports_recreation domain expertise with focus on competition and improve performance</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Recovery</name>
+        <description>Recovery phase for competition project</description>
+        <phase>recovery</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute recovery activities</name>
+            <description>Complete all deliverables for Recovery phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="recovery_deliverable" required="true">
+          <deliverable_info>
+            <name>recovery_output</name>
+            <label>Recovery Deliverable</label>
+            <description>Key output for Recovery phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a sports_recreation expert, evaluate this recovery deliverable for quality, completeness, and innovation in the context of improve performance.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this recovery deliverable for a competition project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Recovery phase in a competition context.</validation_prompt>
+            <domain_context>sports_recreation domain expertise with focus on competition and improve performance</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

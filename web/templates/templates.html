@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}Templates - NEXUS Platform{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section fade-in" style="text-align: center; padding: 4rem 2rem; margin-bottom: 3rem;">
+    <div class="template-icon" style="font-size: 4rem; margin-bottom: 1.5rem; display: block; text-shadow: 0 0 20px rgba(99, 102, 241, 0.6); animation: pulse 2s infinite;">
+        🚀
+    </div>
+    <h1 class="project-title" style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1rem; background: linear-gradient(45deg, var(--nexus-primary), white, var(--nexus-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);">
+        Real-World Use Cases
+    </h1>
+    <p class="project-description" style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; opacity: 0.9; line-height: 1.6;">
+        Explore authentic, real-world use cases that solve actual problems and drive meaningful impact
+    </p>
+    <a href="{{ url_for('create_project') }}" class="btn btn-primary" style="margin-top: 1rem;">
+        ✨ Create Custom Project
+    </a>
+</div>
+
+<!-- Search and Filter -->
+<div class="glass-card fade-in" style="margin-bottom: 3rem;">
+    <div style="padding: 2rem;">
+        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; color: white;">
+            🔍 Discover Use Cases
+        </h3>
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end;">
+            <div class="form-group">
+                <label class="form-label">Search Use Cases</label>
+                <input type="text" id="searchInput" placeholder="Search by title, domain, or problem..." 
+                       class="form-input"
+                       onkeyup="filterTemplates()">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Domain</label>
+                <select id="domainFilter" onchange="filterTemplates()" class="form-select">
+                    <option value="">All Domains</option>
+                    {% for domain in categories.keys() | sort %}
+                    <option value="{{ domain }}">{{ domain | replace('_', ' ') | title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Real Use Cases Gallery -->
+{% if categories %}
+    <div class="use-cases-container" style="max-width: 1200px; margin: 0 auto;">
+        {% for domain, templates in categories.items() %}
+        <div class="domain-section fade-in" data-domain="{{ domain }}" style="margin-bottom: 4rem;">
+            <div class="glass-card" style="overflow: hidden; position: relative;">
+                <!-- Domain Header with Glassmorphic Design -->
+                <div class="domain-header" style="padding: 2.5rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: relative;">
+                    <div class="domain-icon" style="font-size: 3.5rem; margin-bottom: 1rem; display: block; filter: drop-shadow(0 0 15px currentColor);">
+                        {% if domain == 'agriculture' %}
+                            🌾
+                        {% elif domain == 'arts_creativity' %}
+                            🎨
+                        {% elif domain == 'business' %}
+                            🚀
+                        {% elif domain == 'civic' %}
+                            🏛️
+                        {% elif domain == 'community' %}
+                            🏘️
+                        {% elif domain == 'education' %}
+                            📚
+                        {% elif domain == 'environment' %}
+                            🌍
+                        {% elif domain == 'finance' %}
+                            💰
+                        {% elif domain == 'health' %}
+                            💪
+                        {% elif domain == 'home_family' %}
+                            🏠
+                        {% elif domain == 'personal_development' %}
+                            🌱
+                        {% elif domain == 'science_research' %}
+                            🔬
+                        {% elif domain == 'software' %}
+                            💻
+                        {% elif domain == 'sports_recreation' %}
+                            ⚽
+                        {% elif domain == 'travel' %}
+                            ✈️
+                        {% else %}
+                            🎯
+                        {% endif %}
+                    </div>
+                    <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; color: #f8fafc; letter-spacing: -0.02em;">
+                        {{ domain | replace('_', ' ') | title }}
+                    </h2>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 1rem;">
+                        <span class="badge badge-primary" style="font-size: 0.9rem; padding: 0.5rem 1rem;">
+                            {{ templates | length }} Real Use Cases
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Use Cases Grid -->
+                <div style="padding: 2rem;">
+                    <div class="grid grid-2" style="gap: 1.5rem;">
+                        {% for template in templates %}
+                        <div class="use-case-card glass-card" data-title="{{ template.title | lower }}" data-domain="{{ domain }}"
+                             style="padding: 2rem; cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255, 255, 255, 0.1);"
+                             onclick="viewTemplate('{{ template.id }}')">
+                            
+                            <!-- Hover glow effect -->
+                            <div class="card-glow" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--nexus-primary), var(--nexus-secondary)); opacity: 0; transition: opacity 0.3s ease;"></div>
+                            
+                            <div style="position: relative; z-index: 2;">
+                                <div style="margin-bottom: 1.5rem;">
+                                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.75rem; line-height: 1.4; letter-spacing: -0.01em;">
+                                        {{ template.title }}
+                                    </h3>
+                                    <div style="color: #94a3b8; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem;">
+                                        🔬 <span>ID: {{ template.id }}</span>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                                    <div class="tag" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 500; backdrop-filter: blur(4px);">
+                                        {{ domain | replace('_', ' ') | title }}
+                                    </div>
+                                    <div class="view-button" style="display: flex; align-items: center; gap: 0.5rem; color: var(--nexus-primary-light); font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;">
+                                        <span>Explore</span>
+                                        <span style="transform: translateX(0); transition: transform 0.3s ease;">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="glass-card fade-in">
+        <div style="text-align: center; padding: 4rem;">
+            <div style="font-size: 5rem; margin-bottom: 2rem; opacity: 0.6; filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));">🚀</div>
+            <h3 style="color: white; margin-bottom: 1rem; font-size: 1.5rem; font-weight: 700;">No Use Cases Found</h3>
+            <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+                Ready to create something amazing? Start with a custom project that solves real-world problems.
+            </p>
+            <a href="{{ url_for('create_project') }}" class="btn btn-primary">✨ Create Custom Project</a>
+        </div>
+    </div>
+{% endif %}
+
+<script>
+// Enhanced filtering for glassmorphic use cases
+function filterTemplates() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const domainFilter = document.getElementById('domainFilter').value;
+    
+    // Get all use case cards and domain sections
+    const useCaseCards = document.querySelectorAll('.use-case-card');
+    const domainSections = document.querySelectorAll('.domain-section');
+    
+    domainSections.forEach(section => {
+        const sectionDomain = section.getAttribute('data-domain');
+        let sectionHasVisible = false;
+        
+        // Check if domain matches filter
+        if (domainFilter && domainFilter !== sectionDomain) {
+            section.style.display = 'none';
+            section.style.opacity = '0';
+            return;
+        }
+        
+        // Filter use cases within this domain
+        const sectionCards = section.querySelectorAll('.use-case-card');
+        sectionCards.forEach(card => {
+            const title = card.getAttribute('data-title');
+            const domain = card.getAttribute('data-domain');
+            
+            const matchesSearch = !searchTerm || title.includes(searchTerm) || domain.includes(searchTerm);
+            const matchesDomain = !domainFilter || domain === domainFilter;
+            
+            if (matchesSearch && matchesDomain) {
+                card.style.display = 'block';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+                sectionHasVisible = true;
+            } else {
+                card.style.display = 'none';
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+            }
+        });
+        
+        // Show/hide entire section with smooth animation
+        if (sectionHasVisible) {
+            section.style.display = 'block';
+            setTimeout(() => {
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            }, 50);
+        } else {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                section.style.display = 'none';
+            }, 300);
+        }
+    });
+}
+
+function viewTemplate(templateId) {
+    // Add loading animation
+    showNotification('Loading use case...', 'info', 2000);
+    window.open('{{ url_for("view_template", template_id="TEMPLATE_ID") }}'.replace('TEMPLATE_ID', templateId), '_blank');
+}
+
+// Enhanced hover effects for use case cards
+document.addEventListener('DOMContentLoaded', function() {
+    const useCaseCards = document.querySelectorAll('.use-case-card');
+    
+    useCaseCards.forEach(card => {
+        const cardGlow = card.querySelector('.card-glow');
+        const viewButton = card.querySelector('.view-button span:last-child');
+        
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+            this.style.boxShadow = '0 20px 40px 0 rgba(99, 102, 241, 0.3)';
+            if (cardGlow) cardGlow.style.opacity = '1';
+            if (viewButton) viewButton.style.transform = 'translateX(5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.37)';
+            if (cardGlow) cardGlow.style.opacity = '0';
+            if (viewButton) viewButton.style.transform = 'translateX(0)';
+        });
+    });
+    
+    // Staggered fade-in animation for domain sections
+    const domainSections = document.querySelectorAll('.domain-section');
+    domainSections.forEach((section, index) => {
+        section.style.animationDelay = `${index * 0.2}s`;
+    });
+});
+</script>
+
+{% endblock %}

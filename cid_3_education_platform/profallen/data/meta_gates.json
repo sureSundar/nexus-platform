@@ -1,0 +1,377 @@
+{
+  "meta_info": {
+    "challenge_id": "cid_3_education_platform",
+    "challenge_name": "Adaptive Learning Platform Development",
+    "domain": "Educational Technology",
+    "creator": "Prof. Michael Allen",
+    "created_date": "2025-08-15",
+    "total_gates": 22,
+    "completed_gates": 2,
+    "current_phase": "Requirements Analysis",
+    "lifecycle_phase": "analyzed", 
+    "description": "AI-powered adaptive learning platform for personalized education across all levels"
+  },
+  "gates": [
+    {
+      "id": "G001-EDU-REQ",
+      "sequence": 1,
+      "gate_info": {
+        "name": "Educational Requirements Analysis",
+        "phase": "Requirements",
+        "status": "completed",
+        "description": "Define adaptive learning platform requirements and pedagogical foundations",
+        "owner": "Prof. Michael Allen",
+        "estimated_duration": "P7D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Educational market research completed",
+          "Pedagogy experts consulted",
+          "Technology landscape analyzed"
+        ],
+        "tasks": [
+          {
+            "name": "Learning Theory Research",
+            "description": "Research adaptive learning theories and evidence-based practices",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Educator Interviews",
+            "description": "Interview teachers and administrators about current challenges",
+            "estimated_effort": "P2D"
+          },
+          {
+            "name": "Student Experience Analysis",
+            "description": "Study student learning patterns and preferences",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "All educational requirements documented",
+          "Pedagogical approach validated by experts",
+          "User personas based on real educator/student feedback"
+        ],
+        "exit_criteria": [
+          "Comprehensive education platform PRD completed",
+          "Learning objectives clearly defined",
+          "Stakeholder consensus achieved"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "PRD-EDU",
+          "name": "Adaptive Learning Platform PRD",
+          "file_path": "docs/01_PRD_Adaptive_Learning_Platform.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "G002-LEARNING-DESIGN",
+      "sequence": 2,
+      "gate_info": {
+        "name": "Learning Experience Design",
+        "phase": "Design",
+        "status": "completed",
+        "description": "Design adaptive learning algorithms and user experience",
+        "owner": "Prof. Michael Allen",
+        "estimated_duration": "P12D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Educational requirements approved",
+          "Learning theories selected",
+          "Technology stack chosen"
+        ],
+        "tasks": [
+          {
+            "name": "Adaptive Algorithm Design",
+            "description": "Design AI algorithms for personalized learning paths",
+            "estimated_effort": "P5D"
+          },
+          {
+            "name": "User Experience Design",
+            "description": "Create intuitive interfaces for students and educators",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Assessment Framework Design",
+            "description": "Design adaptive assessment and evaluation system",
+            "estimated_effort": "P3D"
+          }
+        ],
+        "verification_criteria": [
+          "Learning algorithms validated by education experts",
+          "UX design tested with target users",
+          "Accessibility requirements incorporated"
+        ],
+        "exit_criteria": [
+          "Learning experience design approved",
+          "Technical architecture documented",
+          "Development specifications ready"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "LEARNING-DESIGN",
+          "name": "Learning Experience Design Document",
+          "file_path": "docs/02_Learning_Experience_Design.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "G003-AI-ENGINE-DEV",
+      "sequence": 3,
+      "gate_info": {
+        "name": "AI Learning Engine Development",
+        "phase": "Development",
+        "status": "in_progress",
+        "description": "Develop adaptive learning AI engine and personalization algorithms",
+        "owner": "Prof. Michael Allen",
+        "estimated_duration": "P18D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Algorithm design completed",
+          "Educational data prepared",
+          "Development environment ready"
+        ],
+        "tasks": [
+          {
+            "name": "Personalization Engine",
+            "description": "Develop AI engine for learning path personalization",
+            "estimated_effort": "P8D"
+          },
+          {
+            "name": "Content Recommendation System",
+            "description": "Build intelligent content recommendation algorithms",
+            "estimated_effort": "P6D"
+          },
+          {
+            "name": "Learning Analytics Engine",
+            "description": "Develop real-time learning progress analytics",
+            "estimated_effort": "P4D"
+          }
+        ],
+        "verification_criteria": [
+          "AI algorithms achieve target personalization accuracy",
+          "Performance benchmarks met",
+          "Educational effectiveness validated"
+        ],
+        "exit_criteria": [
+          "AI learning engine functional",
+          "Personalization algorithms tested",
+          "Ready for content integration"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "AI-ENGINE",
+          "name": "Adaptive Learning AI Engine",
+          "file_path": "src/learning_engine/adaptive_ai.py",
+          "type": "Code",
+          "required": true,
+          "role": "Output",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "G004-CONTENT-PLATFORM",
+      "sequence": 4,
+      "gate_info": {
+        "name": "Content Management Platform",
+        "phase": "Development",
+        "status": "pending",
+        "description": "Develop content authoring and management platform",
+        "owner": "Prof. Michael Allen",
+        "estimated_duration": "P15D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "AI engine core functionality complete",
+          "Content standards defined",
+          "Authoring tool requirements finalized"
+        ],
+        "tasks": [
+          {
+            "name": "Content Authoring Tools",
+            "description": "Build drag-and-drop content creation interface",
+            "estimated_effort": "P7D"
+          },
+          {
+            "name": "Standards Alignment System",
+            "description": "Implement automatic educational standards alignment",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Quality Assurance Tools",
+            "description": "Develop automated content quality checking",
+            "estimated_effort": "P4D"
+          }
+        ],
+        "verification_criteria": [
+          "Content creation workflow tested by educators",
+          "Standards alignment accuracy validated",
+          "Quality assurance metrics established"
+        ],
+        "exit_criteria": [
+          "Content management platform functional",
+          "Authoring tools ready for educator use",
+          "Quality standards implemented"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "CONTENT-PLATFORM",
+          "name": "Content Management Platform",
+          "file_path": "src/content_management/cms_platform.js",
+          "type": "Code",
+          "required": true,
+          "role": "Output",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "G005-ASSESSMENT-SYSTEM",
+      "sequence": 5,
+      "gate_info": {
+        "name": "Adaptive Assessment System",
+        "phase": "Development",
+        "status": "pending",
+        "description": "Build intelligent assessment and evaluation system",
+        "owner": "Prof. Michael Allen",
+        "estimated_duration": "P10D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Learning engine operational",
+          "Assessment framework designed",
+          "Question bank prepared"
+        ],
+        "tasks": [
+          {
+            "name": "Adaptive Testing Engine",
+            "description": "Develop algorithms for adaptive question selection",
+            "estimated_effort": "P5D"
+          },
+          {
+            "name": "Competency Mapping",
+            "description": "Build skills assessment and tracking system",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Predictive Analytics",
+            "description": "Implement early intervention prediction models",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "Assessment accuracy validated",
+          "Competency tracking functional",
+          "Prediction models calibrated"
+        ],
+        "exit_criteria": [
+          "Adaptive assessment system complete",
+          "Skills mapping operational",
+          "Ready for pilot testing"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "ASSESSMENT-SYS",
+          "name": "Adaptive Assessment System",
+          "file_path": "src/assessment/adaptive_testing.py",
+          "type": "Code",
+          "required": true,
+          "role": "Output",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "quality_metrics": {
+    "personalization_accuracy": {
+      "target": "85%",
+      "current": "78%",
+      "measurement_method": "A/B testing of learning path effectiveness"
+    },
+    "student_engagement": {
+      "target": "40% increase",
+      "current": "25% increase",
+      "measurement_method": "Course completion rates vs traditional methods"
+    },
+    "response_time": {
+      "target": "< 1 second",
+      "current": "1.2 seconds", 
+      "measurement_method": "Average content delivery time"
+    },
+    "accessibility_compliance": {
+      "target": "WCAG 2.1 AAA",
+      "current": "WCAG 2.1 AA",
+      "measurement_method": "Automated accessibility testing tools"
+    }
+  },
+  "educational_outcomes": {
+    "learning_improvement": {
+      "target": "30% improvement in test scores",
+      "measurement_method": "Pre/post assessment comparison"
+    },
+    "completion_rates": {
+      "target": "75% course completion",
+      "measurement_method": "Platform analytics tracking"
+    },
+    "satisfaction_scores": {
+      "target": "4.5/5 student satisfaction",
+      "measurement_method": "Regular user surveys and feedback"
+    }
+  },
+  "risks": [
+    {
+      "id": "R001",
+      "description": "Resistance to AI-driven education from traditional educators",
+      "severity": "Medium",
+      "mitigation": "Comprehensive training and change management programs"
+    },
+    {
+      "id": "R002",
+      "description": "Student data privacy concerns and regulatory compliance",
+      "severity": "High",
+      "mitigation": "Strict FERPA/COPPA compliance and transparent privacy policies"
+    },
+    {
+      "id": "R003",
+      "description": "Technology adoption barriers in under-resourced schools",
+      "severity": "Medium",
+      "mitigation": "Offline capabilities and low-bandwidth optimization"
+    }
+  ],
+  "stakeholders": [
+    {
+      "name": "Prof. Michael Allen",
+      "role": "Project Lead / Education Technology Expert",
+      "contact": "prof.allen@edutech.com",
+      "responsibilities": ["Pedagogical design", "Educational validation"]
+    },
+    {
+      "name": "Education Advisory Council",
+      "role": "Academic Advisors",
+      "contact": "advisory@edutech.com",
+      "responsibilities": ["Curriculum alignment", "Standards compliance"]
+    },
+    {
+      "name": "Student Representative Group",
+      "role": "User Experience Advisors", 
+      "contact": "students@edutech.com",
+      "responsibilities": ["User feedback", "Accessibility testing"]
+    }
+  ]
+}

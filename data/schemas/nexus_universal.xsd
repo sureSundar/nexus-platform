@@ -1,0 +1,936 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://nexus.platform/universal"
+           xmlns:nexus="http://nexus.platform/universal"
+           elementFormDefault="qualified"
+           version="2.0">
+
+  <!-- NEXUS Universal Schema Definition v2.0 -->
+  <!-- Supports ANY universal problem, idea, or challenge across ALL domains -->
+  <!-- Designed for maximum extensibility and domain-agnostic problem solving -->
+  
+  <xs:annotation>
+    <xs:documentation>
+      NEXUS Universal Schema - The foundational schema for systematic idea-to-implementation management.
+      This schema enables the creation of challenges, projects, and solutions across any domain:
+      - Software Development &amp; Technology
+      - Social Movements &amp; Community Building  
+      - Health &amp; Wellness Initiatives
+      - Education &amp; Learning Programs
+      - Business &amp; Entrepreneurship
+      - Personal Development &amp; Life Hacking
+      - Environmental &amp; Sustainability Projects
+      - Research &amp; Innovation
+      - Creative Arts &amp; Expression
+      - And any other domain imaginable
+      
+      Key Principles:
+      1. Universal Applicability - Works for any problem type
+      2. Systematic Approach - ETVX gate methodology
+      3. AI-Enhanced Assessment - Intelligent feedback and guidance
+      4. Collaborative Framework - Supports individual and team work
+      5. Measurable Outcomes - Clear success criteria and metrics
+    </xs:documentation>
+  </xs:annotation>
+  
+  <xs:element name="NexusProject">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metadata" type="nexus:ProjectMetadata"/>
+        <xs:element name="domain" type="nexus:DomainConfiguration"/>
+        <xs:element name="collaboration" type="nexus:CollaborationSetup"/>
+        <xs:element name="gates" type="nexus:GateCollection"/>
+        <xs:element name="participants" type="nexus:ParticipantCollection" minOccurs="0"/>
+        <xs:element name="knowledge_base" type="nexus:KnowledgeBase" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="required"/>
+      <xs:attribute name="version" type="xs:string" default="1.0"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Project Metadata -->
+  <xs:complexType name="ProjectMetadata">
+    <xs:sequence>
+      <xs:element name="title" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="created_by" type="xs:string"/>
+      <xs:element name="created_date" type="xs:dateTime"/>
+      <xs:element name="last_updated" type="xs:dateTime"/>
+      <xs:element name="status" type="nexus:ProjectStatus"/>
+      <xs:element name="tags" type="nexus:TagList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Domain Configuration -->
+  <xs:complexType name="DomainConfiguration">
+    <xs:sequence>
+      <xs:element name="domain_type" type="nexus:DomainType"/>
+      <xs:element name="domain_name" type="xs:string"/>
+      <xs:element name="domain_description" type="xs:string" minOccurs="0"/>
+      <xs:element name="custom_domain_definition" type="xs:string" minOccurs="0"/>
+      <xs:element name="impact_scale" type="nexus:ImpactScale"/>
+      <xs:element name="time_horizon" type="nexus:TimeHorizon"/>
+      <xs:element name="complexity_level" type="nexus:ComplexityLevel"/>
+      <xs:element name="urgency_level" type="nexus:UrgencyLevel"/>
+      <xs:element name="innovation_level" type="nexus:InnovationLevel"/>
+      <xs:element name="resource_requirements" type="nexus:ResourceRequirements"/>
+      <xs:element name="success_criteria" type="nexus:SuccessCriteria"/>
+      <xs:element name="risk_assessment" type="nexus:RiskAssessment"/>
+      <xs:element name="stakeholder_analysis" type="nexus:StakeholderAnalysis"/>
+      <xs:element name="ai_configuration" type="nexus:AIConfiguration"/>
+      <xs:element name="domain_extensions" type="nexus:DomainExtensions" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Collaboration Setup -->
+  <xs:complexType name="CollaborationSetup">
+    <xs:sequence>
+      <xs:element name="mode" type="nexus:CollaborationMode"/>
+      <xs:element name="visibility" type="nexus:VisibilityLevel"/>
+      <xs:element name="sharing_rules" type="nexus:SharingRules" minOccurs="0"/>
+      <xs:element name="competition_settings" type="nexus:CompetitionSettings" minOccurs="0"/>
+      <xs:element name="team_settings" type="nexus:TeamSettings" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Gate Collection -->
+  <xs:complexType name="GateCollection">
+    <xs:sequence>
+      <xs:element name="gate" type="nexus:Gate" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Universal Gate Definition -->
+  <xs:complexType name="Gate">
+    <xs:sequence>
+      <xs:element name="gate_info" type="nexus:GateInfo"/>
+      <xs:element name="etvx_criteria" type="nexus:ETVXCriteria"/>
+      <xs:element name="deliverables" type="nexus:DeliverableCollection"/>
+      <xs:element name="validation_rules" type="nexus:ValidationRules"/>
+      <xs:element name="ai_assessment" type="nexus:AIAssessmentConfig"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="sequence" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <!-- Gate Information -->
+  <xs:complexType name="GateInfo">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="phase" type="xs:string"/>
+      <xs:element name="estimated_duration" type="xs:duration" minOccurs="0"/>
+      <xs:element name="difficulty_level" type="nexus:DifficultyLevel"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ETVX Criteria -->
+  <xs:complexType name="ETVXCriteria">
+    <xs:sequence>
+      <xs:element name="entry_criteria" type="nexus:CriteriaList"/>
+      <xs:element name="tasks" type="nexus:TaskList"/>
+      <xs:element name="verification_criteria" type="nexus:CriteriaList"/>
+      <xs:element name="exit_criteria" type="nexus:CriteriaList"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Deliverable Collection -->
+  <xs:complexType name="DeliverableCollection">
+    <xs:sequence>
+      <xs:element name="deliverable" type="nexus:Deliverable" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Universal Deliverable -->
+  <xs:complexType name="Deliverable">
+    <xs:sequence>
+      <xs:element name="deliverable_info" type="nexus:DeliverableInfo"/>
+      <xs:element name="content_specification" type="nexus:ContentSpecification"/>
+      <xs:element name="assessment_rubric" type="nexus:AssessmentRubric"/>
+      <xs:element name="ai_prompts" type="nexus:AIPrompts"/>
+      <xs:element name="submission_data" type="nexus:SubmissionData" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="required" type="xs:boolean" default="true"/>
+  </xs:complexType>
+
+  <!-- Deliverable Information -->
+  <xs:complexType name="DeliverableInfo">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="label" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="deliverable_type" type="nexus:DeliverableType"/>
+      <xs:element name="estimated_effort" type="xs:duration" minOccurs="0"/>
+      <xs:element name="dependencies" type="nexus:DependencyList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Content Specification -->
+  <xs:complexType name="ContentSpecification">
+    <xs:sequence>
+      <xs:element name="input_type" type="nexus:InputType"/>
+      <xs:element name="format_requirements" type="xs:string" minOccurs="0"/>
+      <xs:element name="length_constraints" type="nexus:LengthConstraints" minOccurs="0"/>
+      <xs:element name="template_reference" type="xs:string" minOccurs="0"/>
+      <xs:element name="examples" type="nexus:ExampleList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Assessment Rubric -->
+  <xs:complexType name="AssessmentRubric">
+    <xs:sequence>
+      <xs:element name="criterion" type="nexus:RubricCriterion" maxOccurs="unbounded"/>
+      <xs:element name="scoring_scale" type="nexus:ScoringScale"/>
+      <xs:element name="quality_threshold" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Rubric Criterion -->
+  <xs:complexType name="RubricCriterion">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="weight" type="xs:decimal"/>
+      <xs:element name="performance_levels" type="nexus:PerformanceLevels"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- AI Prompts -->
+  <xs:complexType name="AIPrompts">
+    <xs:sequence>
+      <xs:element name="assessment_prompt" type="xs:string"/>
+      <xs:element name="mentoring_prompt" type="xs:string"/>
+      <xs:element name="validation_prompt" type="xs:string"/>
+      <xs:element name="domain_context" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Enumeration Types -->
+  <xs:simpleType name="DomainType">
+    <xs:restriction base="xs:string">
+      <!-- Technology & Innovation -->
+      <xs:enumeration value="software_development"/>
+      <xs:enumeration value="hardware_engineering"/>
+      <xs:enumeration value="ai_machine_learning"/>
+      <xs:enumeration value="cybersecurity"/>
+      <xs:enumeration value="data_science"/>
+      <xs:enumeration value="blockchain_web3"/>
+      
+      <!-- Social & Community -->
+      <xs:enumeration value="social_movement"/>
+      <xs:enumeration value="community_building"/>
+      <xs:enumeration value="civic_engagement"/>
+      <xs:enumeration value="activism_advocacy"/>
+      <xs:enumeration value="nonprofit_charity"/>
+      <xs:enumeration value="volunteer_coordination"/>
+      
+      <!-- Health & Wellness -->
+      <xs:enumeration value="healthcare_improvement"/>
+      <xs:enumeration value="mental_health"/>
+      <xs:enumeration value="fitness_nutrition"/>
+      <xs:enumeration value="medical_research"/>
+      <xs:enumeration value="public_health"/>
+      <xs:enumeration value="wellness_lifestyle"/>
+      
+      <!-- Education & Learning -->
+      <xs:enumeration value="curriculum_development"/>
+      <xs:enumeration value="educational_technology"/>
+      <xs:enumeration value="skill_training"/>
+      <xs:enumeration value="academic_research"/>
+      <xs:enumeration value="knowledge_sharing"/>
+      <xs:enumeration value="learning_platform"/>
+      
+      <!-- Business & Economics -->
+      <xs:enumeration value="startup_entrepreneurship"/>
+      <xs:enumeration value="business_process"/>
+      <xs:enumeration value="product_development"/>
+      <xs:enumeration value="marketing_sales"/>
+      <xs:enumeration value="financial_planning"/>
+      <xs:enumeration value="supply_chain"/>
+      
+      <!-- Personal & Lifestyle -->
+      <xs:enumeration value="personal_development"/>
+      <xs:enumeration value="life_hacking"/>
+      <xs:enumeration value="productivity_optimization"/>
+      <xs:enumeration value="relationship_building"/>
+      <xs:enumeration value="home_improvement"/>
+      <xs:enumeration value="parenting_family"/>
+      
+      <!-- Environment & Sustainability -->
+      <xs:enumeration value="environmental_conservation"/>
+      <xs:enumeration value="sustainability_initiative"/>
+      <xs:enumeration value="climate_action"/>
+      <xs:enumeration value="renewable_energy"/>
+      <xs:enumeration value="waste_reduction"/>
+      <xs:enumeration value="green_technology"/>
+      
+      <!-- Creative & Arts -->
+      <xs:enumeration value="creative_arts"/>
+      <xs:enumeration value="content_creation"/>
+      <xs:enumeration value="media_production"/>
+      <xs:enumeration value="design_aesthetics"/>
+      <xs:enumeration value="entertainment"/>
+      <xs:enumeration value="cultural_preservation"/>
+      
+      <!-- Research & Science -->
+      <xs:enumeration value="scientific_research"/>
+      <xs:enumeration value="innovation_lab"/>
+      <xs:enumeration value="experimental_design"/>
+      <xs:enumeration value="data_analysis"/>
+      <xs:enumeration value="hypothesis_testing"/>
+      <xs:enumeration value="knowledge_discovery"/>
+      
+      <!-- Governance & Policy -->
+      <xs:enumeration value="policy_development"/>
+      <xs:enumeration value="government_service"/>
+      <xs:enumeration value="legal_reform"/>
+      <xs:enumeration value="regulatory_compliance"/>
+      <xs:enumeration value="public_administration"/>
+      <xs:enumeration value="democratic_participation"/>
+      
+      <!-- Universal & Custom -->
+      <xs:enumeration value="interdisciplinary"/>
+      <xs:enumeration value="cross_domain"/>
+      <xs:enumeration value="experimental"/>
+      <xs:enumeration value="custom_domain"/>
+      <xs:enumeration value="undefined"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CollaborationMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="competitive"/>
+      <xs:enumeration value="collaborative"/>
+      <xs:enumeration value="hybrid"/>
+      <xs:enumeration value="solo"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ProjectStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="planning"/>
+      <xs:enumeration value="active"/>
+      <xs:enumeration value="paused"/>
+      <xs:enumeration value="completed"/>
+      <xs:enumeration value="archived"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ImpactScale">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="personal"/>
+      <xs:enumeration value="family"/>
+      <xs:enumeration value="local"/>
+      <xs:enumeration value="regional"/>
+      <xs:enumeration value="national"/>
+      <xs:enumeration value="global"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TimeHorizon">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="short"/>    <!-- days to weeks -->
+      <xs:enumeration value="medium"/>   <!-- months -->
+      <xs:enumeration value="long"/>     <!-- years -->
+      <xs:enumeration value="ongoing"/>  <!-- continuous -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ComplexityLevel">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="UrgencyLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="low"/>        <!-- Can wait months/years -->
+      <xs:enumeration value="medium"/>     <!-- Should be addressed in weeks/months -->
+      <xs:enumeration value="high"/>       <!-- Needs attention in days/weeks -->
+      <xs:enumeration value="critical"/>   <!-- Immediate action required -->
+      <xs:enumeration value="emergency"/>  <!-- Crisis situation -->
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="InnovationLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="incremental"/>    <!-- Small improvements -->
+      <xs:enumeration value="substantial"/>    <!-- Significant changes -->
+      <xs:enumeration value="breakthrough"/>   <!-- Major innovations -->
+      <xs:enumeration value="disruptive"/>     <!-- Paradigm shifting -->
+      <xs:enumeration value="revolutionary"/>  <!-- World-changing -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DeliverableType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="text_document"/>
+      <xs:enumeration value="structured_form"/>
+      <xs:enumeration value="file_upload"/>
+      <xs:enumeration value="multimedia"/>
+      <xs:enumeration value="checklist"/>
+      <xs:enumeration value="measurement"/>
+      <xs:enumeration value="timeline"/>
+      <xs:enumeration value="assessment"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="InputType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="textarea"/>
+      <xs:enumeration value="rich_text"/>
+      <xs:enumeration value="file"/>
+      <xs:enumeration value="form"/>
+      <xs:enumeration value="checklist"/>
+      <xs:enumeration value="number"/>
+      <xs:enumeration value="date"/>
+      <xs:enumeration value="url"/>
+      <xs:enumeration value="media"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Complex Type Definitions for Collections -->
+  <xs:complexType name="TagList">
+    <xs:sequence>
+      <xs:element name="tag" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CriteriaList">
+    <xs:sequence>
+      <xs:element name="criterion" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TaskList">
+    <xs:sequence>
+      <xs:element name="task" type="nexus:Task" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Task">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="estimated_effort" type="xs:duration" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Additional supporting types -->
+
+  <xs:complexType name="SuccessCriteria">
+    <xs:sequence>
+      <xs:element name="criterion" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AIConfiguration">
+    <xs:sequence>
+      <xs:element name="provider" type="xs:string"/>
+      <xs:element name="model" type="xs:string"/>
+      <xs:element name="domain_expertise" type="xs:string"/>
+      <xs:element name="assessment_style" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Placeholder complex types for remaining elements -->
+  <xs:complexType name="VisibilityLevel">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="level" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="SharingRules">
+    <xs:sequence>
+      <xs:element name="rule" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CompetitionSettings">
+    <xs:sequence>
+      <xs:element name="leaderboard_enabled" type="xs:boolean"/>
+      <xs:element name="ranking_criteria" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TeamSettings">
+    <xs:sequence>
+      <xs:element name="max_team_size" type="xs:integer"/>
+      <xs:element name="collaboration_tools" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ParticipantCollection">
+    <xs:sequence>
+      <xs:element name="participant" type="nexus:Participant" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Participant">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="role" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="KnowledgeBase">
+    <xs:sequence>
+      <xs:element name="shared_deliverable" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="title" type="xs:string"/>
+            <xs:element name="content" type="xs:string"/>
+            <xs:element name="rating" type="xs:decimal"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Additional placeholder types -->
+  <xs:simpleType name="DifficultyLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="beginner"/>
+      <xs:enumeration value="intermediate"/>
+      <xs:enumeration value="advanced"/>
+      <xs:enumeration value="expert"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ValidationRules">
+    <xs:sequence>
+      <xs:element name="rule" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AIAssessmentConfig">
+    <xs:sequence>
+      <xs:element name="enabled" type="xs:boolean"/>
+      <xs:element name="threshold" type="xs:integer"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DependencyList">
+    <xs:sequence>
+      <xs:element name="dependency" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="LengthConstraints">
+    <xs:sequence>
+      <xs:element name="min_length" type="xs:integer" minOccurs="0"/>
+      <xs:element name="max_length" type="xs:integer" minOccurs="0"/>
+      <xs:element name="target_length" type="xs:integer" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ExampleList">
+    <xs:sequence>
+      <xs:element name="example" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ScoringScale">
+    <xs:sequence>
+      <xs:element name="min_score" type="xs:integer"/>
+      <xs:element name="max_score" type="xs:integer"/>
+      <xs:element name="scale_type" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PerformanceLevels">
+    <xs:sequence>
+      <xs:element name="level" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="score_range" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SubmissionData">
+    <xs:sequence>
+      <xs:element name="content" type="xs:string" minOccurs="0"/>
+      <xs:element name="file_reference" type="xs:string" minOccurs="0"/>
+      <xs:element name="submitted_date" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="score" type="xs:integer" minOccurs="0"/>
+      <xs:element name="feedback" type="xs:string" minOccurs="0"/>
+      <xs:element name="ai_assessment" type="nexus:AIAssessmentResult" minOccurs="0"/>
+      <xs:element name="peer_reviews" type="nexus:PeerReviewCollection" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- New Complex Types for Enhanced Universal Support -->
+  
+  <xs:complexType name="RiskAssessment">
+    <xs:sequence>
+      <xs:element name="risk_factor" type="nexus:RiskFactor" maxOccurs="unbounded"/>
+      <xs:element name="mitigation_strategy" type="xs:string" minOccurs="0"/>
+      <xs:element name="contingency_plan" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="RiskFactor">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="probability" type="nexus:ProbabilityLevel"/>
+      <xs:element name="impact" type="nexus:ImpactLevel"/>
+      <xs:element name="mitigation" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:simpleType name="ProbabilityLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="very_low"/>   <!-- 0-10% -->
+      <xs:enumeration value="low"/>        <!-- 10-30% -->
+      <xs:enumeration value="medium"/>     <!-- 30-60% -->
+      <xs:enumeration value="high"/>       <!-- 60-80% -->
+      <xs:enumeration value="very_high"/>  <!-- 80-100% -->
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="ImpactLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="negligible"/>  <!-- Minimal impact -->
+      <xs:enumeration value="minor"/>       <!-- Small setback -->
+      <xs:enumeration value="moderate"/>    <!-- Significant impact -->
+      <xs:enumeration value="major"/>       <!-- Serious consequences -->
+      <xs:enumeration value="catastrophic"/> <!-- Project failure -->
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="StakeholderAnalysis">
+    <xs:sequence>
+      <xs:element name="stakeholder" type="nexus:Stakeholder" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="Stakeholder">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="role" type="xs:string"/>
+      <xs:element name="influence_level" type="nexus:InfluenceLevel"/>
+      <xs:element name="interest_level" type="nexus:InterestLevel"/>
+      <xs:element name="engagement_strategy" type="xs:string" minOccurs="0"/>
+      <xs:element name="contact_info" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:simpleType name="InfluenceLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="low"/>     <!-- Limited decision-making power -->
+      <xs:enumeration value="medium"/>  <!-- Some influence on outcomes -->
+      <xs:enumeration value="high"/>    <!-- Significant decision-making power -->
+      <xs:enumeration value="critical"/> <!-- Can make or break the project -->
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="InterestLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="low"/>     <!-- Minimal concern about outcomes -->
+      <xs:enumeration value="medium"/>  <!-- Some interest in success -->
+      <xs:enumeration value="high"/>    <!-- Highly invested in outcomes -->
+      <xs:enumeration value="critical"/> <!-- Success is vital to them -->
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="DomainExtensions">
+    <xs:sequence>
+      <xs:element name="custom_field" type="nexus:CustomField" maxOccurs="unbounded"/>
+      <xs:element name="domain_specific_metadata" type="xs:string" minOccurs="0"/>
+      <xs:element name="external_integrations" type="nexus:ExternalIntegrations" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="CustomField">
+    <xs:sequence>
+      <xs:element name="field_name" type="xs:string"/>
+      <xs:element name="field_type" type="nexus:CustomFieldType"/>
+      <xs:element name="field_value" type="xs:string"/>
+      <xs:element name="field_description" type="xs:string" minOccurs="0"/>
+      <xs:element name="validation_rules" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:simpleType name="CustomFieldType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="text"/>
+      <xs:enumeration value="number"/>
+      <xs:enumeration value="date"/>
+      <xs:enumeration value="boolean"/>
+      <xs:enumeration value="list"/>
+      <xs:enumeration value="json"/>
+      <xs:enumeration value="xml"/>
+      <xs:enumeration value="file"/>
+      <xs:enumeration value="url"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="ExternalIntegrations">
+    <xs:sequence>
+      <xs:element name="integration" type="nexus:Integration" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="Integration">
+    <xs:sequence>
+      <xs:element name="service_name" type="xs:string"/>
+      <xs:element name="integration_type" type="nexus:IntegrationType"/>
+      <xs:element name="configuration" type="xs:string"/>
+      <xs:element name="authentication" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:simpleType name="IntegrationType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="api"/>
+      <xs:enumeration value="webhook"/>
+      <xs:enumeration value="file_sync"/>
+      <xs:enumeration value="database"/>
+      <xs:enumeration value="messaging"/>
+      <xs:enumeration value="notification"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="AIAssessmentResult">
+    <xs:sequence>
+      <xs:element name="overall_score" type="xs:decimal"/>
+      <xs:element name="dimension_scores" type="nexus:DimensionScores"/>
+      <xs:element name="strengths" type="nexus:StringList"/>
+      <xs:element name="improvements" type="nexus:StringList"/>
+      <xs:element name="recommendations" type="nexus:StringList"/>
+      <xs:element name="confidence_level" type="xs:decimal"/>
+      <xs:element name="assessment_timestamp" type="xs:dateTime"/>
+      <xs:element name="model_version" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="DimensionScores">
+    <xs:sequence>
+      <xs:element name="dimension" type="nexus:DimensionScore" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="DimensionScore">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="score" type="xs:decimal"/>
+      <xs:element name="weight" type="xs:decimal"/>
+      <xs:element name="feedback" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="StringList">
+    <xs:sequence>
+      <xs:element name="item" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="PeerReviewCollection">
+    <xs:sequence>
+      <xs:element name="peer_review" type="nexus:PeerReview" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="PeerReview">
+    <xs:sequence>
+      <xs:element name="reviewer_id" type="xs:string"/>
+      <xs:element name="review_date" type="xs:dateTime"/>
+      <xs:element name="score" type="xs:decimal"/>
+      <xs:element name="comments" type="xs:string"/>
+      <xs:element name="suggestions" type="xs:string" minOccurs="0"/>
+      <xs:element name="approval_status" type="nexus:ApprovalStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:simpleType name="ApprovalStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="approved"/>
+      <xs:enumeration value="approved_with_conditions"/>
+      <xs:enumeration value="needs_revision"/>
+      <xs:enumeration value="rejected"/>
+      <xs:enumeration value="pending"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <!-- Enhanced Resource Requirements -->
+  <xs:complexType name="ResourceRequirements">
+    <xs:sequence>
+      <xs:element name="time_investment" type="nexus:TimeInvestment"/>
+      <xs:element name="financial_budget" type="nexus:FinancialBudget" minOccurs="0"/>
+      <xs:element name="human_resources" type="nexus:HumanResources" minOccurs="0"/>
+      <xs:element name="technical_resources" type="nexus:TechnicalResources" minOccurs="0"/>
+      <xs:element name="physical_resources" type="nexus:PhysicalResources" minOccurs="0"/>
+      <xs:element name="knowledge_requirements" type="nexus:KnowledgeRequirements" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="TimeInvestment">
+    <xs:sequence>
+      <xs:element name="estimated_duration" type="xs:duration"/>
+      <xs:element name="time_commitment" type="xs:string"/>
+      <xs:element name="deadline" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="milestones" type="nexus:MilestoneList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="FinancialBudget">
+    <xs:sequence>
+      <xs:element name="total_budget" type="xs:decimal"/>
+      <xs:element name="currency" type="xs:string"/>
+      <xs:element name="budget_breakdown" type="nexus:BudgetBreakdown" minOccurs="0"/>
+      <xs:element name="funding_source" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="BudgetBreakdown">
+    <xs:sequence>
+      <xs:element name="category" type="nexus:BudgetCategory" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="BudgetCategory">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="amount" type="xs:decimal"/>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="HumanResources">
+    <xs:sequence>
+      <xs:element name="team_size" type="xs:integer"/>
+      <xs:element name="required_roles" type="nexus:RoleList"/>
+      <xs:element name="skill_requirements" type="nexus:SkillList"/>
+      <xs:element name="experience_level" type="nexus:ExperienceLevel"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="RoleList">
+    <xs:sequence>
+      <xs:element name="role" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="SkillList">
+    <xs:sequence>
+      <xs:element name="skill" type="nexus:Skill" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="Skill">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="proficiency_level" type="nexus:ProficiencyLevel"/>
+      <xs:element name="required" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:simpleType name="ProficiencyLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="beginner"/>
+      <xs:enumeration value="intermediate"/>
+      <xs:enumeration value="advanced"/>
+      <xs:enumeration value="expert"/>
+      <xs:enumeration value="master"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="ExperienceLevel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="entry_level"/>     <!-- 0-2 years -->
+      <xs:enumeration value="junior"/>          <!-- 2-5 years -->
+      <xs:enumeration value="mid_level"/>       <!-- 5-8 years -->
+      <xs:enumeration value="senior"/>          <!-- 8-15 years -->
+      <xs:enumeration value="expert"/>          <!-- 15+ years -->
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="TechnicalResources">
+    <xs:sequence>
+      <xs:element name="software_tools" type="nexus:ToolList" minOccurs="0"/>
+      <xs:element name="hardware_requirements" type="nexus:HardwareList" minOccurs="0"/>
+      <xs:element name="platforms" type="nexus:PlatformList" minOccurs="0"/>
+      <xs:element name="apis_services" type="nexus:ServiceList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="ToolList">
+    <xs:sequence>
+      <xs:element name="tool" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="HardwareList">
+    <xs:sequence>
+      <xs:element name="hardware" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="PlatformList">
+    <xs:sequence>
+      <xs:element name="platform" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="ServiceList">
+    <xs:sequence>
+      <xs:element name="service" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="PhysicalResources">
+    <xs:sequence>
+      <xs:element name="location_requirements" type="xs:string" minOccurs="0"/>
+      <xs:element name="equipment_needed" type="nexus:EquipmentList" minOccurs="0"/>
+      <xs:element name="materials" type="nexus:MaterialList" minOccurs="0"/>
+      <xs:element name="space_requirements" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="EquipmentList">
+    <xs:sequence>
+      <xs:element name="equipment" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="MaterialList">
+    <xs:sequence>
+      <xs:element name="material" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="KnowledgeRequirements">
+    <xs:sequence>
+      <xs:element name="domain_knowledge" type="nexus:StringList"/>
+      <xs:element name="methodologies" type="nexus:StringList" minOccurs="0"/>
+      <xs:element name="certifications" type="nexus:StringList" minOccurs="0"/>
+      <xs:element name="learning_resources" type="nexus:StringList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="MilestoneList">
+    <xs:sequence>
+      <xs:element name="milestone" type="nexus:Milestone" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:complexType name="Milestone">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="target_date" type="xs:dateTime"/>
+      <xs:element name="success_criteria" type="nexus:StringList"/>
+      <xs:element name="dependencies" type="nexus:StringList" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

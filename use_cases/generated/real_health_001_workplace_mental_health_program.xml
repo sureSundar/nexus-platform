@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="real_health_001" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Workplace Mental Health Support Program</title>
+    <description>Comprehensive mental health initiative to reduce workplace stress, prevent burnout, and create psychologically safe work environments through peer support networks, stress management training, and early intervention protocols</description>
+    <created_by>nexus_real_cases</created_by>
+    <created_date>2024-12-15T00:00:00Z</created_date>
+    <last_updated>2024-12-15T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>mental_health</tag>
+      <tag>workplace_wellness</tag>
+      <tag>stress_management</tag>
+      <tag>employee_support</tag>
+      <tag>burnout_prevention</tag>
+      <tag>peer_support</tag>
+      <tag>psychological_safety</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>health</domain_type>
+    <domain_name>Workplace Mental Health</domain_name>
+    <impact_scale>local</impact_scale>
+    <time_horizon>long</time_horizon>
+    <complexity_level>7</complexity_level>
+    <resource_requirements>
+      <time_investment>long</time_investment>
+      <human_resources>8</human_resources>
+      <tools_needed>mental health assessment tools, training materials, peer support platform, crisis intervention protocols, wellness tracking apps</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>Reduce workplace stress levels by 30% within 12 months</criterion>
+      <criterion>Achieve 80% employee participation in mental health programs</criterion>
+      <criterion>Decrease burnout-related sick days by 40%</criterion>
+      <criterion>Establish 24/7 peer support network</criterion>
+      <criterion>Train 50+ mental health first responders</criterion>
+      <criterion>Create sustainable funding model for ongoing support</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>Mental health, workplace psychology, stress management, crisis intervention, peer support methodologies</domain_expertise>
+      <assessment_style>empathetic_professional</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>collaborative</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share anonymized program outcomes with mental health community</rule>
+      <rule>Collaborate with mental health professionals and organizations</rule>
+      <rule>Protect individual privacy and confidentiality</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Mental Health Needs Assessment</name>
+        <description>Comprehensive evaluation of current workplace mental health status, stress factors, and employee needs through surveys, interviews, and data analysis</description>
+        <phase>assessment</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Leadership approval and commitment secured</criterion>
+          <criterion>Mental health assessment tools selected</criterion>
+          <criterion>Ethical review and privacy protocols established</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Conduct workplace stress assessment survey</name>
+            <description>Deploy comprehensive mental health survey to all employees with confidentiality guarantees</description>
+          </task>
+          <task>
+            <name>Analyze workplace stress factors</name>
+            <description>Identify primary sources of workplace stress, burnout indicators, and mental health challenges</description>
+          </task>
+          <task>
+            <name>Interview key stakeholders</name>
+            <description>Conduct confidential interviews with managers, HR, and employee representatives</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>80% employee response rate achieved on mental health survey</criterion>
+          <criterion>Key stress factors and mental health risks identified</criterion>
+          <criterion>Baseline mental health metrics established</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Comprehensive needs assessment report completed</criterion>
+          <criterion>Priority mental health areas identified</criterion>
+          <criterion>Stakeholder buy-in secured for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="needs_assessment_report" required="true">
+          <deliverable_info>
+            <name>workplace_mental_health_assessment</name>
+            <label>Workplace Mental Health Needs Assessment Report</label>
+            <description>Comprehensive analysis of workplace mental health status, stress factors, risk areas, and employee needs with actionable recommendations</description>
+            <deliverable_type>analysis_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Data Quality</name>
+              <description>Survey response rates, data completeness, and statistical validity</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Analysis Depth</name>
+              <description>Thoroughness of stress factor analysis and risk identification</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Actionable Insights</name>
+              <description>Clear recommendations and priority areas for intervention</description>
+              <weight>0.4</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>85</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a mental health expert, evaluate this workplace mental health assessment for data quality, analysis depth, and actionable recommendations for addressing workplace stress and burnout.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this mental health needs assessment to better identify workplace stress factors and develop effective intervention strategies.</mentoring_prompt>
+            <validation_prompt>Validate that this assessment meets professional standards for workplace mental health evaluation and provides sufficient foundation for program development.</validation_prompt>
+            <domain_context>Mental health, workplace psychology, stress management, crisis intervention, peer support methodologies</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Program Design &amp; Resource Planning</name>
+        <description>Design comprehensive mental health support program including peer support networks, training curricula, crisis protocols, and resource allocation</description>
+        <phase>planning</phase>
+        <difficulty_level>advanced</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Needs assessment completed and approved</criterion>
+          <criterion>Budget allocation secured</criterion>
+          <criterion>Mental health professionals identified</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Design peer support network structure</name>
+            <description>Create framework for peer mental health supporters with training and support protocols</description>
+          </task>
+          <task>
+            <name>Develop training curriculum</name>
+            <description>Create mental health awareness, stress management, and crisis intervention training materials</description>
+          </task>
+          <task>
+            <name>Establish crisis intervention protocols</name>
+            <description>Define procedures for mental health emergencies and connection to professional resources</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>Complete program design document created</criterion>
+          <criterion>Training materials developed and reviewed</criterion>
+          <criterion>Crisis protocols approved by mental health professionals</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Program design approved by stakeholders</criterion>
+          <criterion>Resource requirements finalized</criterion>
+          <criterion>Implementation timeline established</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="program_design" required="true">
+          <deliverable_info>
+            <name>mental_health_program_design</name>
+            <label>Comprehensive Mental Health Program Design</label>
+            <description>Complete program framework including peer support structure, training curricula, crisis protocols, and implementation roadmap</description>
+            <deliverable_type>program_design</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Program Comprehensiveness</name>
+              <description>Covers all aspects of workplace mental health support</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Evidence-Based Approach</name>
+              <description>Incorporates proven mental health intervention strategies</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Implementation Feasibility</name>
+              <description>Realistic resource requirements and timeline</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>85</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a mental health program expert, evaluate this workplace mental health program design for comprehensiveness, evidence-based approaches, and implementation feasibility.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on enhancing this mental health program design to maximize employee wellbeing outcomes and organizational sustainability.</mentoring_prompt>
+            <validation_prompt>Validate that this program design follows best practices in workplace mental health intervention and crisis support.</validation_prompt>
+            <domain_context>Mental health, workplace psychology, stress management, crisis intervention, peer support methodologies</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Training &amp; Capacity Building</name>
+        <description>Train peer supporters, managers, and employees in mental health awareness, stress management, and crisis response</description>
+        <phase>implementation</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Program design approved</criterion>
+          <criterion>Training materials finalized</criterion>
+          <criterion>Trainers and facilitators recruited</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Train mental health peer supporters</name>
+            <description>Conduct intensive training for selected peer supporters in mental health first aid and support techniques</description>
+          </task>
+          <task>
+            <name>Manager mental health training</name>
+            <description>Train managers to recognize mental health issues and support team members</description>
+          </task>
+          <task>
+            <name>Organization-wide awareness sessions</name>
+            <description>Deliver mental health awareness and stress management training to all employees</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>50+ peer supporters trained and certified</criterion>
+          <criterion>All managers complete mental health training</criterion>
+          <criterion>80% of employees attend awareness sessions</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Training program successfully delivered</criterion>
+          <criterion>Peer support network established</criterion>
+          <criterion>Ongoing training schedule implemented</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="training_outcomes" required="true">
+          <deliverable_info>
+            <name>mental_health_training_report</name>
+            <label>Mental Health Training Implementation Report</label>
+            <description>Comprehensive report on training delivery, participant feedback, competency assessments, and peer support network establishment</description>
+            <deliverable_type>implementation_report</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Training Effectiveness</name>
+              <description>Participant engagement, knowledge retention, and skill development</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Network Establishment</name>
+              <description>Success in creating functional peer support network</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Sustainability Planning</name>
+              <description>Ongoing training and support mechanisms established</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>80</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a mental health training expert, evaluate this training implementation report for effectiveness in building workplace mental health capacity and establishing peer support networks.</assessment_prompt>
+            <mentoring_prompt>Provide guidance on improving mental health training delivery and strengthening peer support network functionality.</mentoring_prompt>
+            <validation_prompt>Validate that the training outcomes demonstrate adequate preparation for workplace mental health support delivery.</validation_prompt>
+            <domain_context>Mental health, workplace psychology, stress management, crisis intervention, peer support methodologies</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Program Launch &amp; Support Delivery</name>
+        <description>Launch mental health support services, activate peer support networks, and begin delivering stress management and crisis intervention services</description>
+        <phase>implementation</phase>
+        <difficulty_level>advanced</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Peer supporters trained and ready</criterion>
+          <criterion>Crisis protocols established</criterion>
+          <criterion>Communication plan implemented</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Launch peer support services</name>
+            <description>Activate peer mental health support network and promote services to employees</description>
+          </task>
+          <task>
+            <name>Implement crisis intervention system</name>
+            <description>Establish 24/7 crisis support protocols and professional referral pathways</description>
+          </task>
+          <task>
+            <name>Begin stress management programs</name>
+            <description>Launch ongoing stress management workshops, mindfulness sessions, and wellness activities</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>Peer support services actively used by employees</criterion>
+          <criterion>Crisis intervention protocols functioning effectively</criterion>
+          <criterion>Regular stress management activities running</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Mental health support services fully operational</criterion>
+          <criterion>Employee engagement with services documented</criterion>
+          <criterion>Initial outcome metrics collected</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="launch_report" required="true">
+          <deliverable_info>
+            <name>program_launch_outcomes</name>
+            <label>Mental Health Program Launch Report</label>
+            <description>Documentation of program launch activities, initial service utilization, employee feedback, and early outcome indicators</description>
+            <deliverable_type>launch_report</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Service Accessibility</name>
+              <description>Ease of access to mental health support services</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Employee Engagement</name>
+              <description>Level of employee participation and utilization</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Early Outcomes</name>
+              <description>Initial indicators of program effectiveness</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a mental health program evaluator, assess this launch report for service accessibility, employee engagement, and early outcome indicators.</assessment_prompt>
+            <mentoring_prompt>Provide recommendations for optimizing mental health program delivery and increasing employee engagement with support services.</mentoring_prompt>
+            <validation_prompt>Validate that the program launch demonstrates adequate service delivery and positive initial employee response.</validation_prompt>
+            <domain_context>Mental health, workplace psychology, stress management, crisis intervention, peer support methodologies</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Evaluation &amp; Continuous Improvement</name>
+        <description>Assess program impact on workplace mental health, measure outcomes against success criteria, and implement continuous improvement strategies</description>
+        <phase>optimization</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Program operational for minimum 6 months</criterion>
+          <criterion>Sufficient data collected for evaluation</criterion>
+          <criterion>Evaluation framework established</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Conduct impact evaluation</name>
+            <description>Measure program impact on stress levels, burnout rates, and employee wellbeing</description>
+          </task>
+          <task>
+            <name>Analyze service utilization data</name>
+            <description>Review peer support usage, crisis intervention cases, and service effectiveness</description>
+          </task>
+          <task>
+            <name>Develop improvement recommendations</name>
+            <description>Based on evaluation results, create recommendations for program enhancement</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>Comprehensive impact evaluation completed</criterion>
+          <criterion>ROI and cost-benefit analysis conducted</criterion>
+          <criterion>Improvement plan developed and approved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Program effectiveness demonstrated</criterion>
+          <criterion>Continuous improvement cycle established</criterion>
+          <criterion>Long-term sustainability plan implemented</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="evaluation_report" required="true">
+          <deliverable_info>
+            <name>program_evaluation_outcomes</name>
+            <label>Mental Health Program Impact Evaluation</label>
+            <description>Comprehensive evaluation of program impact on workplace mental health, including outcome measurements, cost-benefit analysis, and improvement recommendations</description>
+            <deliverable_type>evaluation_report</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Impact Measurement</name>
+              <description>Clear documentation of program impact on mental health outcomes</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Data Quality</name>
+              <description>Rigorous data collection and analysis methodology</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Actionable Insights</name>
+              <description>Clear recommendations for program improvement and sustainability</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>85</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a mental health program evaluation expert, assess this impact evaluation for rigor in measuring mental health outcomes, data quality, and actionable improvement insights.</assessment_prompt>
+            <mentoring_prompt>Provide guidance on strengthening program evaluation methodology and developing more effective continuous improvement strategies for workplace mental health programs.</mentoring_prompt>
+            <validation_prompt>Validate that this evaluation demonstrates measurable impact on workplace mental health and provides solid foundation for program sustainability.</validation_prompt>
+            <domain_context>Mental health, workplace psychology, stress management, crisis intervention, peer support methodologies</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Workplace Mental Health Best Practices</title>
+      <content>Evidence-based strategies for workplace mental health programs, peer support networks, and crisis intervention protocols</content>
+      <rating>4.8</rating>
+    </shared_deliverable>
+    <shared_deliverable>
+      <title>Mental Health First Aid Training Materials</title>
+      <content>Comprehensive training resources for workplace mental health first responders and peer supporters</content>
+      <rating>4.6</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

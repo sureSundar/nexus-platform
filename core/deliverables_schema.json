@@ -1,0 +1,73 @@
+[
+  {
+    "phase": "ideation_discovery",
+    "deliverables": [
+      {
+        "name": "problem_statement",
+        "label": "Problem Statement",
+        "type": "textarea",
+        "default_prompt": "Assess clarity, impact, and feasibility (0-100).",
+        "mentor_prompt": "Help refine the problem scope.",
+        "rubric": {
+          "criteria": [
+            {"name": "Clarity", "weight": 0.4},
+            {"name": "Impact", "weight": 0.4},
+            {"name": "Feasibility", "weight": 0.2}
+          ]
+        }
+      },
+      {
+        "name": "stakeholder_map",
+        "label": "Stakeholder Map",
+        "type": "textarea",
+        "default_prompt": "Evaluate completeness and relevance (0-100).",
+        "mentor_prompt": "Guide stakeholder analysis.",
+        "rubric": {
+          "criteria": [
+            {"name": "Coverage", "weight": 0.5},
+            {"name": "Relevance", "weight": 0.5}
+          ]
+        }
+      },
+      {
+        "name": "market_research",
+        "label": "Market Research Summary",
+        "type": "textarea",
+        "default_prompt": "Assess thoroughness and insights (0-100).",
+        "mentor_prompt": "Help synthesize research findings.",
+        "rubric": {
+          "criteria": [
+            {"name": "Depth", "weight": 0.5},
+            {"name": "Actionability", "weight": 0.5}
+          ]
+        }
+      },
+      {
+        "name": "competitive_benchmark",
+        "label": "Competitive Benchmarking",
+        "type": "textarea",
+        "default_prompt": "Evaluate depth and differentiation (0-100).",
+        "mentor_prompt": "Guide competitive analysis.",
+        "rubric": {
+          "criteria": [
+            {"name": "Completeness", "weight": 0.5},
+            {"name": "Differentiation", "weight": 0.5}
+          ]
+        }
+      },
+      {
+        "name": "ideation_canvas",
+        "label": "Ideation Canvas",
+        "type": "textarea",
+        "default_prompt": "Assess creativity and feasibility (0-100).",
+        "mentor_prompt": "Brainstorm ideas effectively.",
+        "rubric": {
+          "criteria": [
+            {"name": "Creativity", "weight": 0.5},
+            {"name": "Feasibility", "weight": 0.5}
+          ]
+        }
+      }
+    ]
+  }
+]

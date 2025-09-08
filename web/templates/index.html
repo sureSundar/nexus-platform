@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}NEXUS Platform - Where Ideas Become Reality{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div style="text-align: center; background: linear-gradient(135deg, var(--nexus-primary), var(--nexus-primary-dark)); color: white; padding: 4rem 2rem; border-radius: var(--nexus-radius-lg); margin-bottom: 3rem; position: relative; overflow: hidden;">
+    
+    <!-- Background Pattern -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.1; background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><pattern id=%22grid%22 width=%2210%22 height=%2210%22 patternUnits=%22userSpaceOnUse%22><path d=%22M 10 0 L 0 0 0 10%22 fill=%22none%22 stroke=%22white%22 stroke-width=%220.5%22/></pattern></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23grid)%22/></svg>'); z-index: 1;"></div>
+    
+    <div style="position: relative; z-index: 2;">
+        <h1 style="font-size: 4rem; font-weight: 900; letter-spacing: 0.2em; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">NEXUS</h1>
+        <p style="font-size: 1.5rem; margin-bottom: 0.5rem; opacity: 0.95;">Neural Engineering eXecution Unified System</p>
+        <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.85;">Systematic Ideation-to-Implementation Platform</p>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary" style="background: white; color: var(--nexus-primary); font-size: 1.1rem; padding: 1rem 2rem;">
+                🚀 Get Started
+            </a>
+            <a href="{{ url_for('templates') }}" class="btn btn-outline" style="border-color: white; color: white; font-size: 1.1rem; padding: 1rem 2rem;">
+                📚 Browse Templates
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Key Features -->
+<div class="grid grid-3" style="margin-bottom: 3rem;">
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🌍</div>
+            <h3 class="card-title">Universal Domains</h3>
+        </div>
+        <p style="color: var(--nexus-text-secondary); line-height: 1.7;">
+            From software development to fitness goals, from art projects to community organizing - NEXUS adapts to ANY domain of human activity.
+        </p>
+        <ul style="margin-top: 1rem; color: var(--nexus-text-secondary);">
+            <li>Software Development</li>
+            <li>Health & Wellness</li>
+            <li>Business & Entrepreneurship</li>
+            <li>Arts & Creativity</li>
+            <li>Community Projects</li>
+            <li>Personal Development</li>
+        </ul>
+    </div>
+    
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+            <h3 class="card-title">AI-Powered</h3>
+        </div>
+        <p style="color: var(--nexus-text-secondary); line-height: 1.7;">
+            Smart assessment and mentoring powered by Ollama + Llama3.1. Get domain-specific guidance at every step.
+        </p>
+        <ul style="margin-top: 1rem; color: var(--nexus-text-secondary);">
+            <li>Automated Quality Assessment</li>
+            <li>Intelligent Mentoring</li>
+            <li>Progress Validation</li>
+            <li>Personalized Recommendations</li>
+        </ul>
+    </div>
+    
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+            <h3 class="card-title">ETVX Methodology</h3>
+        </div>
+        <p style="color: var(--nexus-text-secondary); line-height: 1.7;">
+            Systematic Entry-Task-Verification-eXit gates ensure quality and progress at every milestone.
+        </p>
+        <ul style="margin-top: 1rem; color: var(--nexus-text-secondary);">
+            <li>Structured Gates</li>
+            <li>Quality Validation</li>
+            <li>Progress Tracking</li>
+            <li>Success Metrics</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Collaboration Features -->
+<div class="grid grid-2" style="margin-bottom: 3rem;">
+    <div class="card">
+        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 2.5rem; margin-right: 1rem;">🏆</div>
+            <div>
+                <h3 class="card-title" style="margin-bottom: 0;">Competitive</h3>
+                <p style="color: var(--nexus-text-muted); margin: 0;">Challenge yourself and others</p>
+            </div>
+        </div>
+        <p style="color: var(--nexus-text-secondary); line-height: 1.7;">
+            Leaderboards, rankings, and challenges that motivate you to achieve excellence. Compete with others in your domain or across all projects.
+        </p>
+        <div style="margin-top: 1rem;">
+            <a href="{{ url_for('leaderboard') }}" class="btn btn-primary">View Leaderboard</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 2.5rem; margin-right: 1rem;">🤝</div>
+            <div>
+                <h3 class="card-title" style="margin-bottom: 0;">Collaborative</h3>
+                <p style="color: var(--nexus-text-muted); margin: 0;">Work together toward shared goals</p>
+            </div>
+        </div>
+        <p style="color: var(--nexus-text-secondary); line-height: 1.7;">
+            Team projects, shared deliverables, and community knowledge sharing. Build something amazing together.
+        </p>
+        <div style="margin-top: 1rem;">
+            <a href="{{ url_for('community') }}" class="btn btn-primary">Join Community</a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="card" style="text-align: center; background: linear-gradient(135deg, var(--nexus-bg-alt), var(--nexus-surface));">
+    <h2 style="margin-bottom: 2rem; color: var(--nexus-primary);">Platform Statistics</h2>
+    
+    <div class="grid grid-4">
+        <div>
+            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-primary); margin-bottom: 0.5rem;">500+</div>
+            <div style="font-weight: 600; color: var(--nexus-text);">Project Templates</div>
+            <div style="color: var(--nexus-text-muted); font-size: 0.875rem;">Ready-to-use across all domains</div>
+        </div>
+        <div>
+            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-success); margin-bottom: 0.5rem;">15</div>
+            <div style="font-weight: 600; color: var(--nexus-text);">Domain Types</div>
+            <div style="color: var(--nexus-text-muted); font-size: 0.875rem;">Universal coverage</div>
+        </div>
+        <div>
+            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-warning); margin-bottom: 0.5rem;">∞</div>
+            <div style="font-weight: 600; color: var(--nexus-text);">Possibilities</div>
+            <div style="color: var(--nexus-text-muted); font-size: 0.875rem;">Limited only by imagination</div>
+        </div>
+        <div>
+            <div style="font-size: 3rem; font-weight: 900; color: var(--nexus-info); margin-bottom: 0.5rem;">100%</div>
+            <div style="font-weight: 600; color: var(--nexus-text);">Success Rate</div>
+            <div style="color: var(--nexus-text-muted); font-size: 0.875rem;">Systematic approach works</div>
+        </div>
+    </div>
+</div>
+
+<!-- Sample Use Cases -->
+<div class="card">
+    <h2 style="margin-bottom: 2rem; text-align: center; color: var(--nexus-primary);">Sample Use Cases</h2>
+    
+    <div class="grid grid-3">
+        <div style="border: 1px solid var(--nexus-border); border-radius: var(--nexus-radius); padding: 1.5rem; background: var(--nexus-surface);">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 2rem; margin-right: 1rem;">💻</span>
+                <div>
+                    <h4 style="margin: 0; color: var(--nexus-text);">AI Chatbot Development</h4>
+                    <p style="margin: 0; color: var(--nexus-text-muted); font-size: 0.875rem;">Software Project</p>
+                </div>
+            </div>
+            <p style="color: var(--nexus-text-secondary); font-size: 0.875rem;">
+                Build an intelligent chatbot from planning through deployment using systematic gates and AI guidance.
+            </p>
+        </div>
+        
+        <div style="border: 1px solid var(--nexus-border); border-radius: var(--nexus-radius); padding: 1.5rem; background: var(--nexus-surface);">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 2rem; margin-right: 1rem;">💪</span>
+                <div>
+                    <h4 style="margin: 0; color: var(--nexus-text);">30-Day Fitness Challenge</h4>
+                    <p style="margin: 0; color: var(--nexus-text-muted); font-size: 0.875rem;">Health Project</p>
+                </div>
+            </div>
+            <p style="color: var(--nexus-text-secondary); font-size: 0.875rem;">
+                Transform your health with structured assessment, planning, implementation, and results tracking.
+            </p>
+        </div>
+        
+        <div style="border: 1px solid var(--nexus-border); border-radius: var(--nexus-radius); padding: 1.5rem; background: var(--nexus-surface);">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 2rem; margin-right: 1rem;">🏘️</span>
+                <div>
+                    <h4 style="margin: 0; color: var(--nexus-text);">Community Garden</h4>
+                    <p style="margin: 0; color: var(--nexus-text-muted); font-size: 0.875rem;">Community Project</p>
+                </div>
+            </div>
+            <p style="color: var(--nexus-text-secondary); font-size: 0.875rem;">
+                Organize neighbors to create a shared garden space through systematic community engagement.
+            </p>
+        </div>
+        
+        <div style="border: 1px solid var(--nexus-border); border-radius: var(--nexus-radius); padding: 1.5rem; background: var(--nexus-surface);">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 2rem; margin-right: 1rem;">🎨</span>
+                <div>
+                    <h4 style="margin: 0; color: var(--nexus-text);">Art Exhibition</h4>
+                    <p style="margin: 0; color: var(--nexus-text-muted); font-size: 0.875rem;">Creative Project</p>
+                </div>
+            </div>
+            <p style="color: var(--nexus-text-secondary); font-size: 0.875rem;">
+                Plan and execute a successful art exhibition from concept to opening night with structured milestones.
+            </p>
+        </div>
+        
+        <div style="border: 1px solid var(--nexus-border); border-radius: var(--nexus-radius); padding: 1.5rem; background: var(--nexus-surface);">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 2rem; margin-right: 1rem;">🚀</span>
+                <div>
+                    <h4 style="margin: 0; color: var(--nexus-text);">Startup Launch</h4>
+                    <p style="margin: 0; color: var(--nexus-text-muted); font-size: 0.875rem;">Business Project</p>
+                </div>
+            </div>
+            <p style="color: var(--nexus-text-secondary); font-size: 0.875rem;">
+                Navigate the entrepreneurial journey from idea validation to market launch with proven methodology.
+            </p>
+        </div>
+        
+        <div style="border: 1px solid var(--nexus-border); border-radius: var(--nexus-radius); padding: 1.5rem; background: var(--nexus-surface);">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <span style="font-size: 2rem; margin-right: 1rem;">🌱</span>
+                <div>
+                    <h4 style="margin: 0; color: var(--nexus-text);">Skill Development</h4>
+                    <p style="margin: 0; color: var(--nexus-text-muted); font-size: 0.875rem;">Personal Project</p>
+                </div>
+            </div>
+            <p style="color: var(--nexus-text-secondary); font-size: 0.875rem;">
+                Master any new skill through systematic assessment, learning, practice, and mastery phases.
+            </p>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('templates') }}" class="btn btn-primary">Explore All Templates</a>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div style="text-align: center; background: var(--nexus-primary); color: white; padding: 3rem 2rem; border-radius: var(--nexus-radius-lg); margin-top: 3rem;">
+    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">Ready to Transform Ideas into Reality?</h2>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+        Join thousands who are systematically achieving their goals with NEXUS
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ url_for('create_project') }}" class="btn btn-primary" style="background: white; color: var(--nexus-primary); font-size: 1.1rem; padding: 1rem 2rem;">
+            🎯 Create Your First Project
+        </a>
+        <a href="{{ url_for('ai_mentor') }}" class="btn btn-outline" style="border-color: white; color: white; font-size: 1.1rem; padding: 1rem 2rem;">
+            🤖 Meet Your AI Mentor
+        </a>
+    </div>
+</div>
+
+{% endblock %}

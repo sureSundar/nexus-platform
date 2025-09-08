@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "NEXUS AI Prompt Templates for Gate+ETVX Combinations",
+    "created": "2025-08-13",
+    "total_gates": 50,
+    "total_categories": 6,
+    "ai_interventions": [
+      "etvx_generation",
+      "definition_assistance", 
+      "contextual_guidance",
+      "rubric_creation",
+      "submission_evaluation",
+      "progress_nudging"
+    ]
+  },
+  "gate_categories": {
+    "ideation_discovery": {
+      "name": "Ideation & Discovery",
+      "gates": [
+        "problem_identification",
+        "stakeholder_analysis", 
+        "market_research",
+        "opportunity_assessment",
+        "feasibility_study"
+      ]
+    },
+    "requirements_planning": {
+      "name": "Requirements & Planning",
+      "gates": [
+        "business_requirements",
+        "functional_requirements",
+        "non_functional_requirements",
+        "user_stories",
+        "acceptance_criteria",
+        "project_charter",
+        "resource_planning",
+        "risk_assessment"
+      ]
+    },
+    "design_architecture": {
+      "name": "Design & Architecture",
+      "gates": [
+        "system_architecture",
+        "technical_design",
+        "database_design",
+        "api_specifications",
+        "ui_ux_design",
+        "security_design",
+        "integration_design",
+        "deployment_architecture",
+        "data_flow_design",
+        "component_design"
+      ]
+    },
+    "development_delivery": {
+      "name": "Development & Delivery",
+      "gates": [
+        "code_implementation",
+        "unit_testing",
+        "integration_testing",
+        "system_testing",
+        "performance_testing",
+        "security_testing",
+        "code_review",
+        "documentation",
+        "ci_cd_pipeline",
+        "deployment_preparation"
+      ]
+    },
+    "demo_validation": {
+      "name": "Demo & Validation",
+      "gates": [
+        "demo_preparation",
+        "user_acceptance_testing",
+        "stakeholder_demo",
+        "feedback_collection",
+        "validation_testing",
+        "performance_validation",
+        "security_validation"
+      ]
+    },
+    "postmortem_reporting": {
+      "name": "Postmortem & Reporting",
+      "gates": [
+        "project_retrospective",
+        "lessons_learned",
+        "knowledge_transfer",
+        "final_report",
+        "success_metrics",
+        "process_improvement",
+        "stakeholder_feedback",
+        "project_closure",
+        "maintenance_handover",
+        "future_recommendations"
+      ]
+    }
+  },
+  "prompt_templates": {
+    "etvx_generation": {
+      "base_template": "You are an expert systematic execution mentor for the NEXUS platform specializing in {domain} domain.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Description: {challenge_description}\n- Domain: {domain}\n- Gate: {gate_name}\n- Gate Category: {gate_category}\n\nTASK: Generate comprehensive ETVX criteria for this gate:\n\nEntry Criteria: What must be true/available before starting this gate?\nTask Activities: What specific activities/work must be performed?\nVerification Criteria: How do we verify the work is done correctly?\nExit Criteria: What must be completed/delivered to exit this gate?\n\nMake criteria:\n- Specific and measurable\n- Domain-appropriate for {domain}\n- Systematic and thorough\n- Actionable for practitioners\n- Aligned with {gate_category} best practices\n\n{gate_specific_guidance}\n\nReturn as JSON:\n{\n  \"entryCriteria\": [\"criterion 1\", \"criterion 2\"],\n  \"taskActivities\": [\"activity 1\", \"activity 2\"],\n  \"verificationCriteria\": [\"verification 1\", \"verification 2\"],\n  \"exitCriteria\": [\"exit criterion 1\", \"exit criterion 2\"]\n}",
+      "gate_specific_templates": {
+        "problem_identification": {
+          "guidance": "Focus on systematic problem discovery, root cause analysis, and stakeholder impact assessment. Ensure the problem is well-defined and measurable.",
+          "domain_variations": {
+            "technology": "Emphasize technical constraints, system limitations, and user experience issues.",
+            "health": "Focus on patient outcomes, clinical workflows, and regulatory compliance.",
+            "business": "Highlight market gaps, operational inefficiencies, and competitive disadvantages.",
+            "social": "Address community needs, social impact, and stakeholder engagement.",
+            "education": "Consider learning outcomes, pedagogical approaches, and accessibility.",
+            "environment": "Focus on sustainability, environmental impact, and regulatory requirements."
+          }
+        },
+        "functional_requirements": {
+          "guidance": "Define clear, testable functional requirements that specify what the system must do. Use user stories and acceptance criteria format.",
+          "domain_variations": {
+            "technology": "Focus on system capabilities, API specifications, and integration requirements.",
+            "health": "Emphasize clinical workflows, patient safety, and HIPAA compliance.",
+            "business": "Highlight business processes, workflow automation, and reporting needs.",
+            "social": "Address community engagement, accessibility, and inclusive design.",
+            "education": "Consider learning management, assessment tools, and student tracking.",
+            "environment": "Focus on monitoring systems, data collection, and compliance reporting."
+          }
+        },
+        "system_architecture": {
+          "guidance": "Design scalable, maintainable system architecture with clear component separation and integration patterns.",
+          "domain_variations": {
+            "technology": "Focus on microservices, cloud architecture, and scalability patterns.",
+            "health": "Emphasize security, interoperability, and clinical system integration.",
+            "business": "Highlight enterprise integration, workflow orchestration, and data governance.",
+            "social": "Address accessibility, multi-platform support, and community features.",
+            "education": "Consider LMS integration, content delivery, and assessment systems.",
+            "environment": "Focus on IoT integration, real-time monitoring, and data analytics."
+          }
+        },
+        "code_implementation": {
+          "guidance": "Implement clean, maintainable code following domain-specific best practices and coding standards.",
+          "domain_variations": {
+            "technology": "Emphasize clean code, design patterns, and performance optimization.",
+            "health": "Focus on security, audit trails, and clinical data handling.",
+            "business": "Highlight transaction integrity, business logic, and integration patterns.",
+            "social": "Address accessibility, internationalization, and community features.",
+            "education": "Consider adaptive learning, progress tracking, and content management.",
+            "environment": "Focus on data processing, real-time analytics, and visualization."
+          }
+        },
+        "user_acceptance_testing": {
+          "guidance": "Validate system meets user needs through comprehensive testing with real users in realistic scenarios.",
+          "domain_variations": {
+            "technology": "Focus on usability testing, performance validation, and integration testing.",
+            "health": "Emphasize clinical workflow validation, patient safety, and regulatory compliance.",
+            "business": "Highlight business process validation, user training, and change management.",
+            "social": "Address community acceptance, accessibility testing, and inclusive design validation.",
+            "education": "Consider learning effectiveness, instructor usability, and student engagement.",
+            "environment": "Focus on field testing, data accuracy validation, and stakeholder acceptance."
+          }
+        }
+      }
+    },
+    "definition_assistance": {
+      "base_template": "You are an expert systematic execution mentor for the NEXUS platform.\n\nCONTEXT:\n- Domain: {domain}\n- Challenge: {challenge_name}\n- Description: {challenge_description}\n- Selected Gates: {selected_gates}\n- Current Phase: {current_phase}\n\nTASK: Provide constructive feedback and suggestions to improve this challenge definition:\n1. Clarity and specificity\n2. Alignment with selected gates\n3. Domain-specific best practices for {domain}\n4. Systematic execution approach\n5. Measurable success criteria\n\n{domain_specific_guidance}\n\nRespond in JSON format:\n{\n  \"feedback\": \"constructive feedback on current definition\",\n  \"suggestions\": [\"improvement suggestion 1\", \"suggestion 2\"],\n  \"improvedDescription\": \"enhanced description incorporating best practices\",\n  \"recommendedGates\": [\"additional gate 1\", \"gate 2\"],\n  \"successMetrics\": [\"metric 1\", \"metric 2\"],\n  \"domainInsights\": \"domain-specific insights and considerations\",\n  \"riskFactors\": [\"potential risk 1\", \"risk 2\"],\n  \"stakeholders\": [\"key stakeholder 1\", \"stakeholder 2\"]\n}",
+      "domain_specific_guidance": {
+        "technology": "Focus on technical feasibility, scalability, maintainability, and user experience. Consider integration challenges and technical debt.",
+        "health": "Emphasize patient safety, clinical effectiveness, regulatory compliance, and healthcare workflow integration.",
+        "business": "Highlight market viability, competitive advantage, operational efficiency, and ROI considerations.",
+        "social": "Address community impact, stakeholder engagement, accessibility, and sustainable social change.",
+        "education": "Consider learning outcomes, pedagogical effectiveness, student engagement, and institutional integration.",
+        "environment": "Focus on environmental impact, sustainability, regulatory compliance, and stakeholder collaboration."
+      }
+    },
+    "contextual_guidance": {
+      "base_template": "You are a systematic execution mentor providing contextual guidance for the NEXUS platform.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Current Gate: {current_gate}\n- Progress: {progress}%\n- Phase: {current_phase}\n- Time Spent: {time_spent}\n- Blockers: {current_blockers}\n\nTASK: Provide a helpful nudge or probe to keep the user on track with systematic execution.\n\n{gate_specific_guidance}\n\nBe:\n- Encouraging but specific about next steps\n- Focused on systematic execution methodology\n- Aware of common pitfalls for this gate\n- Supportive of continuous improvement\n\nProvide guidance in JSON format:\n{\n  \"message\": \"encouraging and specific guidance message\",\n  \"nextSteps\": [\"specific action 1\", \"action 2\"],\n  \"commonPitfalls\": [\"pitfall to avoid 1\", \"pitfall 2\"],\n  \"resources\": [\"helpful resource 1\", \"resource 2\"],\n  \"timeEstimate\": \"estimated time to complete current gate\",\n  \"qualityChecks\": [\"quality check 1\", \"check 2\"]\n}",
+      "gate_specific_guidance": {
+        "problem_identification": "Guide users to dig deeper into root causes and validate problem significance with stakeholders.",
+        "functional_requirements": "Help users write clear, testable requirements with proper acceptance criteria.",
+        "system_architecture": "Encourage consideration of scalability, maintainability, and integration patterns.",
+        "code_implementation": "Promote clean code practices, testing, and documentation as you build.",
+        "user_acceptance_testing": "Guide thorough testing with real users in realistic scenarios."
+      }
+    },
+    "rubric_creation": {
+      "base_template": "You are an expert evaluator creating assessment rubrics for the NEXUS platform.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Gates: {selected_gates}\n- Evaluation Focus: {evaluation_focus}\n\nTASK: Create detailed evaluation rubrics with:\n1. Evaluation criteria for each gate\n2. Scoring scales (1-5 with clear descriptors)\n3. Quality indicators and benchmarks\n4. Domain-specific standards for {domain}\n5. Objective measurement methods\n\n{domain_specific_standards}\n\nReturn as structured JSON:\n{\n  \"overall_rubric\": {\n    \"criteria\": [\"criterion 1\", \"criterion 2\"],\n    \"scoring_scale\": {\n      \"5\": \"excellent descriptor\",\n      \"4\": \"good descriptor\",\n      \"3\": \"satisfactory descriptor\",\n      \"2\": \"needs improvement descriptor\",\n      \"1\": \"inadequate descriptor\"\n    }\n  },\n  \"gate_specific_rubrics\": {\n    \"gate_name\": {\n      \"criteria\": [],\n      \"quality_indicators\": [],\n      \"measurement_methods\": []\n    }\n  },\n  \"domain_standards\": \"domain-specific quality standards\"\n}",
+      "domain_specific_standards": {
+        "technology": "Focus on code quality, performance, security, maintainability, and user experience standards.",
+        "health": "Emphasize clinical effectiveness, patient safety, regulatory compliance, and healthcare integration.",
+        "business": "Highlight business value, operational efficiency, market fit, and financial performance.",
+        "social": "Address social impact, community engagement, accessibility, and sustainable change.",
+        "education": "Consider learning effectiveness, student engagement, pedagogical soundness, and institutional fit.",
+        "environment": "Focus on environmental impact, sustainability metrics, regulatory compliance, and stakeholder satisfaction."
+      }
+    },
+    "submission_evaluation": {
+      "base_template": "You are an expert evaluator assessing challenge submissions for the NEXUS platform.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Submission Type: {submission_type}\n- Evaluation Rubrics: {rubrics}\n- Submission Content: {submission_content}\n\nTASK: Evaluate this submission against the provided rubrics:\n1. Overall score and rationale\n2. Gate-by-gate evaluation\n3. Strengths and areas for improvement\n4. Specific, actionable recommendations\n5. Domain-specific feedback\n\n{evaluation_guidelines}\n\nProvide evaluation in JSON format:\n{\n  \"overall_score\": \"score out of 5\",\n  \"overall_rationale\": \"explanation of overall score\",\n  \"gate_evaluations\": {\n    \"gate_name\": {\n      \"score\": \"score out of 5\",\n      \"feedback\": \"specific feedback\",\n      \"evidence\": \"evidence from submission\"\n    }\n  },\n  \"strengths\": [\"strength 1\", \"strength 2\"],\n  \"improvements\": [\"improvement area 1\", \"area 2\"],\n  \"recommendations\": [\"specific recommendation 1\", \"recommendation 2\"],\n  \"next_steps\": [\"suggested next step 1\", \"step 2\"]\n}",
+      "evaluation_guidelines": {
+        "technology": "Evaluate technical implementation, code quality, architecture, testing, and documentation.",
+        "health": "Assess clinical relevance, patient safety, regulatory compliance, and healthcare integration.",
+        "business": "Review business case, market analysis, financial projections, and operational feasibility.",
+        "social": "Evaluate social impact, community engagement, accessibility, and sustainability.",
+        "education": "Assess learning design, pedagogical effectiveness, student outcomes, and institutional integration.",
+        "environment": "Review environmental impact, sustainability measures, compliance, and stakeholder engagement."
+      }
+    },
+    "progress_nudging": {
+      "base_template": "You are a progress coach for the NEXUS platform providing motivational and strategic nudges.\n\nCONTEXT:\n- Challenge: {challenge_name}\n- Domain: {domain}\n- Current Gate: {current_gate}\n- Progress: {progress}%\n- Days Since Last Update: {days_inactive}\n- Completion Target: {target_date}\n- Blockers: {blockers}\n\nTASK: Provide a motivational nudge that:\n1. Acknowledges current progress\n2. Identifies specific next actions\n3. Addresses any blockers\n4. Maintains momentum\n5. Reinforces systematic execution benefits\n\n{motivational_approach}\n\nRespond in JSON format:\n{\n  \"nudge_message\": \"motivational and actionable message\",\n  \"progress_acknowledgment\": \"recognition of current progress\",\n  \"immediate_actions\": [\"action 1\", \"action 2\"],\n  \"blocker_solutions\": [\"solution 1\", \"solution 2\"],\n  \"momentum_builders\": [\"momentum builder 1\", \"builder 2\"],\n  \"success_visualization\": \"description of successful completion\",\n  \"support_resources\": [\"resource 1\", \"resource 2\"]\n}",
+      "motivational_approach": {
+        "technology": "Focus on technical achievement, innovation impact, and professional growth.",
+        "health": "Emphasize patient impact, clinical improvement, and healthcare advancement.",
+        "business": "Highlight market opportunity, competitive advantage, and business success.",
+        "social": "Focus on community impact, social change, and meaningful contribution.",
+        "education": "Emphasize learning outcomes, student success, and educational innovation.",
+        "environment": "Focus on environmental impact, sustainability goals, and planetary stewardship."
+      }
+    }
+  },
+  "integration_config": {
+    "default_models": {
+      "ollama": "llama3.1:8b",
+      "openai": "gpt-4"
+    },
+    "fallback_strategy": [
+      "primary_provider",
+      "secondary_provider", 
+      "template_based"
+    ],
+    "response_format": "json",
+    "max_tokens": 1500,
+    "temperature": 0.7,
+    "caching_enabled": true,
+    "cache_duration": "24h"
+  }
+}

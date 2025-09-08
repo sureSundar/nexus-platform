@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="agriculture_032" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Food Production Project to Improve Yield</title>
+    <description>Systematic food production initiative designed to improve yield with local impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>agriculture</tag>
+      <tag>food production</tag>
+      <tag>improve_yield</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>agriculture</domain_type>
+    <domain_name>Agriculture</domain_name>
+    <impact_scale>local</impact_scale>
+    <time_horizon>short</time_horizon>
+    <complexity_level>6</complexity_level>
+    <resource_requirements>
+      <time_investment>short</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>food production specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>goal achievement</criterion>
+      <criterion>quality delivery</criterion>
+      <criterion>stakeholder satisfaction</criterion>
+      <criterion>sustainable outcomes</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>agriculture domain expertise with focus on food production and improve yield</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>competitive</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Planning</name>
+        <description>Planning phase for food production project</description>
+        <phase>planning</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute planning activities</name>
+            <description>Complete all deliverables for Planning phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="planning_deliverable" required="true">
+          <deliverable_info>
+            <name>planning_output</name>
+            <label>Planning Deliverable</label>
+            <description>Key output for Planning phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a agriculture expert, evaluate this planning deliverable for quality, completeness, and innovation in the context of improve yield.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this planning deliverable for a food production project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Planning phase in a food production context.</validation_prompt>
+            <domain_context>agriculture domain expertise with focus on food production and improve yield</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Planting</name>
+        <description>Planting phase for food production project</description>
+        <phase>planting</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute planting activities</name>
+            <description>Complete all deliverables for Planting phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="planting_deliverable" required="true">
+          <deliverable_info>
+            <name>planting_output</name>
+            <label>Planting Deliverable</label>
+            <description>Key output for Planting phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a agriculture expert, evaluate this planting deliverable for quality, completeness, and innovation in the context of improve yield.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this planting deliverable for a food production project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Planting phase in a food production context.</validation_prompt>
+            <domain_context>agriculture domain expertise with focus on food production and improve yield</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Growing</name>
+        <description>Growing phase for food production project</description>
+        <phase>growing</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute growing activities</name>
+            <description>Complete all deliverables for Growing phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="growing_deliverable" required="true">
+          <deliverable_info>
+            <name>growing_output</name>
+            <label>Growing Deliverable</label>
+            <description>Key output for Growing phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a agriculture expert, evaluate this growing deliverable for quality, completeness, and innovation in the context of improve yield.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this growing deliverable for a food production project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Growing phase in a food production context.</validation_prompt>
+            <domain_context>agriculture domain expertise with focus on food production and improve yield</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Harvesting</name>
+        <description>Harvesting phase for food production project</description>
+        <phase>harvesting</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute harvesting activities</name>
+            <description>Complete all deliverables for Harvesting phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="harvesting_deliverable" required="true">
+          <deliverable_info>
+            <name>harvesting_output</name>
+            <label>Harvesting Deliverable</label>
+            <description>Key output for Harvesting phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a agriculture expert, evaluate this harvesting deliverable for quality, completeness, and innovation in the context of improve yield.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this harvesting deliverable for a food production project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Harvesting phase in a food production context.</validation_prompt>
+            <domain_context>agriculture domain expertise with focus on food production and improve yield</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Distribution</name>
+        <description>Distribution phase for food production project</description>
+        <phase>distribution</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute distribution activities</name>
+            <description>Complete all deliverables for Distribution phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="distribution_deliverable" required="true">
+          <deliverable_info>
+            <name>distribution_output</name>
+            <label>Distribution Deliverable</label>
+            <description>Key output for Distribution phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a agriculture expert, evaluate this distribution deliverable for quality, completeness, and innovation in the context of improve yield.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this distribution deliverable for a food production project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Distribution phase in a food production context.</validation_prompt>
+            <domain_context>agriculture domain expertise with focus on food production and improve yield</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

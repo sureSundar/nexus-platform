@@ -1,0 +1,341 @@
+{
+  "meta_info": {
+    "challenge_id": "cid_2_health_ai_platform",
+    "challenge_name": "Health AI Platform Development",
+    "domain": "Healthcare Technology",
+    "creator": "Dr. Sarah Smith",
+    "created_date": "2025-08-15",
+    "total_gates": 25,
+    "completed_gates": 3,
+    "current_phase": "Requirements Analysis",
+    "lifecycle_phase": "analyzed",
+    "description": "Comprehensive healthcare AI platform for diagnostic assistance and personalized treatment recommendations"
+  },
+  "gates": [
+    {
+      "id": "G001-REQ-INIT",
+      "sequence": 1,
+      "gate_info": {
+        "name": "Requirements Initiation",
+        "phase": "Requirements",
+        "status": "completed",
+        "description": "Define healthcare AI platform requirements and stakeholder needs",
+        "owner": "Dr. Sarah Smith",
+        "estimated_duration": "P5D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Healthcare market analysis completed",
+          "Stakeholder interviews scheduled",
+          "Regulatory landscape research initiated"
+        ],
+        "tasks": [
+          {
+            "name": "Clinical Requirements Gathering",
+            "description": "Interview healthcare professionals to understand AI assistance needs",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Regulatory Requirements Analysis",
+            "description": "Analyze FDA, HIPAA, and other healthcare regulatory requirements",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "All clinical workflows documented",
+          "Regulatory compliance requirements identified",
+          "User personas validated with real healthcare professionals"
+        ],
+        "exit_criteria": [
+          "Healthcare AI platform requirements documented",
+          "Stakeholder approval obtained",
+          "Compliance framework established"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "PRD-HEALTH-AI",
+          "name": "Health AI Platform PRD",
+          "file_path": "docs/01_PRD_Health_AI_Platform.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "G002-ARCH-DESIGN",
+      "sequence": 2,
+      "gate_info": {
+        "name": "Architecture Design",
+        "phase": "Design",
+        "status": "completed",
+        "description": "Design healthcare AI platform architecture and technical specifications",
+        "owner": "Dr. Sarah Smith",
+        "estimated_duration": "P10D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "PRD approved by stakeholders",
+          "Technical constraints identified",
+          "Cloud platform selected"
+        ],
+        "tasks": [
+          {
+            "name": "AI/ML Architecture Design",
+            "description": "Design machine learning pipeline for medical diagnosis",
+            "estimated_effort": "P5D"
+          },
+          {
+            "name": "Security Architecture",
+            "description": "Design HIPAA-compliant security architecture",
+            "estimated_effort": "P3D"
+          },
+          {
+            "name": "Integration Architecture",
+            "description": "Design EHR integration and FHIR compliance",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "Architecture supports healthcare regulatory requirements",
+          "Scalability targets validated",
+          "Security architecture peer-reviewed"
+        ],
+        "exit_criteria": [
+          "Technical architecture document approved",
+          "Security design validated",
+          "Development roadmap established"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "ARCH-DOC",
+          "name": "Healthcare AI Architecture Document",
+          "file_path": "docs/02_Healthcare_AI_Architecture.md",
+          "type": "Document",
+          "required": true,
+          "role": "Output",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "G003-DATA-PREP",
+      "sequence": 3,
+      "gate_info": {
+        "name": "Medical Data Preparation",
+        "phase": "Data Engineering",
+        "status": "completed",
+        "description": "Prepare and validate medical datasets for AI training",
+        "owner": "Dr. Sarah Smith",
+        "estimated_duration": "P15D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Data sources identified",
+          "Ethics approval obtained",
+          "Data privacy framework established"
+        ],
+        "tasks": [
+          {
+            "name": "Medical Dataset Curation",
+            "description": "Curate anonymized medical datasets for training",
+            "estimated_effort": "P7D"
+          },
+          {
+            "name": "Data Quality Validation",
+            "description": "Validate data quality and consistency",
+            "estimated_effort": "P5D"
+          },
+          {
+            "name": "HIPAA Compliance Validation",
+            "description": "Ensure all data handling is HIPAA compliant",
+            "estimated_effort": "P3D"
+          }
+        ],
+        "verification_criteria": [
+          "All patient data properly de-identified",
+          "Data quality metrics meet standards",
+          "Compliance officer approval obtained"
+        ],
+        "exit_criteria": [
+          "Clean medical datasets prepared",
+          "Privacy compliance validated",
+          "AI training data ready"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "DATASET-SPEC",
+          "name": "Medical Dataset Specification",
+          "file_path": "data/medical_dataset_spec.json",
+          "type": "Specification",
+          "required": true,
+          "role": "Output",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "G004-AI-MODEL-DEV",
+      "sequence": 4,
+      "gate_info": {
+        "name": "AI Model Development",
+        "phase": "Development",
+        "status": "in_progress",
+        "description": "Develop and train AI models for medical diagnosis",
+        "owner": "Dr. Sarah Smith",
+        "estimated_duration": "P20D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "Training datasets prepared",
+          "ML pipeline infrastructure ready",
+          "Model architecture approved"
+        ],
+        "tasks": [
+          {
+            "name": "Diagnostic AI Model Training",
+            "description": "Train deep learning models for medical image analysis",
+            "estimated_effort": "P10D"
+          },
+          {
+            "name": "Natural Language Processing Model",
+            "description": "Develop NLP model for clinical text analysis",
+            "estimated_effort": "P7D"
+          },
+          {
+            "name": "Model Validation",
+            "description": "Validate model accuracy against clinical benchmarks",
+            "estimated_effort": "P3D"
+          }
+        ],
+        "verification_criteria": [
+          "Model accuracy exceeds 90% on validation set",
+          "Clinical validation by medical experts",
+          "Bias testing completed"
+        ],
+        "exit_criteria": [
+          "AI models achieve target accuracy",
+          "Clinical validation successful",
+          "Models ready for integration"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "AI-MODELS",
+          "name": "Trained AI Models",
+          "file_path": "src/models/diagnostic_ai_v1.pkl",
+          "type": "Model",
+          "required": true,
+          "role": "Output",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "G005-EHR-INTEGRATION",
+      "sequence": 5,
+      "gate_info": {
+        "name": "EHR Integration",
+        "phase": "Integration",
+        "status": "pending",
+        "description": "Integrate with Electronic Health Record systems",
+        "owner": "Dr. Sarah Smith",
+        "estimated_duration": "P12D"
+      },
+      "etvx_criteria": {
+        "entry_criteria": [
+          "AI models validated",
+          "EHR APIs documented",
+          "Security protocols established"
+        ],
+        "tasks": [
+          {
+            "name": "FHIR API Implementation",
+            "description": "Implement FHIR-compliant APIs for health data exchange",
+            "estimated_effort": "P6D"
+          },
+          {
+            "name": "Epic/Cerner Integration",
+            "description": "Develop connectors for major EHR systems",
+            "estimated_effort": "P4D"
+          },
+          {
+            "name": "Real-time Data Sync",
+            "description": "Implement bidirectional data synchronization",
+            "estimated_effort": "P2D"
+          }
+        ],
+        "verification_criteria": [
+          "EHR integration tested with sandbox environments",
+          "Data consistency validated",
+          "Performance benchmarks met"
+        ],
+        "exit_criteria": [
+          "EHR integration functional",
+          "Data flow validated",
+          "Ready for clinical pilot"
+        ]
+      },
+      "deliverables": [
+        {
+          "id": "EHR-CONNECTORS",
+          "name": "EHR Integration Connectors",
+          "file_path": "backend/integrations/ehr_connectors.py",
+          "type": "Code",
+          "required": true,
+          "role": "Output",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "quality_metrics": {
+    "diagnostic_accuracy": {
+      "target": "95%",
+      "current": "92%",
+      "measurement_method": "Clinical validation against specialist diagnoses"
+    },
+    "response_time": {
+      "target": "< 2 seconds",
+      "current": "2.3 seconds",
+      "measurement_method": "Average AI recommendation generation time"
+    },
+    "hipaa_compliance": {
+      "target": "100%",
+      "current": "100%",
+      "measurement_method": "Security audit and compliance assessment"
+    }
+  },
+  "risks": [
+    {
+      "id": "R001",
+      "description": "FDA approval delays for AI diagnostic algorithms",
+      "severity": "High",
+      "mitigation": "Early engagement with FDA through pre-submission process"
+    },
+    {
+      "id": "R002", 
+      "description": "Healthcare facility resistance to AI adoption",
+      "severity": "Medium",
+      "mitigation": "Comprehensive change management and training programs"
+    }
+  ],
+  "stakeholders": [
+    {
+      "name": "Dr. Sarah Smith",
+      "role": "Project Lead / Clinical SME",
+      "contact": "dr.smith@healthai.com",
+      "responsibilities": ["Clinical requirements", "Medical validation"]
+    },
+    {
+      "name": "Healthcare Advisory Board",
+      "role": "Clinical Advisors",
+      "contact": "advisory@healthai.com", 
+      "responsibilities": ["Clinical guidance", "Regulatory compliance"]
+    }
+  ]
+}

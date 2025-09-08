@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="community_003" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Citizen-Led Cause Campaign</title>
+    <description>Systematic cause initiative designed to create positive change with national impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>community</tag>
+      <tag>cause</tag>
+      <tag>create_positive_change</tag>
+      <tag>social_impact</tag>
+      <tag>community_building</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>community</domain_type>
+    <domain_name>Community</domain_name>
+    <impact_scale>national</impact_scale>
+    <time_horizon>long</time_horizon>
+    <complexity_level>1</complexity_level>
+    <resource_requirements>
+      <time_investment>long</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>cause specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>community engagement</criterion>
+      <criterion>problem resolution</criterion>
+      <criterion>stakeholder satisfaction</criterion>
+      <criterion>lasting impact</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>community domain expertise with focus on cause and create positive change</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>hybrid</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Assessment</name>
+        <description>Assessment phase for cause project</description>
+        <phase>assessment</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute assessment activities</name>
+            <description>Complete all deliverables for Assessment phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="assessment_deliverable" required="true">
+          <deliverable_info>
+            <name>assessment_output</name>
+            <label>Assessment Deliverable</label>
+            <description>Key output for Assessment phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a community expert, evaluate this assessment deliverable for quality, completeness, and innovation in the context of create positive change.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this assessment deliverable for a cause project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Assessment phase in a cause context.</validation_prompt>
+            <domain_context>community domain expertise with focus on cause and create positive change</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Mobilization</name>
+        <description>Mobilization phase for cause project</description>
+        <phase>mobilization</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute mobilization activities</name>
+            <description>Complete all deliverables for Mobilization phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="mobilization_deliverable" required="true">
+          <deliverable_info>
+            <name>mobilization_output</name>
+            <label>Mobilization Deliverable</label>
+            <description>Key output for Mobilization phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a community expert, evaluate this mobilization deliverable for quality, completeness, and innovation in the context of create positive change.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this mobilization deliverable for a cause project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Mobilization phase in a cause context.</validation_prompt>
+            <domain_context>community domain expertise with focus on cause and create positive change</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Action</name>
+        <description>Action phase for cause project</description>
+        <phase>action</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute action activities</name>
+            <description>Complete all deliverables for Action phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="action_deliverable" required="true">
+          <deliverable_info>
+            <name>action_output</name>
+            <label>Action Deliverable</label>
+            <description>Key output for Action phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a community expert, evaluate this action deliverable for quality, completeness, and innovation in the context of create positive change.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this action deliverable for a cause project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Action phase in a cause context.</validation_prompt>
+            <domain_context>community domain expertise with focus on cause and create positive change</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Impact</name>
+        <description>Impact phase for cause project</description>
+        <phase>impact</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute impact activities</name>
+            <description>Complete all deliverables for Impact phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="impact_deliverable" required="true">
+          <deliverable_info>
+            <name>impact_output</name>
+            <label>Impact Deliverable</label>
+            <description>Key output for Impact phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a community expert, evaluate this impact deliverable for quality, completeness, and innovation in the context of create positive change.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this impact deliverable for a cause project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Impact phase in a cause context.</validation_prompt>
+            <domain_context>community domain expertise with focus on cause and create positive change</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Sustainability</name>
+        <description>Sustainability phase for cause project</description>
+        <phase>sustainability</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute sustainability activities</name>
+            <description>Complete all deliverables for Sustainability phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="sustainability_deliverable" required="true">
+          <deliverable_info>
+            <name>sustainability_output</name>
+            <label>Sustainability Deliverable</label>
+            <description>Key output for Sustainability phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a community expert, evaluate this sustainability deliverable for quality, completeness, and innovation in the context of create positive change.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this sustainability deliverable for a cause project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Sustainability phase in a cause context.</validation_prompt>
+            <domain_context>community domain expertise with focus on cause and create positive change</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>

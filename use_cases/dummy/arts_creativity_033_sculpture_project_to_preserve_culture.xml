@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NexusProject id="arts_creativity_033" version="1.0" xmlns="http://nexus.platform/universal">
+  
+  <metadata>
+    <title>Sculpture Project to Preserve Culture</title>
+    <description>Systematic sculpture initiative designed to preserve culture with local impact using NEXUS ETVX methodology</description>
+    <created_by>nexus_generator</created_by>
+    <created_date>2024-01-01T00:00:00Z</created_date>
+    <last_updated>2024-01-01T00:00:00Z</last_updated>
+    <status>planning</status>
+    <tags>
+      <tag>arts_creativity</tag>
+      <tag>sculpture</tag>
+      <tag>preserve_culture</tag>
+    </tags>
+  </metadata>
+
+  <domain>
+    <domain_type>arts_creativity</domain_type>
+    <domain_name>Arts Creativity</domain_name>
+    <impact_scale>local</impact_scale>
+    <time_horizon>ongoing</time_horizon>
+    <complexity_level>10</complexity_level>
+    <resource_requirements>
+      <time_investment>ongoing</time_investment>
+      <human_resources>1</human_resources>
+      <tools_needed>sculpture specific tools and resources</tools_needed>
+    </resource_requirements>
+    <success_criteria>
+      <criterion>goal achievement</criterion>
+      <criterion>quality delivery</criterion>
+      <criterion>stakeholder satisfaction</criterion>
+      <criterion>sustainable outcomes</criterion>
+    </success_criteria>
+    <ai_configuration>
+      <provider>ollama</provider>
+      <model>llama3.1</model>
+      <domain_expertise>arts_creativity domain expertise with focus on sculpture and preserve culture</domain_expertise>
+      <assessment_style>domain_specific</assessment_style>
+    </ai_configuration>
+  </domain>
+
+  <collaboration>
+    <mode>solo</mode>
+    <visibility level="public">open</visibility>
+    <sharing_rules>
+      <rule>Share progress and insights with community</rule>
+      <rule>Collaborate on best practices</rule>
+    </sharing_rules>
+  </collaboration>
+
+  <gates>
+    <gate id="gate_1" sequence="1">
+      <gate_info>
+        <name>Inspiration</name>
+        <description>Inspiration phase for sculpture project</description>
+        <phase>inspiration</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute inspiration activities</name>
+            <description>Complete all deliverables for Inspiration phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="inspiration_deliverable" required="true">
+          <deliverable_info>
+            <name>inspiration_output</name>
+            <label>Inspiration Deliverable</label>
+            <description>Key output for Inspiration phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a arts_creativity expert, evaluate this inspiration deliverable for quality, completeness, and innovation in the context of preserve culture.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this inspiration deliverable for a sculpture project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Inspiration phase in a sculpture context.</validation_prompt>
+            <domain_context>arts_creativity domain expertise with focus on sculpture and preserve culture</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_2" sequence="2">
+      <gate_info>
+        <name>Creation</name>
+        <description>Creation phase for sculpture project</description>
+        <phase>creation</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute creation activities</name>
+            <description>Complete all deliverables for Creation phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="creation_deliverable" required="true">
+          <deliverable_info>
+            <name>creation_output</name>
+            <label>Creation Deliverable</label>
+            <description>Key output for Creation phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a arts_creativity expert, evaluate this creation deliverable for quality, completeness, and innovation in the context of preserve culture.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this creation deliverable for a sculpture project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Creation phase in a sculpture context.</validation_prompt>
+            <domain_context>arts_creativity domain expertise with focus on sculpture and preserve culture</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_3" sequence="3">
+      <gate_info>
+        <name>Refinement</name>
+        <description>Refinement phase for sculpture project</description>
+        <phase>refinement</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute refinement activities</name>
+            <description>Complete all deliverables for Refinement phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="refinement_deliverable" required="true">
+          <deliverable_info>
+            <name>refinement_output</name>
+            <label>Refinement Deliverable</label>
+            <description>Key output for Refinement phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a arts_creativity expert, evaluate this refinement deliverable for quality, completeness, and innovation in the context of preserve culture.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this refinement deliverable for a sculpture project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Refinement phase in a sculpture context.</validation_prompt>
+            <domain_context>arts_creativity domain expertise with focus on sculpture and preserve culture</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_4" sequence="4">
+      <gate_info>
+        <name>Presentation</name>
+        <description>Presentation phase for sculpture project</description>
+        <phase>presentation</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute presentation activities</name>
+            <description>Complete all deliverables for Presentation phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="presentation_deliverable" required="true">
+          <deliverable_info>
+            <name>presentation_output</name>
+            <label>Presentation Deliverable</label>
+            <description>Key output for Presentation phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a arts_creativity expert, evaluate this presentation deliverable for quality, completeness, and innovation in the context of preserve culture.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this presentation deliverable for a sculpture project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Presentation phase in a sculpture context.</validation_prompt>
+            <domain_context>arts_creativity domain expertise with focus on sculpture and preserve culture</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+    <gate id="gate_5" sequence="5">
+      <gate_info>
+        <name>Impact</name>
+        <description>Impact phase for sculpture project</description>
+        <phase>impact</phase>
+        <difficulty_level>intermediate</difficulty_level>
+      </gate_info>
+      
+      <etvx_criteria>
+        <entry_criteria>
+          <criterion>Previous phase completed successfully</criterion>
+          <criterion>Required resources available</criterion>
+        </entry_criteria>
+        <tasks>
+          <task>
+            <name>Execute impact activities</name>
+            <description>Complete all deliverables for Impact phase</description>
+          </task>
+        </tasks>
+        <verification_criteria>
+          <criterion>All deliverables meet quality standards</criterion>
+          <criterion>Phase objectives achieved</criterion>
+        </verification_criteria>
+        <exit_criteria>
+          <criterion>Phase deliverables approved</criterion>
+          <criterion>Ready for next phase</criterion>
+        </exit_criteria>
+      </etvx_criteria>
+
+      <deliverables>
+        <deliverable id="impact_deliverable" required="true">
+          <deliverable_info>
+            <name>impact_output</name>
+            <label>Impact Deliverable</label>
+            <description>Key output for Impact phase</description>
+            <deliverable_type>text_document</deliverable_type>
+          </deliverable_info>
+          
+          <assessment_rubric>
+            <criterion>
+              <name>Quality</name>
+              <description>Meets professional standards</description>
+              <weight>0.4</weight>
+            </criterion>
+            <criterion>
+              <name>Completeness</name>
+              <description>All requirements satisfied</description>
+              <weight>0.3</weight>
+            </criterion>
+            <criterion>
+              <name>Innovation</name>
+              <description>Shows creativity and innovation</description>
+              <weight>0.3</weight>
+            </criterion>
+            <scoring_scale>
+              <min_score>0</min_score>
+              <max_score>100</max_score>
+              <scale_type>percentage</scale_type>
+            </scoring_scale>
+            <quality_threshold>75</quality_threshold>
+          </assessment_rubric>
+          
+          <ai_prompts>
+            <assessment_prompt>As a arts_creativity expert, evaluate this impact deliverable for quality, completeness, and innovation in the context of preserve culture.</assessment_prompt>
+            <mentoring_prompt>Provide expert guidance on improving this impact deliverable for a sculpture project.</mentoring_prompt>
+            <validation_prompt>Validate that this deliverable meets the requirements for Impact phase in a sculpture context.</validation_prompt>
+            <domain_context>arts_creativity domain expertise with focus on sculpture and preserve culture</domain_context>
+          </ai_prompts>
+        </deliverable>
+      </deliverables>
+    </gate>
+
+  </gates>
+
+  <knowledge_base>
+    <shared_deliverable>
+      <title>Best Practices Template</title>
+      <content>Community-shared templates and best practices</content>
+      <rating>4.5</rating>
+    </shared_deliverable>
+  </knowledge_base>
+
+</NexusProject>
